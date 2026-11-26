@@ -136,3 +136,7 @@ Fica pendente ainda testar em loco.
 ## 15:13 — Claude (coordenador)
 
 Vou analisar sua pesquisa e montar o relatório com achados, problemas, ideias e diagramas.
+
+## 15:18 — Fernando
+
+pode seguir normal, sem apagar
