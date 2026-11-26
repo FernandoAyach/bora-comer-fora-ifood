@@ -16,6 +16,7 @@
 3. **O gargalo mais citado no briefing é do restaurante:** só 20% dos restaurantes ativos divulgam o Comer Fora no salão e 75% dos parceiros operam só com delivery [certeza, briefing].
 4. **Minha recomendação de foco:** atacar o **salão como canal de aquisição**, com persona principal **dono/gerente do restaurante** e efeito medido no cliente. Detalhes e argumentos contra na seção 3.
 5. **Atualização de 26/11 (seção 7):** o CG em Dobro mostra que a primeira visita com desconto já tem dono nas cidades em que ele atua, e que ninguém cuida da **segunda visita**. A recomendação passa a ter o retorno como centro.
+6. **Solução escolhida (seção 7.8):** Kit do Salão gerado por IA + QR de mesa, com o dono do restaurante como usuário principal.
 
 ```mermaid
 flowchart LR
@@ -290,6 +291,8 @@ flowchart LR
 
 Para cada alternativa, o que buscar e o resultado que **derruba** a ideia. Uma ideia que nenhum resultado derrubaria não está sendo testada.
 
+> **Prioridade nº 1 (atualizada em 26/11, depois da escolha da seção 7.8):** pergunte ao seu contato **por que ele divulga, ou não divulga, o Comer Fora no salão** (P2), e se usaria um display com QR cujo cupom vale só para a próxima visita em horário vazio (P3 + P10). Se a resposta for "não quero dar desconto para quem já vem", a solução escolhida precisa mudar.
+
 ### 4.1 Perguntas para o seu contato com restaurante no iFood
 
 Faça as perguntas abertas antes das fechadas, e não conte qual é a sua ideia antes de ouvir.
@@ -353,6 +356,7 @@ Pergunte a 5 a 10 pessoas que usam iFood: "Você sabe que dá para pegar descont
 - **Rob Fitzpatrick, *The Mom Test*.** Como perguntar ao seu contato sem induzir a resposta. Curto e direto ao ponto para a seção 4.1.
 - **Parker, Van Alstyne e Choudary, *Platform Revolution*.** Por que plataformas de dois lados travam por um dos lados (aqui, o restaurante) e como resolver o "ovo e galinha".
 - **Andrew Chen, *The Cold Start Problem*.** Como redes atingem massa crítica bairro a bairro; ajuda a pensar se vale concentrar o piloto numa região.
+- **Kivetz, Urminsky e Zheng, "The Goal-Gradient Hypothesis Resurrected" (Journal of Marketing Research, 2006).** O estudo clássico do cartão de selos de café: mostra por que selos e pontos trazem o cliente de volta mais do que um desconto solto.
 - **Utpal Dholakia, "How Businesses Fare with Daily Deals" (2011, estudo sobre Groupon e similares).** Mostra quantos clientes de promoção voltam ou não, que é o risco central do encaixe de segunda visita (seção 7.4).
 
 ---
@@ -442,6 +446,16 @@ flowchart TB
 - **Novo problema, C10:** concorrência com clubes de desconto pagos, com custo afundado. Etapa: Descoberta. Evidência: seu depoimento (n = 1) + a existência da rede em 17 ou 18 cidades.
 - **Novo encaixe para o Comer Fora: a segunda visita.** O em Dobro vale uma vez por restaurante e para aí. O restaurante ganha um cliente novo (64% a 72%, pelo projeto) e não tem ferramenta para trazê-lo de volta. É justamente a etapa de Retorno do briefing (CRM, Giftback). Em vez de brigar pela primeira visita, o Comer Fora pode ser **o que transforma a primeira visita em cliente fiel**, venha ela de onde vier [especulando, mas coerente com os dados].
 - **Contraexemplo a esse encaixe:** quem caça promoção pode não voltar para pagar preço cheio. Os estudos sobre Groupon apontaram exatamente isso [acho que sim, ver Dholakia na seção 6]. Se o retorno de clientes do em Dobro for muito baixo mesmo com Giftback, o encaixe cai.
+- **Evidência nova (26/11, U0):** você **não voltou** a nenhum restaurante do CG em Dobro pagando preço cheio. O motivo: *"gostei do lugar, mas a ideia de usar o CG em Dobro é sempre tentar algo novo, pra pegar o desconto também"*. É n = 1, mas o motivo é revelador.
+  - **Não faltou lembrança nem gosto.** O lugar agradou. O que pesou foi a **concorrência com a novidade**: o próprio modelo do em Dobro ensina o cliente a procurar o próximo lugar novo com 50% de desconto [especulando, mas é a leitura mais direta do seu relato].
+  - **Consequência:** um Giftback comum (10% a 20% na volta) **perde** para um 2 por 1 num lugar novo enquanto o passe estiver valendo (até ago/2027). A tese da segunda visita "genérica" cai [especulando].
+  - **O que sobrevive:** a segunda visita só acontece em três casos: (1) o incentivo para voltar supera o da novidade; (2) **a volta também é novidade** ("volte para provar o prato X que você não pediu", menu da estação, prato fora do cardápio); (3) o cliente não está no "modo caça" (almoço perto do trabalho, ocasião com amigos, ou depois que o passe vence).
+  - **Segunda resposta de U0:** *"Eu trocaria um lugar novo por um que eu gostei por: qualidade do restaurante + algum incentivo como cupons, selos, pontos"*. Duas coisas importam aqui:
+    1. **Qualidade é pré-condição.** Nenhum incentivo traz de volta quem não gostou. Então só vale convidar a voltar quem saiu satisfeito.
+    2. **Ele citou selos e pontos, e isso é diferente de um cupom de volta.** Selo e ponto dão sensação de **progresso** ("faltam 2 para ganhar"). Pesquisas sobre cartão fidelidade mostram que as pessoas aceleram a compra quando se aproximam da recompensa [acho que sim, Kivetz et al., seção 6]. O Giftback, pelo que se entende no varejo brasileiro, é um crédito único para a próxima compra [acho que sim, o briefing não detalha].
+  - **Cuidado:** isso é preferência **declarada**. Na prática, muita gente diz que usaria cartão fidelidade e não usa. Restaurantes de CG talvez já tenham cartão de papel, e vale perguntar a si mesmo por que eles não te fizeram voltar [especulando].
+  - **Limite desta evidência:** você **nunca usou o Comer Fora** e só o descobriu em 26/11 [certeza, seu relato]. Ou seja, tudo o que U0 diz sobre retorno vem do **CG em Dobro**, não do Giftback do iFood. No Comer Fora, a sua barreira está bem antes, na **Descoberta** (C1). Isso não derruba a tese do retorno, porque ela é uma ferramenta do restaurante que serve para qualquer primeira visita. Mas a tese não pode ser apresentada como "validada" pela sua experiência [especulando sobre o peso].
+  - **Por que isso reforça o QR de mesa (I2):** se nem quem estuda o case conhecia o Comer Fora, esperar que o cliente ache a aba é fraco. Captar o cliente **no salão**, onde ele já está, contorna a Descoberta [especulando, n = 1].
 
 **Recomendação revisada** (antes: I3 + I1 + I2):
 
@@ -450,13 +464,24 @@ Continuo recomendando a persona **dono do restaurante**, e o CG em Dobro reforç
 ```mermaid
 flowchart LR
     A["Cliente novo chega<br/>(em Dobro, Comer Fora, rua)"] --> B["QR de mesa:<br/>deixa o telefone e ganha<br/>Giftback para a 2ª visita"]
-    B --> C["IA escolhe quando e com que<br/>oferta chamar de volta,<br/>de preferência em horário ocioso"]
+    B --> C["IA monta a volta como novidade:<br/>prato que o cliente não provou,<br/>em horário ocioso, Giftback só se precisar"]
     C --> D["Cliente volta"]
     D --> E["Painel: taxa de 2ª visita<br/>e custo por cliente que voltou"]
     E -.-> C
 ```
 
+- **Confiança nesta tese:** [especulando]. Ela foi rebaixada e **ajustada** depois da resposta de U0 (ver acima): a volta precisa competir com a novidade.
+- **Ajuste na IA (passo C):** em vez de só dar desconto, a IA monta a **volta como novidade**. Ela usa o que o cliente pediu na primeira visita para oferecer o que ele ainda não provou, escolhe o horário ocioso e só aumenta o Giftback quando a novidade não basta. Assim, o restaurante gasta menos desconto por cliente que volta.
+- **Diferencial frente ao CRM e Giftback que já existem** (o briefing diz que a Reserva oferece os dois) [certeza que existem, briefing]. Disparar cupom de volta não basta. A proposta só se justifica se fizer o que o Giftback de crédito único não faz:
+  1. **Progresso, não crédito único:** cartão de selos digital por restaurante, ligado ao telefone do QR, sem app.
+  2. **Filtro de satisfação:** depois da visita, o cliente dá uma nota rápida, e a IA só convida a voltar quem gostou.
+  3. **IA decide quem, quando, o quê e quanto:** horário ocioso, prato ainda não provado, e o menor incentivo que provavelmente funciona.
+  4. **Prova de retorno para o dono:** custo por cliente que voltou, comparado com o de atrair um novo.
+
+  Se o Giftback real do iFood já fizer os itens 1 a 3, o diferencial some. **Pergunte ao seu contato como o Giftback funciona hoje** (P8) [especulando sobre o que ele faz].
+- **Segmentação:** separar quem veio "caçando" (em Dobro, cupom) de quem veio por rotina. O primeiro grupo recebe a volta-novidade, e o segundo, o lembrete simples.
 - **Métrica principal:** taxa de segunda visita em 60 dias entre clientes captados no QR.
+- **Métrica de controle:** custo de desconto por cliente que voltou, comparado com o custo de atrair um cliente novo. Se voltar custar mais que conquistar, a solução não se paga.
 - **Ideias que sobem:** I4 (CRM de retorno, que agora é o centro), I2 e I3. **Ideias que descem:** I1 (vira um apoio) e I7.
 - **Risco que continua:** o briefing diz que a Reserva já tem CRM e Giftback. O diferencial precisa ser a IA decidir **quem chamar, quando e com quanto**, em vez de só disparar mensagem.
 
@@ -467,6 +492,7 @@ flowchart LR
 2. **Você voltou a algum deles pagando preço cheio?** Esse é o teste mais barato do encaixe de "segunda visita".
 3. Algum restaurante recusou o cupom ou impôs regra (dia, prato)? Como foi no caixa, comparado com o que se vê no Reclame Aqui do Comer Fora?
 4. Você compraria de novo em agosto de 2027? O que te faria trocar pelo iFood?
+5. **Teste da volta-novidade:** de um restaurante de que você gostou, qual destas mensagens te faria voltar no próximo mês? (a) "20% de desconto na próxima visita"; (b) "volte e prove o [prato que você não pediu] por nossa conta"; (c) nenhuma, prefiro um lugar novo. Faça a mesma pergunta para 5 amigos que usam o em Dobro. Se a maioria responder (c), a tese cai de vez.
 
 **Para o seu contato com restaurante**
 - P11. Você está no CG em Dobro (ou conhece quem está)? Paga alguma coisa para entrar? Quais regras colocou?
@@ -478,3 +504,119 @@ flowchart LR
 - Termos de uso do app CG em Dobro: regras de acumulação e do restaurante.
 - Instagram do Comer em CG e do Brasil em Dobro: comentários de clientes e de restaurantes.
 - Avaliações do app no Google Play: há mais volume que na App Store em CG?
+
+### 7.6 Decisão provisória (26/11, 20h02)
+
+**Problema principal escolhido por você: Descoberta (tese A), valendo para os dois lados.**
+- **Cliente:** não sabe que o Comer Fora existe e associa o iFood a delivery (C1, C2, e agora C10). A evidência é o seu teste, o seu depoimento e o do Gemini [acho que sim: é consistente, mas ainda n = 1 em primeira mão].
+- **Restaurante:** a leitura mais provável é que o restaurante também não é descoberto pelo Comer Fora, ou não usa o salão para divulgá-lo (R1, só 20% divulgam) [certeza do dado, briefing fictício; o porquê ainda é hipótese].
+
+**Ainda em aberto:** quem é o **usuário principal da interface**, o cliente ou o dono do restaurante. Esta decisão ainda não reescreve as seções 3 e 7.4.
+
+**Ponto de atenção:** no mapa da seção 2.3, Descoberta é a etapa com **menos** evidência e **mais** impacto em escala. Escolher Descoberta é apostar no maior problema, e não no mais provado. A coleta (4.4, teste com 5 a 10 pessoas) passa a ser a prioridade para sustentar essa escolha.
+
+
+### 7.7 Alternativas para o problema de Descoberta
+
+> Sua justificativa: *"acho ser a descoberta pois nem tive a oportunidade de experienciar o retorno"*. Ponto de atenção: esse é um motivo sobre a **sua** jornada (n = 1). Ele se sustenta melhor somado ao dado de que só 20% dos restaurantes divulgam no salão e à aba escondida. Use os dois argumentos juntos na apresentação.
+
+**Ideia central para comparar:** o iFood tem uma vantagem que o CG em Dobro não tem, que é **saber o que 65 mi de pessoas pedem em casa** [certeza do tamanho da base, briefing]. Uma boa alternativa de Descoberta usa essa vantagem, em vez de competir com o Google Maps ou com influenciadores.
+
+| # | Alternativa | Lado | Prós | Contras | Métrica | Onde entra a IA |
+|---|---|---|---|---|---|---|
+| D1 | **Kit de divulgação no salão** (I1): display com QR, frase do garçom, post | Restaurante → cliente | Ataca o dado mais forte (só 20% divulgam); barato; testável com o seu contato | Não funciona se o restaurante "não quer" divulgar (R2); efeito leva semanas para aparecer | % de restaurantes que divulgam; cadastros por QR | Gera o material com base no cardápio, no tom e nos horários vazios |
+| D2 | **QR de mesa sem app** (I2) | Cliente no salão | Contorna a Descoberta: pega quem já está lá; sem maquininha; o em Dobro prova que QR funciona | Só alcança quem já foi ao restaurante, então não traz gente nova; pode não contar como "usuário ativo" se exigir o app | % de mesas com check-in; quantos baixam o app depois | Fraca sozinha; entra ao combinar com D1 ou D4 |
+| D3 | **"Onde comer agora" para quem passa na rua** (geolocalização) | Cliente | Ataca a "invisibilidade" citada pelo blog Consumer | Depende de o cliente abrir o iFood na rua, e o hábito é o Maps (C3); difícil demonstrar ao vivo | Cupons pegos por proximidade | Ranqueia por intenção, horário e cupom |
+| D4 | **Pós-delivery → salão**: a IA sugere conhecer o salão de um restaurante de que a pessoa já pede | Cliente (e restaurante ganha) | Usa a vantagem exclusiva do iFood (histórico de pedidos); confiança já existe ("eu já gosto da comida"); toca o cliente no momento em que ele está no app | 75% dos restaurantes podem não ter salão, então é preciso filtrar; quem pede em casa pode preferir ficar em casa; usa dados de pedido (só fictícios no case) | % de quem recebe a sugestão e resgata cupom no salão em 30 dias | Escolhe o restaurante, o momento e a mensagem a partir do histórico (fictício) e explica o porquê ("você pediu 6 vezes do X; o salão fica a 2 km") |
+| D5 | **Recomendador conversacional** (I7) | Cliente | Fácil de entender na demonstração | É o que todo mundo faz; "uma conversa com IA, sozinha, não é um produto" (briefing); perde para a curadoria humana do em Dobro | Cupons pegos por conversa | Entende o pedido em linguagem natural |
+| D6 | **Roteiro curado por bairro ou temporada** (lição do em Dobro): "Comer Fora de dezembro no Centro" | Cliente | Copia o que funciona no em Dobro: curadoria, evento, urgência; um cartão de progresso ("3 de 8 lugares") também puxa retorno | Sem influenciador, a curadoria por IA perde credibilidade [especulando]; dá trabalho de conteúdo | Inscritos no roteiro; % que visita 2 ou mais lugares | Monta o roteiro a partir de avaliações e cupons; escreve as descrições |
+| D7 | **"Vale abrir meu salão no Comer Fora?"** (I8) | Restaurante | Ataca a oferta (os 75% só-delivery) | Depende da ambiguidade do 75%; o efeito no cliente é indireto | % que ativa o Comer Fora depois da simulação | Estima o ganho com base no bairro e nos pedidos (fictícios) |
+
+```mermaid
+quadrantChart
+    title Descoberta: valor x esforço em 3 dias
+    x-axis Pouco esforço --> Muito esforço
+    y-axis Pouco valor --> Muito valor
+    quadrant-1 Grandes apostas
+    quadrant-2 Fazer primeiro
+    quadrant-3 Talvez depois
+    quadrant-4 Evitar
+    D1 Kit do salao: [0.30, 0.65]
+    D2 QR de mesa: [0.40, 0.55]
+    D3 Na rua: [0.60, 0.40]
+    D4 Pos-delivery: [0.45, 0.80]
+    D5 Chat: [0.40, 0.30]
+    D6 Roteiro curado: [0.65, 0.60]
+    D7 Abrir salao: [0.60, 0.45]
+```
+
+As posições são julgamento meu [especulando].
+
+**Leitura:**
+- **D4 é a que mais usa o que só o iFood tem.** Ela também responde ao seu depoimento: você associa o iFood a delivery, e D4 transforma esse hábito em porta de entrada, em vez de brigar com ele [especulando].
+- **D1 é a mais barata e a mais testável** com o seu contato, mas depende de por que os 80% não divulgam (P2).
+- **Combinação possível: D4 + D2.** O cliente descobre pelo pedido de delivery (D4), vai ao salão e faz o check-in no QR (D2). Isso fecha o ciclo e gera dados para o restaurante. Nesse caso, o usuário principal da interface seria o **cliente**, com um painel simples para o restaurante.
+- **Contraexemplo para D4:** se a maioria dos restaurantes de que a pessoa pede for dark kitchen ou ficar longe, o funil se esvazia. Teste rápido: veja no seu histórico do iFood quantos dos seus 10 restaurantes mais pedidos têm salão e ficam a menos de 5 km.
+
+**Coleta específica:**
+- Para D4: o teste do histórico acima (5 min) e a pergunta para 5 amigos: "Você iria comer no salão de um restaurante de que você pede delivery, se ganhasse um desconto?".
+- Para D1: a P2 e a P10 para o seu contato.
+- Para D6: o resultado do em Dobro (7.1) já serve como evidência de que curadoria e temporada funcionam [acho que sim, dados do próprio projeto].
+
+### 7.8 Solução escolhida (26/11, 20h08): Kit do Salão com IA + QR de mesa (D1 + D2)
+
+**Sua formulação:** *"Eu uso a IA para fazer o display, ajudando na divulgação, e o usuário consegue acessar o app com o QR pra ter desconto, rapidamente."*
+
+**Por que você descartou as outras:** "onde comer agora" (D3) e algo parecido com o pós-delivery (D4) **já existem no app** [certeza, seu relato; eu não verifiquei]. O recomendador conversacional (D5) é possível, mas vale menos.
+
+```mermaid
+flowchart LR
+    A["Dono informa cardápio,<br/>tom e horários vazios"] --> B["IA gera o kit:<br/>display com QR, frase<br/>do garçom, post"]
+    B --> C["Display na mesa<br/>e no balcão"]
+    C --> D["Cliente lê o QR"]
+    D --> E["Página rápida:<br/>cadastro e cupom"]
+    E --> F["Cupom vale na próxima<br/>visita, em horário vazio"]
+    F --> G["Painel do dono:<br/>leituras, cadastros, resgates"]
+    G -.-> B
+```
+
+**Usuário principal da interface:** o **dono ou gerente do restaurante**, que gera o kit e acompanha o painel. O cliente usa só a página do QR [acho que sim, decorre da sua formulação; confirme].
+
+**Métricas candidatas**
+- Para o iFood: **% de restaurantes que ativam a divulgação** (o ponto de partida é 20%, briefing fictício).
+- Para o funil: **conversão de leitura do QR em cadastro** (a referência é 50% no totem, briefing fictício).
+- Opcional: resgates do cupom na volta, o que conecta com a seção 7.4.
+
+**Riscos**
+1. **A causa dos 20% pode não ser falta de material.** Se os restaurantes não divulgam por medo de canibalizar (R2, causa 4 da seção 2.2), um display bonito não muda nada [especulando; é a pergunta nº 1 da coleta].
+2. **O QR dá desconto para quem já está no salão.** Esse é o cliente que o dono tem medo de "taxar" (R2). **Mitigação:** o cupom vale para a **próxima visita, em horário vazio**. O restaurante não perde margem na conta atual e enche horário ocioso, e assim a primeira visita vira motivo para a segunda.
+3. **"Acessar o app com o QR"**: se o QR exigir baixar o app, a conversão cai muito. O em Dobro e o totem funcionam sem app ou só com o telefone [certeza para o em Dobro, 7.1]. Para a demonstração, uma página web com cadastro por telefone é mais rápida, com o app como passo seguinte opcional [acho que sim].
+4. **O produto pode já existir em parte.** O briefing cita o totem e materiais de salão. O diferencial é o kit **personalizado por IA**, o cupom **condicionado a horário vazio** e o **painel** que mostra o retorno [especulando sobre o que o iFood já oferece; pergunte ao seu contato se recebeu material do iFood].
+5. **Demonstração:** você precisa de dados de restaurante fictícios e de um fluxo que rode do começo ao fim sem você (critério do briefing).
+
+**Onde entra a IA:** (1) gerar o texto e o layout do display a partir do cardápio e do tom do restaurante; (2) sugerir o horário e o tamanho do desconto com base nos horários vazios; (3) opcional: resumir o painel em linguagem simples para o dono ("esta semana, 40 leituras e 18 cadastros; terça à tarde ainda está vazia").
+
+### 7.9 Evidência nova (26/11, 20h11): ninguém em CG conhece o Comer Fora. Será por cobertura?
+
+**O que você trouxe:** uma dona de restaurante e um amigo que configura iFood para restaurantes, os dois em Campo Grande, **não sabiam o que é o Comer Fora** (n = 2, e mais você = 3).
+
+**O que encontrei sobre onde o Comer Fora funciona**
+- Lançado em **29/04/2026**, "disponível apenas nas cidades de Campinas (SP) e Curitiba (PR)" [certeza, [Canaltech, 30/04/2026](https://canaltech.com.br/apps/alem-do-delivery-ifood-vai-oferecer-desconto-para-visitar-restaurantes/)].
+- Teste em Salvador em abril de 2026, depois Campinas e Curitiba, São Paulo em junho e Rio em outubro. O plano é chegar a "mais de 50 cidades brasileiras" [certeza, [Diário do Rio, 12/11/2026](https://diariodorio.com/rio-de-janeiro/2026/11/12/ifood-lanca-no-rio-aplicativo-de-descontos-para-quem-prefere-comer-fora.html)]. As duas fontes divergem sobre o mês de Campinas e Curitiba.
+- **Campo Grande não aparece em nenhuma fonte que consegui ler** [certeza de que não aparece; não prova que não exista]. Três outras páginas (Tecnoblog, Giro News e Bem Paraná) não abriram.
+
+**O que isso muda**
+1. **A evidência de Descoberta enfraquece.** Se o Comer Fora não opera em CG, quem mora lá não conhece porque **o produto não chegou**, e não porque está escondido. O problema ali é **cobertura**, não descoberta [acho que sim; falta confirmar se existe em CG]. Os 3 depoimentos não servem como prova de C1 nem de R1 em cidades onde o produto já está.
+2. **Mas o seu teste no app mostrou a aba.** Pergunta-chave: **que endereço estava no seu app** quando você achou o Comer Fora? Se era de São Paulo (a dica do briefing), fecha com a cobertura. Se era de Campo Grande, o produto existe aí e os 3 depoimentos voltam a valer como Descoberta.
+3. **Um dado público a favor do retorno:** no Rio, "63% dos clientes que usaram o Comer Fora voltaram aos restaurantes em menos de um mês" [acho que sim: dado do próprio iFood, sem metodologia, e "voltaram aos restaurantes participantes" pode ser outro restaurante, não o mesmo]. Isso contraria em parte o contraexemplo do "caçador de promoção não volta".
+4. **O diferencial da seção 7.4 enfraquece:** o iFood já oferece ao restaurante "programas de fidelidade com cartela de selos digital e cashback", além de dados de "frequência de visitas" e "pratos preferidos" [certeza, Diário do Rio]. O cartão de selos **já existe**. Isso não afeta a solução escolhida (7.8), mas tira força da tese de retorno.
+5. **Para a solução escolhida (D1 + D2), isso pode até ajudar:** o produto é novo (abril de 2026) e está em expansão para 50 cidades. Cada cidade nova começa com **restaurantes que não sabem o que é o Comer Fora**. Um kit de divulgação gerado por IA para o restaurante que acabou de entrar é exatamente o que uma expansão rápida precisa [especulando]. O argumento da apresentação passa de "restaurante não divulga" para "**restaurante que entra numa cidade nova precisa divulgar no primeiro dia**".
+
+**Resolvido em 26/11, 20h12:** o Comer Fora **está disponível em Campo Grande**, e você salvou um cupom de um restaurante daí [certeza, seu relato]. Os pontos 1 e 2 caem: **não é cobertura**. Os 3 depoimentos (você, a dona de restaurante e o configurador) voltam a valer como **evidência de Descoberta** dos dois lados, cliente e restaurante [acho que sim, n = 3, todos de CG].
+- Peso extra: o configurador trabalha justamente com o iFood de restaurantes. Se nem ele conhece, o canal pelo qual o iFood apresenta o Comer Fora ao restaurante (Portal, onboarding, comercial) provavelmente não está funcionando em CG [especulando].
+- Ressalva: não sabemos **quando** o Comer Fora chegou a CG. Se chegou há pouco, parte do desconhecimento é natural de lançamento. Isso reforça o argumento do ponto 5: o restaurante recém-chegado precisa de divulgação pronta.
+- **Próximo passo viável:** com o cupom salvo, faça o teste no restaurante (seção 4.2).
+
+**Coleta atualizada**
+- ~~Confirme no app se existe em CG~~ (confirmado). Anote quantos restaurantes aparecem em CG, para dimensionar a oferta local.
+- Para o seu amigo que configura iFood: o Portal do Parceiro mostra alguma opção de Comer Fora para restaurantes de CG?
