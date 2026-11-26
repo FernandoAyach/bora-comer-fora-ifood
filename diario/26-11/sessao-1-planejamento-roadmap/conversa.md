@@ -205,3 +205,17 @@ vou continuar aqui na verdade ai você vai atualizando o log na pasta, ok?
 ## 14:21 — Claude (coordenador)
 
 Combinado. A cada troca daqui, eu registro a conversa na íntegra no diário da pasta e faço o commit. Isso só funciona enquanto o seu Mac estiver ligado, com o app do Claude aberto. Se ele estiver desligado, eu guardo as mensagens e gravo tudo quando ele voltar.
+
+## 14:27 — Fernando
+
+vou fazer uma pesquisas e estudar um pouco sobre o Comer Fora e ai volto depois pra você compilar tudo num relatório de pesquisa, ok?
+
+## 14:27 — Claude (coordenador)
+
+Ok. Para o relatório sair útil, anote enquanto pesquisa:
+- **Fonte de cada achado** (link ou "usei o app"), para separar fato de impressão.
+- **Dores por etapa:** Descoberta, Reserva, Chegada, Consumo, Retorno.
+- **Lado de cada dor:** cliente ou restaurante. É isso que vai decidir a persona.
+- **Frases literais** de usuários (reviews, posts). Elas valem ouro no slide.
+
+Sugiro limitar a umas 2h, para sobrar tempo de fechar problema, persona e métrica hoje à noite. Quando voltar, pode colar tudo como estiver, mesmo bagunçado.
