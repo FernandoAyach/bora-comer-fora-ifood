@@ -137,6 +137,156 @@ Fica pendente ainda testar em loco.
 
 Vou analisar sua pesquisa e montar o relatório com achados, problemas, ideias e diagramas.
 
+## 15:17 — Claude (coordenador)
+
+O relatório de pesquisa está parado esperando você: apareceu no seu Mac um pedido de permissão para *apagar* arquivos na pasta `~/Developer/ifood`. Para escrever o relatório, nenhum arquivo precisa ser apagado. Por isso eu recusaria, a menos que o pedido mostre um arquivo temporário criado pelo próprio relatório.
+
 ## 15:18 — Fernando
 
 pode seguir normal, sem apagar
+
+## 15:26 — Claude (coordenador)
+
+O relatório está em `pesquisa/relatorio-pesquisa.md`, com 6 diagramas, e vou fazer o commit agora.
+
+- **Dores comprovadas:** estão no caixa e no retorno, como cupom que não aplica e cashback que some, e a causa é a operação do restaurante. Na descoberta, quase tudo ainda é hipótese.
+- **Persona recomendada:** o dono do restaurante, com IA para achar horários vazios e calcular o custo do cupom, um kit de divulgação e um QR de mesa sem app.
+- **Ponto a validar com o seu contato:** "75% só delivery" quer dizer "não tem salão" ou "tem salão, mas não usa o Comer Fora"?
+
+Qual resposta dele faria você abandonar essa recomendação?
+
+## 15:26 — Claude (coordenador)
+
+O relatório já está commitado. Agora o hook do diário também está gravando as sessões de bastidor que eu uso para escrever no seu Mac, e isso criou uma pasta extra cheia de mensagens internas em `diario/26-11/`. Posso apagar essa pasta e fazer o hook ignorar essas sessões? Como você pediu para não apagar nada, só faço com o seu ok.
+
+## 15:53 — Fernando
+
+Tem um case muito legal que funcionou bastante em Campo Grande, que é o CG em dobro. Ele tem uma proposta parecida e eu uso até. Faça uma pesquisa de mercado sobre ele e a atualize suas hipóteses.
+
+## 15:53 — Claude (coordenador)
+
+Vou pesquisar o CG em Dobro, comparar com o Comer Fora e revisar as hipóteses e a recomendação no relatório. Já fica uma pergunta para você responder como usuário: por que você usa o CG em Dobro, e não o Comer Fora?
+
+## 15:55 — Fernando
+
+Primeiro que eu nao conhecia o Comer Fora. Segundo, sempre associei o iFood a delivery mesmo. Terceiro que ja paguei o CG em dobro, que é 100 reais vitalicio e não faz sentido eu escolher pelo ifood se tenho o cg em dobro, a não ser que de pra juntar descontos, mas ai ja não sei
+
+## 15:55 — Claude (coordenador)
+
+Vou colocar esse depoimento no relatório. Cada motivo seu cai numa barreira diferente:
+1. **Não conhecia:** descoberta e visibilidade.
+2. **iFood é delivery:** modelo mental.
+3. **Já paguei R$100 no CG em Dobro:** custo afundado. Você já está preso ao concorrente.
+
+[especulando] Repare que os dois primeiros motivos são do lado do *cliente*, e isso enfraquece um pouco a recomendação de focar no restaurante. Já o terceiro abre uma ideia: em vez de competir com o CG em Dobro, o iFood poderia somar descontos a ele.
+
+Um contraexemplo: você é n=1 e mora em Campo Grande, onde o CG em Dobro é forte. Em São Paulo, que é onde o briefing manda testar, esse concorrente nem existe. Seu argumento se sustenta sem ele?
+
+## 15:55 — Fernando
+
+vale mais para campo grande mesmo, mas continua a pesquisa ai
+
+## 15:56 — Claude (coordenador)
+
+A seção sobre o CG em Dobro já está no relatório e o commit sai agora.
+
+- **O passe não é vitalício:** os R$ 99,90 valem até agosto de 2027 [certeza, A Crítica].
+- **O cupom vale uma vez por restaurante:** ele traz o cliente novo, mas ninguém cuida da segunda visita.
+- **Recomendação revisada:** a persona continua sendo o restaurante, mas o foco passa a ser trazer de volta quem veio uma vez. A métrica vira a taxa de segunda visita.
+
+Para testar a ideia com você mesmo: você já voltou a algum restaurante do CG em Dobro pagando preço cheio?
+
+## 15:57 — Fernando
+
+não
+
+## 15:57 — Claude (coordenador)
+
+Então o seu caso é justamente o contraexemplo da tese da segunda visita. Antes de jogar a tese fora, preciso entender o porquê, porque cada motivo leva a uma solução diferente:
+- **"Sem desconto, não compensa":** a dor é de preço. Um incentivo na segunda visita resolveria.
+- **"Gostei, mas esqueci do lugar":** a dor é de lembrança. Um lembrete ou CRM resolveria, e aí a tese se sustenta.
+- **"Não gostei tanto":** aí nada resolve, e a tese enfraquece.
+
+Qual desses é o seu caso?
+
+## 15:57 — Fernando
+
+gostei do lugar, mas a ideia de usar o cg em dobro é sempre tentar algo novo sabe, pra pegar o desconto tambem
+
+## 15:58 — Claude (coordenador)
+
+Isso muda a tese. [especulando] Você não deixou de voltar por esquecimento: a volta perdeu para "o próximo lugar novo com desconto". O próprio modelo de cupom de primeira visita ensina o cliente a buscar novidade. Então um lembrete sozinho não adianta. Para a segunda visita acontecer, o incentivo para voltar precisa valer mais que o da novidade. O Giftback do briefing, calibrado para isso, é um candidato.
+
+Me diga com suas palavras: que incentivo faria você trocar um lugar novo por voltar a um que você gostou?
+
+## 15:58 — Claude (coordenador)
+
+Atualizei a recomendação no relatório:
+- **Volta como novidade:** a IA oferece um prato que você ainda não provou, num horário vazio, e só usa desconto quando precisar.
+- **Dois grupos de clientes:** quem veio caçar promoção recebe essa volta-novidade, e quem vem por rotina recebe um lembrete simples.
+- **Teste barato:** você e 5 amigos escolhem entre "20% off", "prove o prato X por nossa conta" e "prefiro um lugar novo". Se a maioria escolher o lugar novo, a tese cai.
+
+## 15:59 — Fernando
+
+Eu trocaria um lugar novo por que eu gostei por: qualidade do restaurante + algum incentivo como cupons, selos, pontos, alguma coisa assim
+
+## 15:59 — Claude (coordenador)
+
+Faz sentido, mas aqui mora um risco. [certeza, pág. 4 do briefing] O iFood já oferece Giftback, CRM e fidelização no Retorno. E selos e pontos qualquer restaurante faz num cartão de papel. Se a sua solução for "programa de pontos", o gestor vai perguntar: "isso a gente já tem, o que muda?".
+
+Duas perguntas para achar o diferencial:
+1. Por que o Giftback que já existe não te faz voltar hoje? É porque você não sabe que ele existe, porque o valor é baixo ou porque ele só vale para aquele restaurante?
+2. Onde a IA faz o que um cartão de pontos não consegue fazer? Por exemplo: escolher *qual* incentivo dar para *qual* cliente, e *quando*, gastando o mínimo de desconto.
+
+## 16:00 — Fernando
+
+então, mas é o seguinte eu nunca usei o Comer Fora, descobri literalmente hoje
+
+## 16:00 — Claude (coordenador)
+
+Isso responde à minha pergunta, e é um dado importante. Para você, o Giftback não falhou: ele nunca chegou até você. A barreira está na **Descoberta**, antes do Retorno.
+
+Isso deixa duas teses na mesa:
+- **A. Descoberta:** as pessoas nem sabem que o Comer Fora existe. O seu caso e a pesquisa sustentam essa tese (o briefing diz que só 20% dos restaurantes divulgam no salão).
+- **B. Retorno:** quem usa uma vez não volta. Essa se apoia no CG em Dobro, não no Comer Fora.
+
+[especulando] Elas podem se encaixar: o restaurante divulga no salão, com QR e selos, e isso resolve a descoberta *e* já planta a volta. Mas você precisa escolher qual é o problema principal, porque é ele que define a métrica.
+
+Se só pudesse atacar uma, qual seria, e por quê?
+
+## 16:02 — Fernando
+
+acho que a A, deve valer tanto pro cliente como pro restaurante isso
+
+## 16:02 — Claude (coordenador)
+
+Ok, a Descoberta fica como problema principal. Concordo que ela tem dois lados: o cliente não acha o Comer Fora, e o restaurante não o divulga. Mas "vale para os dois" não basta para construir. Em 3 dias você faz uma interface principal, e alguém precisa ser o usuário dela.
+
+Contraexemplo: se o usuário for o *cliente*, a solução vira "melhorar a aba no app", que o iFood controla e você não. Se for o *restaurante*, ela vira "ferramenta que faz o restaurante divulgar no salão", e isso ataca direto o dado de que só 20% divulgam.
+
+Justifique com suas palavras: por que a Descoberta, e não o Retorno? E quem abre o seu app primeiro?
+
+## 16:03 — Fernando
+
+é simples, acho ser a descoberta pois nem tive a oportunidade de experienciar o retorno. Vamos elicitar alternativas para trabalhar esse problema
+
+## 16:04 — Claude (coordenador)
+
+Antes, um ajuste no argumento: "não experimentei o retorno" mostra que *você* travou na descoberta, mas não que ela é o maior problema. Na banca, use o dado do briefing, que é mais forte: só 20% dos restaurantes divulgam no salão, e você mesmo, usuário frequente do iFood, nunca tinha visto o Comer Fora.
+
+**Alternativas para a Descoberta**, agrupadas por onde o cliente está:
+
+**No salão** (usuário: restaurante)
+1. **Kit de divulgação com IA:** o restaurante informa o cardápio e os horários vazios, e a IA gera display de mesa, QR, post e texto para o garçom. Ataca direto os 20%.
+2. **QR de mesa sem app:** o cliente lê o QR, ganha o cupom na hora e o Comer Fora é apresentado ali mesmo, no salão.
+
+**Na rua** (usuário: cliente)
+3. **"Onde comer agora":** perto de você, com desconto *agora*, para converter quem está passando na frente. É a dor da invisibilidade dos blogs.
+
+**No app** (usuário: cliente)
+4. **Descoberta no pós-delivery:** a IA vê que você pede sempre de um restaurante que tem salão e sugere "coma lá com X% off". Usa o hábito de delivery a favor em vez de lutar contra ele.
+5. **Recomendador conversacional:** "quero algo novo, barato, perto, para sábado à noite" e a IA monta o roteiro com cupons.
+
+[especulando] As mais fortes para 3 dias são a 1 e a 4. A 1 ataca o número do briefing e tem IA no centro. A 4 explora os 65 milhões que já usam delivery, mas depende de dados que você teria que simular.
+
+Qual dessas te parece mais forte, e qual número mostraria que ela funcionou?
