@@ -149,3 +149,74 @@ _(sem texto)_
 
 ---
 
+## 14:17
+
+**Usuário:**
+
+<project_claude_message session="session_017Xt1WRiVQo7xCjE9atUkwN" thread_id="cmsg_01YVjYj3RWmpeCTR6zHvykbYKH4YBEVGRPvEcD3Vm2TSgr">
+<relay from="coordinator" session="session_017Xt1WRiVQo7xCjE9atUkwN" current-time="2026-11-26T18:16:44Z">
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      Respostas do Claude, parte 2 de 2 (verbatim). Depois desta, pode gravar e fazer o commit.
+      
+      === C5 (14:07) ===
+      Há dois caminhos, e eu recomendo usar os dois:
+      
+      1. **Acesso à pasta no seu Mac (já dá para fazer hoje).** Eu abro uma frente de trabalho apontando para `~/Developers/ifood` e você aprova um pedido de acesso no app. É por aí que dá para montar o hook do diário de bordo, que precisa ficar no seu Claude Code local.
+      2. **Repositório no GitHub (recomendo criar).** [acho que sim] Ele resolve três coisas que você vai precisar:
+         - histórico do que mudou, que vira material para o slide de processo;
+         - deploy fácil num link público, já que Vercel e Netlify leem direto do GitHub;
+         - trabalho no código mesmo com o Mac fechado.
+      
+      Crie o repo, de preferência privado até a entrega, e me mande o link. Eu adiciono o repositório ao projeto.
+      
+      Quer que eu já comece o hook do diário pela pasta local? Me confirme também que o caminho é `~/Developers/ifood`, dentro da sua pasta de usuário.
+      
+      === C6 (14:10) ===
+      Criei o repositório git local na branch main. A pasta que existe no seu Mac é `~/Developer/ifood`, sem o "s", então usei essa. O commit inicial tem o `prompt.md` com o seu roadmap. Se quiser, o próximo passo é montar o hook do diário de bordo.
+      
+      === C7 (14:12) ===
+      O hook vai sair no formato que você pediu. Um limite, porém: [certeza] ele só registra as sessões do Claude Code no seu Mac. Este chat roda fora dele, então o hook não vê esta conversa. Por isso vou deixar a conversa de hoje registrada à mão como `26-11/sessao-1-planejamento-roadmap`.
+      
+      === C8 (14:14) ===
+      Antes de abrir o Claude Code, falta um passo seu. O hook do diário já está pronto e commitado, mas só passa a valer quando você criar `~/Developer/ifood/.claude/settings.json` com o conteúdo JSON do hook Stop (o mesmo que você propôs na thread). Depois disso, abra uma sessão nova nessa pasta e cole o contexto abaixo:
+      
+      [bloco de contexto colado:]
+      Contexto: estou fazendo o case "AI Builder – iFood Comer Fora" (PDF do briefing: peça que eu cole se precisar). Entrega em 30/11/2026.
+      
+      O que será avaliado: uma solução FUNCIONANDO num link (interface, lógica, dados guardados, IA integrada), que alguém usa do começo ao fim sem depender de mim. Também um slide de processo com prompts, APIs/ferramentas (e por quê) e riscos. Critérios: diagnóstico do problema, solução funcionando, profundidade técnica, visão de negócio, domínio da solução. Só dados fictícios ou públicos; nada de dados internos do iFood nem dados pessoais.
+      
+      Roadmap:
+      - 26/11: usar o Comer Fora, pesquisa pública, fechar 1 problema + 1 persona + 1 métrica.
+      - 27/11: fatia vertical funcionando e publicada; teste com usuário.
+      - 28/11: ajustes, IA e tratamento de riscos; congelar escopo.
+      - 29/11: polimento, slide de processo, roteiro da demo de 8 min, ensaio.
+      - 30/11: prévia com orientador e envio.
+      
+      Decisões até agora:
+      - A solução pode ser uma mudança no app: mapear a jornada (Descoberta→Reserva→Chegada→Consumo→Retorno) e construir só a fatia afetada, com visual próprio ("conceito para o case").
+      - Prova de resultado: métrica instrumentada no app, testes com 2 a 3 usuários reais (sem dados pessoais, identificados como U1/U2) e projeção com premissas declaradas.
+      - Em aberto: persona (cliente que reserva ou restaurante parceiro). O briefing destaca que 75% dos restaurantes só fazem delivery e só 20% divulgam o Comer Fora no salão.
+      
+      Repo: git local na branch main, sem GitHub. Diário de bordo em diario/DD-MM/sessao-N-tema/, gravado pelo hook. O registro da sessão 1 (planejamento) já está lá.
+      
+      Como quero trabalhar: questione minhas ideias, use contraexemplos, marque a confiança das afirmações e responda em português.
+      [fim do bloco]
+      
+      Comece pela decisão de persona. É ela que trava o dia 27.
+      
+      Observação para o arquivo: em C8, o JSON do settings.json aparecia na íntegra; copie-o do seu próprio hook.
+  </note>
+</relay>
+</project_claude_message>
+
+**Claude:**
+
+Reescrevi o registro da sessão 1 com a conversa na íntegra, não mais um resumo. O arquivo `diario/26-11/sessao-1-planejamento-roadmap/conversa.md` segue a ordem da conversa e alterna "Fernando" e "Claude (coordenador)", com horário em UTC-4. Seus prompts e as respostas do coordenador estão no texto original. Está commitado (`a5f793e`).
+
+Na mensagem das 14:14 do coordenador, o JSON do hook estava resumido, então coloquei no lugar o conteúdo exato que o `settings.json` precisa ter.
+
+O hook ainda não está ativo: ele só começa a registrar depois que você criar o `.claude/settings.json` com o conteúdo da minha mensagem anterior.
+
+---
+

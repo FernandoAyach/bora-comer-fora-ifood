@@ -189,3 +189,19 @@ Comece pela decisão de persona. É ela que trava o dia 27.
 ## 14:15 — Fernando
 
 vou continuar la, mas a sessão que vc registrou nao tem os prompts na integra, atualize isso
+
+## 14:15 — Claude (coordenador)
+
+A sessão 1 do diário vai ser reescrita com toda a conversa de hoje, palavra por palavra e com os horários, no lugar do resumo.
+
+## 14:17 — Claude (coordenador)
+
+A sessão 1 do diário agora traz a conversa de hoje inteira, com os horários, e já está commitada. Para o hook começar a registrar, falta só você criar o `.claude/settings.json`.
+
+## 14:21 — Fernando
+
+vou continuar aqui na verdade ai você vai atualizando o log na pasta, ok?
+
+## 14:21 — Claude (coordenador)
+
+Combinado. A cada troca daqui, eu registro a conversa na íntegra no diário da pasta e faço o commit. Isso só funciona enquanto o seu Mac estiver ligado, com o app do Claude aberto. Se ele estiver desligado, eu guardo as mensagens e gravo tudo quando ele voltar.
