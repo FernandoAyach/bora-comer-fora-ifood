@@ -290,3 +290,55 @@ Antes, um ajuste no argumento: "não experimentei o retorno" mostra que *você* 
 [especulando] As mais fortes para 3 dias são a 1 e a 4. A 1 ataca o número do briefing e tem IA no centro. A 4 explora os 65 milhões que já usam delivery, mas depende de dados que você teria que simular.
 
 Qual dessas te parece mais forte, e qual número mostraria que ela funcionou?
+
+## 16:08 — Fernando
+
+O 3 tem no ifood, literalmente. A 4 também tem meio que isso no app. A 5 pode até ser, mas vejo o 1 + 2 como mais vantajoso. Eu uso a IA para fazer o display, ajudando na divulgação e o usuário consegue acessar o app com o QR pra ter desconto, rapidamente
+
+## 16:08 — Claude (coordenador)
+
+Concordo com 1 + 2, e o motivo que você deu é bom: o 3 e o 4 já existem, então não seriam diferencial. Além disso, a combinação ataca o dado mais forte do briefing e põe a IA no centro. [certeza] Mas dois furos podem derrubar a ideia na banca:
+
+**1. Por que só 20% divulgam?** Se a causa for *falta de material*, o kit resolve. Se for *medo de dar desconto a quem já viria* (a pesquisa mostra isso, com fontes do Instagram), um display bonito não muda nada. Essa é a pergunta mais importante para o seu contato no restaurante.
+
+**2. Quem lê o QR já está no salão.** Dar desconto na hora para essa pessoa é justamente o que o restaurante teme. [especulando] Uma saída é o QR dar o desconto na *próxima* visita, em horário vazio. Assim ele vira descoberta do Comer Fora sem canibalizar a conta de hoje. E de quebra recupera um pedaço da tese do retorno.
+
+**Métrica candidata:** % de restaurantes que ativam a divulgação e leituras do QR que viram cadastro no Comer Fora.
+
+Você consegue falar com o seu contato hoje ou amanhã cedo para tirar a dúvida do ponto 1?
+
+## 16:11 — Fernando
+
+Perguntei pra uma donad e restaurante e pra um amigo meu que configura iFood pros outros. Nenhum dos dois sabiam o que era o Comer Fora
+
+## 16:11 — Claude (coordenador)
+
+Esse dado é forte, e principalmente o do seu amigo: se nem quem configura iFood para restaurantes conhece o Comer Fora, o problema começa antes do medo de canibalizar. A causa dos 20% pode ser **desconhecimento**. Então o kit precisa fazer mais do que gerar o display: precisa *explicar o Comer Fora ao dono* e mostrar quanto ele ganha.
+
+Mas antes de usar isso na banca, falta checar uma coisa. [especulando] Pode ser que o Comer Fora nem esteja disponível em Campo Grande, já que o briefing manda testar com endereço de São Paulo. Se for isso, o problema é cobertura, não descoberta. Vou verificar.
+
+Você viu a aba Comer Fora no app usando um endereço de Campo Grande ou de São Paulo?
+
+## 16:12 — Fernando
+
+Ta disponivel, salvei um desconto aqui inclusive
+
+## 16:12 — Claude (coordenador)
+
+Então a evidência se sustenta. [certeza, pelo seu teste] O Comer Fora existe na cidade, e mesmo assim nem a dona de restaurante nem quem configura iFood sabiam o que era. Agora são três pessoas que não conheciam, contando você, e a tese da Descoberta pelo lado do restaurante sai mais forte.
+
+Como você já tem o cupom, vale usá-lo no restaurante hoje ou amanhã. Repare em três coisas: se o garçom sabe aplicar o cupom, se há algum display no salão e quanto tempo leva para fechar a conta. Esse é o seu "antes" para a demo.
+
+## 16:12 — Claude (coordenador)
+
+A pesquisa de cobertura trouxe dois achados que reforçam o kit.
+- **O Comer Fora é novo:** foi lançado em abril de 2026 e está sendo levado para mais de 50 cidades [certeza, Canaltech]. Então cada cidade nova tem restaurantes que ainda precisam divulgar do zero.
+- **O iFood já tem cartela de selos e cashback:** isso confirma que focar no retorno não seria diferencial.
+
+## 16:13 — Fernando
+
+Documenta essa nossa nova análise no relatório de pesquisa e lembra de atualizar o diário também
+
+## 16:14 — Claude (coordenador)
+
+Vou consolidar a análise de hoje numa seção de decisão no relatório, com um diagrama do fluxo da solução, e completar o diário da sessão 2 com a conversa inteira.
