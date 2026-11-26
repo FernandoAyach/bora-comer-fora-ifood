@@ -15,6 +15,7 @@
 2. **Onde a experiência quebra, ela quebra no salão, não no app.** As reclamações reais são de cupom ou cashback que não aplica, atendente que não sabe o fluxo e suporte que não tem por onde atender quem não tem pedido de delivery [certeza que os casos existem, Reclame Aqui; frequência desconhecida].
 3. **O gargalo mais citado no briefing é do restaurante:** só 20% dos restaurantes ativos divulgam o Comer Fora no salão e 75% dos parceiros operam só com delivery [certeza, briefing].
 4. **Minha recomendação de foco:** atacar o **salão como canal de aquisição**, com persona principal **dono/gerente do restaurante** e efeito medido no cliente. Detalhes e argumentos contra na seção 3.
+5. **Atualização de 26/11 (seção 7):** o CG em Dobro mostra que a primeira visita com desconto já tem dono nas cidades em que ele atua, e que ninguém cuida da **segunda visita**. A recomendação passa a ter o retorno como centro.
 
 ```mermaid
 flowchart LR
@@ -256,6 +257,8 @@ flowchart LR
 
 ### 3.5 Recomendação (você decide)
 
+> Revisada na seção 7.4 depois da pesquisa sobre o CG em Dobro.
+
 **Combinar I3 + I1 + I2 num fluxo só, para o dono do restaurante:**
 
 ```mermaid
@@ -350,3 +353,128 @@ Pergunte a 5 a 10 pessoas que usam iFood: "Você sabe que dá para pegar descont
 - **Rob Fitzpatrick, *The Mom Test*.** Como perguntar ao seu contato sem induzir a resposta. Curto e direto ao ponto para a seção 4.1.
 - **Parker, Van Alstyne e Choudary, *Platform Revolution*.** Por que plataformas de dois lados travam por um dos lados (aqui, o restaurante) e como resolver o "ovo e galinha".
 - **Andrew Chen, *The Cold Start Problem*.** Como redes atingem massa crítica bairro a bairro; ajuda a pensar se vale concentrar o piloto numa região.
+- **Utpal Dholakia, "How Businesses Fare with Daily Deals" (2011, estudo sobre Groupon e similares).** Mostra quantos clientes de promoção voltam ou não, que é o risco central do encaixe de segunda visita (seção 7.4).
+
+---
+
+## 7. Atualização de 26/11: o que o CG em Dobro muda
+
+> Pesquisa na web em 26/11, com depoimento seu. Quase todos os números vêm do próprio projeto, repassados por matérias de imprensa. Nenhuma fonte independente os confirma.
+
+### 7.1 Como o CG em Dobro funciona
+
+| Item | O que encontrei | Confiança e fonte |
+|---|---|---|
+| Proposta | "Compre um prato e ganhe outro" (o segundo de valor igual ou menor sai grátis), **uma vez por restaurante** | [certeza] [A Crítica, 03/08/2026](https://acritica.net/light/campo-grande-em-dobro-restaurantes-pre-venda/); [Diário do Pará](https://diariodopara.com.br/cotidiano/app-belem-em-dobro-anuncia-3a-edicao-para-comer-em-dobro-em-restaurantes-veja-onde-e-como-participar/) |
+| Preço para o cliente | Pagamento único de **R$ 99,90** na pré-venda de 06/08/2026, sem mensalidade e sem renovação automática | [certeza] A Crítica |
+| Validade | Cupons valem **até agosto de 2027**. Então não é vitalício: é uma "temporada" de um ano | [certeza] A Crítica; [Correio do Estado](https://correiodoestado.com.br/cidades/aplicativo-nasceu-da-paixao-pela-gastronomia/471711/) |
+| Tamanho em CG | +100 estabelecimentos, +130 cupons, "+R$ 5 mil em benefícios" | [certeza que foi divulgado] A Crítica, Correio do Estado |
+| Validação | QR code no estabelecimento, sem maquininha | [certeza] Correio do Estado |
+| Regras do restaurante | "Cada restaurante faz a sua regra" sobre horário, pratos e dias da semana | [certeza] para Belém (Diário do Pará); [acho que sim] que vale para CG, pois é a mesma empresa |
+| Quem está por trás | Rede nacional **Brasil em Dobro**, criada em Florianópolis em 2023 por influenciadores. Em cada cidade, criadores locais fazem a curadoria (em CG, as do perfil Comer em CG) | [certeza] A Crítica; [Jornal do Comércio, 17/03/2026](https://www.jornaldocomercio.com/ge2/noticias/2026/03/1241002-tour-gastronomico-de-porto-alegre-chega-a-canoas-e-deve-movimentar-rs-100-milhoes.html) |
+| Escala nacional | 17 ou 18 cidades, "+2,3 mil restaurantes", "cerca de 200 mil usuários ativos" | [acho que sim]: dado do próprio projeto, e as fontes divergem no número de cidades |
+| Clientes novos | "64% dos usuários visitam pela primeira vez" (A Crítica); "72% de novos clientes" em POA (Jornal do Comércio) | [acho que sim]: dado do próprio projeto, sem metodologia |
+| Movimento | POA "movimentou cerca de R$ 60 milhões" em 2025 | [acho que sim]: dado do próprio projeto |
+| Preço sobe com a marca | Em POA, foi de R$ 119,90 em 2023 para **R$ 249,90** em 2026, com +250 restaurantes | [certeza] [Jornal do Comércio 2023](https://www.jornaldocomercio.com/ge2/noticias/2023/10/1125696-compre-um-prato-e-ganhe-outro-influenciadoras-criam-guia-com-descontos-em-mais-de-150-restaurantes-de-porto-alegre.html) e 2026 |
+| Escassez | A pré-venda de POA em 2023 (+2 mil passes) "foi vendida em menos de 30 minutos"; em CG houve sorteio de iPhone para quem comprou na pré-venda | [certeza que foi dito] Jornal do Comércio 2023, A Crítica |
+| Quanto o restaurante paga | **Não encontrei.** Nenhuma fonte diz se o restaurante paga taxa ou entra de graça | Lacuna: pergunte ao seu contato |
+| Reclamações | App de POA tem nota **2,3 com 342 avaliações**: cai na pré-venda, é ruim em acessibilidade, "a ideia é ótima, o aplicativo é péssimo em execução". O CG tem 7 avaliações (pouco para concluir) | [certeza] [App Store POA](https://apps.apple.com/br/app/poa-em-dobro/id6467032392); [mwm.ai](https://mwm.ai/apps/cg-em-dobro/6789332056) |
+
+Existem cópias do modelo (o Tudo em Dobro, no Paraná, é de outra empresa), o que sugere que ele é fácil de replicar [certeza que a cópia existe, App Store].
+
+### 7.2 Seu depoimento (U0)
+
+Você **não conhecia o Comer Fora**, **sempre associou o iFood a delivery** e **já pagou o CG em Dobro**, então não vê por que escolher o iFood, a não ser que os descontos se somem.
+
+É n = 1, de alguém de Campo Grande que já é cliente do concorrente. Mesmo assim, o depoimento acerta três pontos de uma vez:
+- confirma **C1** (não sabe que o Comer Fora existe) e **C2** (iFood = delivery), que antes eram só o seu teste e o Gemini;
+- cria um problema novo, o **C10**: nas cidades que têm um "em Dobro", o cliente já pagou por um pacote de descontos para comer fora. O custo afundado puxa o uso para lá ("já paguei, então vou usar").
+
+Uma correção: pelas fontes, o passe **não é vitalício**, ele vence em agosto de 2027 [certeza, A Crítica]. Isso importa, porque **todo ano o cliente decide de novo** se compra. Essa é uma janela para o iFood.
+
+Se os descontos se somam: **não encontrei regra pública**. Como cada restaurante define as próprias regras no em Dobro, a resposta provavelmente muda de restaurante para restaurante [especulando]. Fica na coleta (7.5).
+
+### 7.3 Comparação
+
+```mermaid
+flowchart TB
+    subgraph EMD["CG em Dobro"]
+        e1["Descoberta:<br/>influenciadora local faz a curadoria"] --> e2["Compra:<br/>passe pago R$ 99,90, 1 ano"]
+        e2 --> e3["Consumo:<br/>2 por 1, QR, sem maquininha"]
+        e3 --> e4["Retorno:<br/>nada; o cupom vale<br/>1 vez por restaurante"]
+    end
+    subgraph CF["iFood Comer Fora"]
+        f1["Descoberta:<br/>aba escondida no app de delivery"] --> f2["Compra:<br/>cupom grátis"]
+        f2 --> f3["Consumo:<br/>código no caixa ou maquininha"]
+        f3 --> f4["Retorno:<br/>Giftback, CRM, WhatsApp"]
+    end
+    e4 -. "buraco que o<br/>Comer Fora pode ocupar" .-> f4
+
+    classDef forte fill:#d1e7dd,stroke:#146c43,color:#000
+    classDef fraco fill:#f8d7da,stroke:#b02a37,color:#000
+    class e1,e3,f4 forte
+    class e4,f1 fraco
+```
+
+| | CG em Dobro | Comer Fora |
+|---|---|---|
+| Quem descobre o restaurante por você | Criadora local em quem você confia | O algoritmo de um app de delivery |
+| Compromisso do cliente | Pagou, então quer recuperar o valor | Nenhum (cupom grátis) |
+| Força do desconto | 50% em 2 pratos, fácil de entender | Varia; "desconto na conta" |
+| Controle do restaurante | Define dias, horários e pratos | Não está claro [acho que sim, pouco controle] |
+| Hardware | Nenhum | Maquininha no fluxo de cashback |
+| Sensação | Evento, temporada, escassez | Recurso permanente, sem urgência |
+| Retorno ao mesmo restaurante | Não cobre | É o que o produto diz fazer (Giftback, CRM) |
+| Escala | ~200 mil usuários [acho que sim] | 2,5 mi [briefing, fictício] |
+
+### 7.4 O que confirma, derruba ou muda
+
+**Confirma**
+- **R2 (medo de canibalizar) tem solução conhecida:** deixar o restaurante escolher dias, horários e pratos. Um 2 por 1 é muito mais agressivo que os cupons do iFood e mesmo assim atrai +100 restaurantes em CG [certeza do número divulgado]. Isso reforça a **I3 (horário ocioso)** [acho que sim].
+- **R3 (maquininha) atrapalha:** o modelo que cresce valida com QR, sem hardware. Isso reforça a **I2 (QR de mesa)** [acho que sim].
+- **Descoberta depende de confiança, não de lista.** Quem faz o CG em Dobro funcionar é a curadoria local, e o Comer Fora não tem isso [especulando sobre a causa, mas é a diferença mais visível].
+
+**Derruba ou enfraquece**
+- **"Falta desconto" não é o problema.** O cliente que quer economizar já tem uma opção mais forte. Competir com o iFood dando mais desconto que um 2 por 1 sai caro e não diferencia [especulando].
+- **A I7 ("onde comer agora") fica mais fraca:** um chat de recomendação não substitui a confiança de uma criadora local.
+
+**Muda**
+- **Novo problema, C10:** concorrência com clubes de desconto pagos, com custo afundado. Etapa: Descoberta. Evidência: seu depoimento (n = 1) + a existência da rede em 17 ou 18 cidades.
+- **Novo encaixe para o Comer Fora: a segunda visita.** O em Dobro vale uma vez por restaurante e para aí. O restaurante ganha um cliente novo (64% a 72%, pelo projeto) e não tem ferramenta para trazê-lo de volta. É justamente a etapa de Retorno do briefing (CRM, Giftback). Em vez de brigar pela primeira visita, o Comer Fora pode ser **o que transforma a primeira visita em cliente fiel**, venha ela de onde vier [especulando, mas coerente com os dados].
+- **Contraexemplo a esse encaixe:** quem caça promoção pode não voltar para pagar preço cheio. Os estudos sobre Groupon apontaram exatamente isso [acho que sim, ver Dholakia na seção 6]. Se o retorno de clientes do em Dobro for muito baixo mesmo com Giftback, o encaixe cai.
+
+**Recomendação revisada** (antes: I3 + I1 + I2):
+
+Continuo recomendando a persona **dono do restaurante**, e o CG em Dobro reforça isso: ele mostra que o restaurante aceita dar muito desconto quando tem controle e recebe cliente novo. O que muda é o centro da solução. Ele sai da primeira visita e vai para a **segunda**:
+
+```mermaid
+flowchart LR
+    A["Cliente novo chega<br/>(em Dobro, Comer Fora, rua)"] --> B["QR de mesa:<br/>deixa o telefone e ganha<br/>Giftback para a 2ª visita"]
+    B --> C["IA escolhe quando e com que<br/>oferta chamar de volta,<br/>de preferência em horário ocioso"]
+    C --> D["Cliente volta"]
+    D --> E["Painel: taxa de 2ª visita<br/>e custo por cliente que voltou"]
+    E -.-> C
+```
+
+- **Métrica principal:** taxa de segunda visita em 60 dias entre clientes captados no QR.
+- **Ideias que sobem:** I4 (CRM de retorno, que agora é o centro), I2 e I3. **Ideias que descem:** I1 (vira um apoio) e I7.
+- **Risco que continua:** o briefing diz que a Reserva já tem CRM e Giftback. O diferencial precisa ser a IA decidir **quem chamar, quando e com quanto**, em vez de só disparar mensagem.
+
+### 7.5 Coleta de dados nova
+
+**Para você, como cliente do CG em Dobro (U0)**
+1. Quantos cupons você já usou desde agosto? Em quantos restaurantes que você não conhecia?
+2. **Você voltou a algum deles pagando preço cheio?** Esse é o teste mais barato do encaixe de "segunda visita".
+3. Algum restaurante recusou o cupom ou impôs regra (dia, prato)? Como foi no caixa, comparado com o que se vê no Reclame Aqui do Comer Fora?
+4. Você compraria de novo em agosto de 2027? O que te faria trocar pelo iFood?
+
+**Para o seu contato com restaurante**
+- P11. Você está no CG em Dobro (ou conhece quem está)? Paga alguma coisa para entrar? Quais regras colocou?
+- P12. Quantos clientes do em Dobro voltaram sem cupom? Você tem como saber?
+- P13. Se uma ferramenta trouxesse de volta quem veio pelo em Dobro, quanto isso valeria para você?
+- P14. Aceita somar cupom do iFood com o do em Dobro na mesma conta?
+
+**Fontes públicas**
+- Termos de uso do app CG em Dobro: regras de acumulação e do restaurante.
+- Instagram do Comer em CG e do Brasil em Dobro: comentários de clientes e de restaurantes.
+- Avaliações do app no Google Play: há mais volume que na App Store em CG?
