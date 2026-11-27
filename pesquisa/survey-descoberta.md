@@ -1,6 +1,6 @@
 # Survey: descoberta do Comer Fora
 
-Criado em 27/11/2026, revisado no mesmo dia (saíram a grade de apps e clubes, a pergunta sobre outros apps de comida e a de substituto ou complemento de clube; depois, novas opções na P11 e o "sem mensalidade" mais explícito no texto do bloco 3). Objetivo: medir, com números, se quem usa o iFood conhece o Comer Fora, por onde ficou sabendo, e se usaria depois de conhecer. Apoia a decisão de 26/11 (o problema principal é a Descoberta).
+Criado em 27/11/2026, revisado no mesmo dia (saíram a grade de apps e clubes, a pergunta sobre outros apps de comida e a de substituto ou complemento de clube; depois, a P11 foi reescrita e o texto do bloco 3 passou a dizer "gratuita", na versão validada pelo Fernando no Google Forms). Objetivo: medir, com números, se quem usa o iFood conhece o Comer Fora, por onde ficou sabendo, e se usaria depois de conhecer. Apoia a decisão de 26/11 (o problema principal é a Descoberta).
 
 ## 0. Antes de enviar
 
@@ -83,7 +83,7 @@ Texto para o WhatsApp:
 
 Texto da seção (neutro, sem adjetivos):
 
-> O iFood tem uma função chamada **Comer Fora**. Você pega um cupom de desconto no app e mostra o código no restaurante para ter desconto na conta. Não precisa pedir delivery. É grátis: não tem mensalidade nem assinatura, diferente de clubes de desconto pagos. Em alguns restaurantes, também dá para informar o celular no caixa e receber cashback para usar depois.
+> O iFood tem uma função gratuita chamada **Comer Fora**. Você pega um cupom de desconto no app e mostra o código no restaurante para ter desconto na conta. Não precisa pedir delivery e não tem mensalidade. Em alguns restaurantes, também dá para informar o celular no caixa e receber cashback para usar depois.
 
 **P8. Isso é algo que você não sabia, ou já sabia?** (múltipla escolha, obrigatória)
 - Não sabia
@@ -104,16 +104,12 @@ Texto da seção (neutro, sem adjetivos):
 
 **P11. O que impediria você de usar? Marque até 2.** (caixas de seleção, opcional)
 - Os restaurantes que eu frequento não participam
+- O desconto é pequeno demais para compensar
+- Já uso outro clube de desconto
 - Medo de o desconto não funcionar na hora de pagar
 - Prefiro não depender de app no restaurante
-- Já uso outro clube de desconto
-- Tamanho do desconto pequeno
-- Quantas vezes posso usar esse cupom
-- Quais pratos estão participando
-- Se as datas para usar o cupom são muito limitadas
-- Nada me impediria
-
-> Opções revisadas em 27/11 a partir do feedback de um amigo do Fernando. Três delas (quantas vezes, quais pratos, quais datas) são dúvidas sobre as regras do cupom, e não rejeição: se forem muito marcadas, apontam para falta de informação, o que conversa com a hipótese da Descoberta.
+- Os pratos que participam não me interessam
+- Os dias e horários para usar são muito limitados
 
 **P12. Se você visse na mesa de um restaurante um QR code dizendo "ganhe desconto do iFood na sua próxima visita", você escanearia?** (múltipla escolha, obrigatória)
 - Sim
@@ -135,7 +131,7 @@ Texto da seção (neutro, sem adjetivos):
 4. **Canal de descoberta:** distribuição da P7. Esta é a ligação direta com a solução (kit no salão + QR).
 5. **Intenção:** distribuição da P9 e % com nota 9 ou 10. Intenção declarada costuma superestimar o uso real, então trate esse número como **teto**, não como previsão.
 6. **Teste da solução:** % de "Sim" na P12.
-7. **Barreiras:** P11, com atenção para "Já uso outro clube de desconto" (concorrência), "Os restaurantes que eu frequento não participam" (oferta, não descoberta) e a soma das três dúvidas sobre regras do cupom (falta de informação).
+7. **Barreiras:** P11, com atenção para "Já uso outro clube de desconto" (concorrência), "Os restaurantes que eu frequento não participam" (oferta, não descoberta) e as regras do cupom (pratos, dias e horários, tamanho do desconto), que indicam problema de oferta, não de descoberta.
 8. **Recortes:** tudo acima por cidade (P1) e por frequência de comer fora (P3). Quem come fora toda semana é o público que importa.
 
 Ferramenta: a planilha do Google Forms basta (TABELA DINÂMICA e CONT.SE). Se quiser, um script em Python com `statsmodels.stats.proportion.proportion_confint(method="wilson")` calcula os intervalos.

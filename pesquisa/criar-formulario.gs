@@ -64,10 +64,9 @@ function criarFormulario() {
   var bloco3 = form.addPageBreakItem()
     .setTitle('Conhecendo o Comer Fora')
     .setHelpText(
-      'O iFood tem uma função chamada Comer Fora. Você pega um cupom de desconto no app ' +
+      'O iFood tem uma função gratuita chamada Comer Fora. Você pega um cupom de desconto no app ' +
       'e mostra o código no restaurante para ter desconto na conta. Não precisa pedir ' +
-      'delivery. É grátis: não tem mensalidade nem assinatura, diferente de clubes de ' +
-      'desconto pagos. Em alguns restaurantes, também dá para informar ' +
+      'delivery e não tem mensalidade. Em alguns restaurantes, também dá para informar ' +
       'o celular no caixa e receber cashback para usar depois.'
     );
 
@@ -94,14 +93,12 @@ function criarFormulario() {
 
   ateDois(form, 'O que impediria você de usar? Marque até 2.',
     ['Os restaurantes que eu frequento não participam',
+     'O desconto é pequeno demais para compensar',
+     'Já uso outro clube de desconto',
      'Medo de o desconto não funcionar na hora de pagar',
      'Prefiro não depender de app no restaurante',
-     'Já uso outro clube de desconto',
-     'Tamanho do desconto pequeno',
-     'Quantas vezes posso usar esse cupom',
-     'Quais pratos estão participando',
-     'Se as datas para usar o cupom são muito limitadas',
-     'Nada me impediria']);
+     'Os pratos que participam não me interessam',
+     'Os dias e horários para usar são muito limitados']);
 
   multipla(form, 'Se você visse na mesa de um restaurante um QR code dizendo "ganhe desconto do iFood na sua próxima visita", você escanearia?',
     ['Sim', 'Talvez', 'Não'], true);
