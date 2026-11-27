@@ -24,13 +24,26 @@ Os critérios foram combinados **antes** de ver os dados.
 |---|---|---|---|
 | H1 | Usuários do iFood não conhecem o Comer Fora | **50% ou mais** já ouviram falar ("estamos trabalhando com a maioria") | P6 |
 | H2 | Conhecer os benefícios gera interesse | A **mediana** da intenção de 0 a 10 for **5 ou menos** | P9 |
-| H3 | As barreiras são de **informação** (quantas vezes, quais pratos, quais datas), não de **valor** (desconto pequeno, restaurantes não participam, outro clube) | As barreiras de informação forem **menos marcadas** que as de valor | P11 |
+| H3 | Depois de conhecer o Comer Fora, a principal barreira é a **oferta** dos restaurantes, e não a **confiança** no app | A proporção de respondentes que marcam pelo menos uma opção de **Confiança** for **maior** que a de quem marca pelo menos uma de **Oferta** | P11 |
 
 **Como ler as combinações:**
 - Se H1 se confirmar e H2 cair, as pessoas não conhecem, mas também não querem usar. Nesse caso o gargalo **não é a descoberta**.
-- Se H3 se confirmar, as barreiras de informação reforçam o kit no salão, que explica as regras na hora. Se H3 cair, as barreiras de valor indicam que **divulgar não basta**.
+- Se a **Oferta** dominar (H3 se confirma), a solução precisa trazer mais restaurantes e ofertas melhores, e o kit também precisa convencer o dono do restaurante, não só o cliente.
+- Se a **Confiança** dominar (H3 cai), o QR de mesa ganha peso, porque mostra o desconto funcionando na hora.
 
-> **Atenção (27/11):** na versão final do formulário, a P11 não tem mais opções de **dúvida**. "Quantas vezes posso usar" saiu, e "pratos" e "datas" viraram julgamentos de valor ("os pratos que participam não me interessam", "os dias e horários são muito limitados"). Do jeito que está, H3 não tem como ser testada. Para testar, volte com opções de dúvida (por exemplo, "Não sei quantas vezes posso usar", "Não sei quais pratos ou dias valem").
+### Grupos da P11 (para a H3)
+
+| Grupo | Opções |
+|---|---|
+| Oferta | Os restaurantes que eu frequento não participam; O desconto é pequeno demais para compensar; Os pratos que participam não me interessam; Os dias e horários para usar são muito limitados |
+| Confiança | Medo de o desconto não funcionar na hora de pagar; Prefiro não depender de app no restaurante |
+| Concorrência | Já uso outro clube de desconto |
+
+A comparação usa a **proporção de respondentes que marcam pelo menos uma opção de cada grupo**, e não o total de marcações, porque os grupos têm tamanhos diferentes. A Concorrência é reportada à parte e não entra no critério da H3.
+
+### Histórico
+
+- **27/11, 11:11:** a H3 foi revisada. A versão anterior comparava barreiras de informação (dúvidas sobre as regras do cupom) com barreiras de valor, mas a P11 final do formulário não tem opções de dúvida. A nova H3 (Oferta vs Confiança) usa o formulário como está, sem mudar a P11.
 
 ## Alternativa considerada
 

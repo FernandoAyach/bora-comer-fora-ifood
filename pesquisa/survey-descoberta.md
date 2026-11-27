@@ -4,7 +4,7 @@ Criado em 27/11/2026, revisado no mesmo dia (saíram a grade de apps e clubes, a
 
 ## 0. Antes de enviar
 
-- **Critérios combinados antes de ver os dados:** estão em [decisao-survey.md](decisao-survey.md) (H1: cai se 50% ou mais conhecerem; H2: cai se a mediana da P9 for 5 ou menos; H3: barreiras de informação vs de valor na P11).
+- **Critérios combinados antes de ver os dados:** estão em [decisao-survey.md](decisao-survey.md) (H1: cai se 50% ou mais conhecerem; H2: cai se a mediana da P9 for 5 ou menos; H3: cai se a Confiança for mais marcada que a Oferta na P11).
 - **Cobertura em Campo Grande:** o Comer Fora está disponível na cidade (cupom salvo em 26/11), mas o número de restaurantes participantes não foi verificado. Se for pequeno, "ninguém conhece" em CG pode ser falta de oferta, e não falha de divulgação. Por isso a cidade é a primeira pergunta.
 
 ## 1. Ferramenta e configuração
@@ -131,7 +131,7 @@ Texto da seção (neutro, sem adjetivos):
 4. **Canal de descoberta:** distribuição da P7. Esta é a ligação direta com a solução (kit no salão + QR).
 5. **Intenção:** distribuição da P9 e % com nota 9 ou 10. Intenção declarada costuma superestimar o uso real, então trate esse número como **teto**, não como previsão.
 6. **Teste da solução:** % de "Sim" na P12.
-7. **Barreiras:** P11, com atenção para "Já uso outro clube de desconto" (concorrência), "Os restaurantes que eu frequento não participam" (oferta, não descoberta) e as regras do cupom (pratos, dias e horários, tamanho do desconto), que indicam problema de oferta, não de descoberta.
+7. **Barreiras (H3):** agrupe as opções da P11 em **Oferta** (restaurantes não participam, desconto pequeno, pratos não interessam, dias e horários limitados), **Confiança** (medo de o desconto não funcionar, prefiro não depender de app) e **Concorrência** (já uso outro clube). Para cada grupo, calcule o % de respondentes que marcaram pelo menos uma opção dele, com intervalo de Wilson. Não some marcações, porque os grupos têm tamanhos diferentes. A H3 cai se Confiança for maior que Oferta. Se Oferta dominar, a solução precisa de mais restaurantes e ofertas melhores, e o kit também precisa convencer o dono. Se Confiança dominar, o QR de mesa ganha peso. Detalhes em [decisao-survey.md](decisao-survey.md).
 8. **Recortes:** tudo acima por cidade (P1) e por frequência de comer fora (P3). Quem come fora toda semana é o público que importa.
 
 Ferramenta: a planilha do Google Forms basta (TABELA DINÂMICA e CONT.SE). Se quiser, um script em Python com `statsmodels.stats.proportion.proportion_confint(method="wilson")` calcula os intervalos.
