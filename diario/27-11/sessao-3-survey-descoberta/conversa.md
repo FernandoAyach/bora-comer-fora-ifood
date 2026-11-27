@@ -206,3 +206,38 @@ Você tem dois caminhos:
 Qual você prefere?
 
 _(anexo: `pesquisa/decisao-survey.md`)_
+
+## 11:10 — Fernando
+
+como atualizar a h3 para contemplar isso?
+
+## 11:10 — Claude (coordenador)
+
+Com as opções que já existem no formulário, dá para reescrever a H3 sem mexer nele. As 7 opções se dividem em três grupos:
+
+- **Oferta do restaurante:** meus restaurantes não participam, desconto pequeno, os pratos não me interessam, datas limitadas.
+- **Confiança:** medo de o desconto não funcionar, prefiro não depender de app.
+- **Concorrência:** já uso outro clube.
+
+**Nova H3:** "Depois de conhecer o Comer Fora, a principal barreira é a oferta dos restaurantes, e não a confiança no app."
+A H3 cai se as opções de Confiança forem mais marcadas que as de Oferta.
+
+[especulando] Ela conversa melhor com a sua solução do que a antiga. Se a Oferta dominar, a solução precisa trazer mais restaurantes e ofertas melhores, e o kit também deveria convencer o *dono* a participar. Se a Confiança dominar, o QR de mesa ganha peso, porque mostra o desconto funcionando ali, na hora.
+
+Um cuidado: o grupo Oferta tem 4 opções e o de Confiança tem 2, então compare a proporção de pessoas que marcam pelo menos uma de cada grupo, não o total de marcações. Concorda com essa versão?
+
+## 11:11 — Fernando
+
+ok, atualiza nosso protocolo do survey e a decisão com tudo isso
+
+## 11:12 — Claude (coordenador)
+
+Vou atualizar o protocolo do survey e o registro da decisão com a nova H3, os grupos e a regra de comparação.
+
+## 11:12 — Claude (coordenador)
+
+O protocolo e a decisão já estão atualizados com a nova H3. Ainda há um viés no critério que sugeri. O grupo Oferta tem 4 opções e o de Confiança tem 2, então a Oferta tende a ganhar mesmo contando quem marcou pelo menos uma opção. [certeza, é aritmética] Uma vitória apertada da Oferta prova pouco, e uma vitória da Confiança seria um sinal forte. Uma forma de corrigir é comparar a opção mais marcada de cada grupo.
+
+Explique com as suas palavras: por que contar "pelo menos uma" ainda não deixa os grupos em pé de igualdade?
+
+_(anexo: `pesquisa/decisao-survey.md`)_
