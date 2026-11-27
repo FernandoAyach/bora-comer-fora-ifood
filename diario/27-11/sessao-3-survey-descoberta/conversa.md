@@ -241,3 +241,61 @@ O protocolo e a decisão já estão atualizados com a nova H3. Ainda há um vié
 Explique com as suas palavras: por que contar "pelo menos uma" ainda não deixa os grupos em pé de igualdade?
 
 _(anexo: `pesquisa/decisao-survey.md`)_
+
+## 16:15 — Fernando
+
+Consegui 140 respostas! Vamos analisar juntos os resultados. Mas pelo o que eu vi, nossa hipótese se confirmou
+
+## 16:16 — Claude (coordenador)
+
+140 respostas é bem acima da meta de 100. Vou analisar as três hipóteses pelos critérios que definimos e te trago os números para interpretarmos juntos.
+
+Enquanto isso, me responda: quando você diz que "confirmou", está falando só da H1 (ninguém conhece)? O teste mais importante é a H2. Se quase ninguém conhece o Comer Fora e a intenção depois de conhecer também for baixa, a descoberta não é o gargalo.
+
+## 16:16 — Fernando
+
+A h2 também, pois houve boa intenção com as respostas. A h1 foi descaradamente comprovada
+
+## 16:16 — Claude (coordenador)
+
+Pode ser. Mas "boa intenção" precisa virar o número que definimos, que é a mediana acima de 5. E há um cuidado para a banca: intenção declarada costuma superestimar o uso real. [acho que sim] As pessoas dizem 8 e não usam. Uma forma de se proteger disso é olhar quantos deram nota 9 ou 10, e não só a mediana.
+
+Também vou checar se a H2 se sustenta *entre quem não conhecia* o Comer Fora, porque é esse o grupo que a sua solução quer atingir. Volto com os números.
+
+## 16:17 — Fernando
+
+mandei as respostas para você, consegue analisar?
+
+## 16:17 — Claude (coordenador)
+
+Consigo, sim. Recebi a planilha e a análise já está em andamento. Quando terminar, te trago os números de cada hipótese.
+
+## 16:18 — Claude (coordenador)
+
+Pelos critérios que definimos, as três hipóteses se sustentam, mas com forças bem diferentes. [certeza, pela planilha; 143 respostas]
+
+- **H1 (não conhecem o Comer Fora): confirmada com folga.** Só 14% dos 133 usuários do iFood já ouviram falar dele. Contando só respostas consistentes, cai para 7,5%. Na pergunta aberta, 21 pessoas citaram o CG em Dobro e 1 citou o iFood.
+- **H2 (conhecer gera interesse): passa raspando.** Entre os 114 que não conheciam, a mediana da nota é 6, um ponto acima do corte. Só 27% deram 9 ou 10, e 39% deram 5 ou menos. Aqui discordo de "boa intenção": é interesse moderado, e intenção declarada costuma superestimar o uso real.
+- **H3 (a barreira é a oferta): confirmada com força.** 90% marcaram alguma barreira de oferta, contra 15% de confiança. A barreira mais marcada é "desconto pequeno demais", com 56%.
+
+Campo Grande e as outras cidades dão o mesmo resultado. A amostra tem 64% de pessoas entre 18 e 24 anos.
+
+Duas perguntas:
+1. "Desconto pequeno" vem de quem nunca viu o desconto. Para você, isso é valor real ou uma expectativa que a divulgação corrige?
+2. Kit + QR resolvem a descoberta. O que na sua solução responde à oferta?
+
+_(anexo: `pesquisa/analise-survey.md`)_
+
+## 16:22 — Fernando
+
+1. Eles não estão falando que o desconto é pequeno, é o que impediria né. Então é uma hipótese
+2. Com esses novos dados, vamos revisar nosso relatório de pesquisa. Inclusive, quero que todo documento meu tenha um histórico de versão. Deve ser uma tabela que fica no final do documento, que tem: versão, data, autor, mudança.
+
+
+Atualiza os documentos atuais, atualiza o diário, e as decisões
+
+## 16:22 — Claude (coordenador)
+
+Sobre o ponto 1, você tem razão. [certeza] A pergunta mede o que *impediria* o uso, e não uma avaliação do desconto real. "Desconto pequeno" é, portanto, uma expectativa, e vai como hipótese a validar.
+
+Vou revisar o relatório com os dados do survey e atualizar as decisões e o diário. Também vou colocar no fim de cada documento a tabela de histórico de versão, com versão, data, autor e mudança. A partir de agora, isso vale para todos os seus documentos.
