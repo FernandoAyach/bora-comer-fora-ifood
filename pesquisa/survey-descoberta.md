@@ -4,7 +4,7 @@ Criado em 27/11/2026, revisado no mesmo dia (saíram a grade de apps e clubes, a
 
 ## 0. Antes de enviar
 
-- **Decida antes o que derrubaria a hipótese.** Proposta: se **50% ou mais** dos usuários do iFood conhecerem o Comer Fora (P6), a Descoberta deixa de ser o gargalo principal. Se o conhecimento for baixo **e** a intenção também for baixa (menos de 20% com nota 9 ou 10 na P9), o problema não é só descoberta: mesmo quem descobre não quer usar.
+- **Critérios combinados antes de ver os dados:** estão em [decisao-survey.md](decisao-survey.md) (H1: cai se 50% ou mais conhecerem; H2: cai se a mediana da P9 for 5 ou menos; H3: barreiras de informação vs de valor na P11).
 - **Cobertura em Campo Grande:** o Comer Fora está disponível na cidade (cupom salvo em 26/11), mas o número de restaurantes participantes não foi verificado. Se for pequeno, "ninguém conhece" em CG pode ser falta de oferta, e não falha de divulgação. Por isso a cidade é a primeira pergunta.
 
 ## 1. Ferramenta e configuração

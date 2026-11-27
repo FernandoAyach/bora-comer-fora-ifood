@@ -293,6 +293,8 @@ Para cada alternativa, o que buscar e o resultado que **derruba** a ideia. Uma i
 
 > **Prioridade nº 1 (atualizada em 26/11, depois da escolha da seção 7.8):** pergunte ao seu contato **por que ele divulga, ou não divulga, o Comer Fora no salão** (P2), e se usaria um display com QR cujo cupom vale só para a próxima visita em horário vazio (P3 + P10). Se a resposta for "não quero dar desconto para quem já vem", a solução escolhida precisa mudar.
 
+> **Survey com clientes (decidido em 27/11):** para sair dos 3 depoimentos, um survey anônimo no Google Forms testa a hipótese de Descoberta com critérios combinados antes. Veja a decisão em [decisao-survey.md](decisao-survey.md) e as perguntas em [survey-descoberta.md](survey-descoberta.md).
+
 ### 4.1 Perguntas para o seu contato com restaurante no iFood
 
 Faça as perguntas abertas antes das fechadas, e não conte qual é a sua ideia antes de ouvir.
