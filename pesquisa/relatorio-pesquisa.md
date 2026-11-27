@@ -9,6 +9,83 @@
 
 ---
 
+## Decisão atual (27/11, 16h30)
+
+> Síntese das seções 7 e 8. As seções 0 a 6 mostram a análise original. Leia esta primeiro.
+
+### Como chegamos aqui
+
+```mermaid
+flowchart LR
+    A["1ª hipótese:<br/>falta o RETORNO<br/>(segunda visita)"] --> B["Contraexemplo:<br/>CG em Dobro. Gostei do<br/>lugar e não voltei, porque<br/>o modelo premia a novidade"]
+    B --> C["Mais: o iFood já tem<br/>cartela de selos e cashback"]
+    C --> D["E eu nunca cheguei ao retorno:<br/>só descobri o Comer Fora hoje"]
+    D --> E["Problema escolhido:<br/>DESCOBERTA,<br/>cliente e restaurante"]
+    E --> F["Survey 27/11 (n = 143):<br/>86% dos usuários do iFood<br/>não conhecem"]
+```
+
+### Evidências
+
+| Evidência | Confiança |
+|---|---|
+| **Survey (27/11):** só **14%** dos usuários do iFood já ouviram falar do Comer Fora (19/133; IC 95% de 9% a 21%). Na pergunta aberta, 21 pessoas lembraram do CG em Dobro e 1 do iFood | [certeza] dos números ([analise-survey.md](analise-survey.md)); amostra de conveniência, 69% de CG e 64% com 18 a 24 anos |
+| Você, uma dona de restaurante e um configurador de iFood, todos de Campo Grande, não conheciam o Comer Fora, que **está disponível** em CG | [certeza] do relato; n = 3, todos de uma cidade |
+| O produto é novo: lançado em abril de 2026, em expansão para mais de 50 cidades | [certeza], [Canaltech](https://canaltech.com.br/apps/alem-do-delivery-ifood-vai-oferecer-desconto-para-visitar-restaurantes/) e [Diário do Rio](https://diariodorio.com/rio-de-janeiro/2026/11/12/ifood-lanca-no-rio-aplicativo-de-descontos-para-quem-prefere-comer-fora.html) |
+| Só 20% dos restaurantes ativos divulgam no salão | [certeza] do briefing (fictício) |
+| A aba fica escondida em "Ver mais" | [certeza], seu teste |
+| O CG em Dobro cresce com curadoria local, QR sem maquininha e regras definidas pelo restaurante | [certeza] do modelo; números de crescimento são do próprio projeto |
+
+### O que o survey mostrou (detalhes na seção 8)
+
+| Hipótese | Resultado | Situação |
+|---|---|---|
+| H1. Usuários do iFood não conhecem o Comer Fora | 14% conhecem (corte: 50%) | **Confirmada**, agora com evidência quantitativa |
+| H2. Conhecer os benefícios gera interesse | Mediana 7 no total e **6** entre quem não conhecia (corte: 5); 27% deram 9 ou 10 | **Se sustenta**, mas o interesse é **moderado** |
+| H3. A barreira principal é a Oferta, não a Confiança | Oferta 90% vs Confiança 15% | **Confirmada:** a oferta domina |
+
+**Leitura do Fernando sobre a barreira nº 1:** "desconto pequeno demais" (56%) é uma barreira **hipotética**. A pessoa diz o que a impediria, não que viu o desconto e achou pequeno, porque quase ninguém viu. É uma hipótese **a validar**, não um fato.
+
+### Solução escolhida: Kit do Salão com IA + QR de mesa
+
+```mermaid
+flowchart LR
+    A["Dono informa cardápio,<br/>tom e horários vazios"] --> B["IA gera o display<br/>com QR, a frase do garçom<br/>e um post"]
+    B --> C["Display na mesa<br/>e no balcão"]
+    C --> D["Cliente lê o QR e<br/>se cadastra em segundos"]
+    D --> E["Ganha cupom para a<br/>PRÓXIMA visita,<br/>em horário vazio"]
+    E --> F["Painel do dono:<br/>leituras, cadastros, resgates"]
+    F -.-> B
+```
+
+- **Usuário principal da interface:** o dono ou gerente do restaurante. O cliente usa só a página do QR.
+- **Onde entra a IA:** gerar o material a partir do cardápio e do tom do restaurante, sugerir o horário e o tamanho do desconto, e resumir o painel em linguagem simples.
+- **Por que o desconto vale na próxima visita, em horário vazio:** assim o restaurante não "paga" pelo cliente que já está ali (o medo de canibalizar) e ainda enche o horário ocioso.
+- **Em aberto (27/11):** o survey diz que, depois de conhecer, o que pesa é a **oferta** (tamanho do desconto, restaurantes, pratos, dias). Kit + QR resolvem a descoberta. **Como a solução responde à barreira de oferta ainda não está decidido.**
+
+### Métricas
+
+- **Principal (iFood):** % de restaurantes que divulgam o Comer Fora no salão (o ponto de partida é 20%).
+- **Funil:** % de leituras do QR que viram cadastro (a referência é 50% no totem, briefing). No survey, 78% disseram que escaneariam o QR, o que é um teto, não uma previsão.
+- **Secundária:** % de cupons resgatados na volta.
+
+### Riscos
+
+1. **A causa dos 20% pode ser medo de canibalizar**, e não falta de material. O cupom para a próxima visita reduz esse risco, mas não elimina.
+2. **Exigir o app no QR derruba a conversão.** Na demonstração, use uma página web com cadastro por telefone e deixe o app como passo seguinte.
+3. **O iFood já pode ter material de salão** (totem, displays). O diferencial é o kit personalizado por IA, o cupom condicionado ao horário vazio e o painel.
+4. **A evidência agora é quantitativa, mas de conveniência** (rede do Fernando, n = 143, maioria jovem e de CG). Na apresentação, fale em "entre os respondentes".
+5. **Divulgar pode não bastar.** Se a percepção de desconto pequeno se confirmar com o desconto real, o kit precisa convencer o dono a oferecer algo que pareça valer a pena, e não só divulgar.
+
+### Próximos testes
+
+1. **Validar o "desconto pequeno":** mostre o desconto real de um cupom (o que você salvou, por exemplo) a algumas pessoas e pergunte se ele compensa. Isso separa expectativa de valor real.
+2. **Teste no restaurante** com o cupom que você salvou (seção 4.2): há display? O garçom ofereceu? Quanto tempo levou para validar?
+3. **Pergunte à dona de restaurante:** agora que sabe o que é, ela divulgaria? Se não, por quê? Usaria um display com QR que dá cupom só para a próxima visita, em horário vazio? (P2, P3 e P10)
+4. **Pergunte ao configurador:** o Portal do Parceiro mostra o Comer Fora? Como um restaurante entra?
+5. **Conte quantos restaurantes de CG** aparecem na aba, para dimensionar a oferta local.
+
+---
+
 ## 0. Em uma página
 
 1. **O produto que o cliente vê hoje é um cupom de desconto.** Pega no app, mostra o código no caixa, ganha desconto [certeza, site oficial]. Reserva, cardápio e pagamento pelo app aparecem em blogs, mas não no app que você abriu [certeza, seu teste]. O briefing, por outro lado, fala em +500 mil reservas/mês, totem e Giftback [certeza, briefing]. Ou seja: **existem pelo menos dois Comer Fora**, o do app (cupom) e o do salão (maquininha/totem, telefone, WhatsApp, Giftback).
@@ -17,6 +94,7 @@
 4. **Minha recomendação de foco:** atacar o **salão como canal de aquisição**, com persona principal **dono/gerente do restaurante** e efeito medido no cliente. Detalhes e argumentos contra na seção 3.
 5. **Atualização de 26/11 (seção 7):** o CG em Dobro mostra que a primeira visita com desconto já tem dono nas cidades em que ele atua, e que ninguém cuida da **segunda visita**. A recomendação passa a ter o retorno como centro.
 6. **Solução escolhida (seção 7.8):** Kit do Salão gerado por IA + QR de mesa, com o dono do restaurante como usuário principal.
+7. **Survey de 27/11 (seção 8):** 86% dos usuários do iFood não conhecem o Comer Fora (n = 133). Quem conhece pelo survey tem interesse moderado, e a barreira que pesa é a oferta.
 
 ```mermaid
 flowchart LR
@@ -293,7 +371,7 @@ Para cada alternativa, o que buscar e o resultado que **derruba** a ideia. Uma i
 
 > **Prioridade nº 1 (atualizada em 26/11, depois da escolha da seção 7.8):** pergunte ao seu contato **por que ele divulga, ou não divulga, o Comer Fora no salão** (P2), e se usaria um display com QR cujo cupom vale só para a próxima visita em horário vazio (P3 + P10). Se a resposta for "não quero dar desconto para quem já vem", a solução escolhida precisa mudar.
 
-> **Survey com clientes (decidido em 27/11):** para sair dos 3 depoimentos, um survey anônimo no Google Forms testa a hipótese de Descoberta com critérios combinados antes. Veja a decisão em [decisao-survey.md](decisao-survey.md) e as perguntas em [survey-descoberta.md](survey-descoberta.md).
+> **Survey com clientes (decidido em 27/11):** para sair dos 3 depoimentos, um survey anônimo no Google Forms testa a hipótese de Descoberta com critérios combinados antes. Veja a decisão em [decisao-survey.md](decisao-survey.md) e as perguntas em [survey-descoberta.md](survey-descoberta.md). **Resultado (27/11, n = 143):** seção 8 e [analise-survey.md](analise-survey.md).
 
 ### 4.1 Perguntas para o seu contato com restaurante no iFood
 
@@ -622,3 +700,46 @@ flowchart LR
 **Coleta atualizada**
 - ~~Confirme no app se existe em CG~~ (confirmado). Anote quantos restaurantes aparecem em CG, para dimensionar a oferta local.
 - Para o seu amigo que configura iFood: o Portal do Parceiro mostra alguma opção de Comer Fora para restaurantes de CG?
+
+---
+
+## 8. Atualização de 27/11: resultado do survey
+
+> Survey anônimo no Google Forms, 143 respostas (133 usuários do iFood), coletadas em 27/11. Critérios combinados antes em [decisao-survey.md](decisao-survey.md). Números completos em [analise-survey.md](analise-survey.md).
+
+### 8.1 H1. Descoberta: confirmada com folga
+
+- **14%** dos usuários do iFood já ouviram falar do Comer Fora (19/133; IC 95% de 9% a 21%). O corte para derrubar era 50% [certeza, survey].
+- Na versão estrita, cai para **7,5%**: 8 das 19 pessoas que disseram "sim" responderam "não sabia" depois de ler a descrição.
+- Na pergunta aberta, **21 pessoas lembraram do CG em Dobro e só 1 do iFood**. A descoberta é possível nesse mercado, e o concorrente faz isso melhor [certeza do número; a interpretação é minha].
+- Só 1 das 19 pessoas que conheciam soube **no restaurante**. Isso é coerente com os 20% que divulgam no salão (briefing), mas o n é pequeno [acho que sim].
+
+### 8.2 H2. Interesse: se sustenta, mas moderado
+
+- Mediana da intenção de uso em 30 dias: **7** entre todos os usuários (n = 133) e **6** entre os que não conheciam (n = 114). O corte era 5.
+- Só **27%** deram 9 ou 10, e **39%** deram 5 ou menos.
+- É intenção declarada depois de ler um texto favorável, então é um **teto**, não uma previsão [acho que sim, padrão conhecido de perguntas de intenção].
+
+### 8.3 H3. Barreira: a oferta domina
+
+- **90%** marcaram pelo menos uma barreira de Oferta, contra **15%** de Confiança e 3% de Concorrência (n = 133).
+- Pela opção mais marcada de cada grupo: "o desconto é pequeno demais para compensar" **56%**, contra "medo de o desconto não funcionar" **14%**. A diferença não é efeito do número de opções.
+- **Leitura do Fernando:** "desconto pequeno" é uma barreira **hipotética**. A pergunta era "o que **impediria** você", e quase ninguém viu o desconto real. Isso fica como **hipótese a validar** (próximo teste nº 1 da Decisão atual), não como fato.
+
+### 8.4 O que isso muda
+
+1. A **Descoberta** deixa de se apoiar em 3 depoimentos e passa a ter evidência quantitativa, ainda que de uma amostra de conveniência.
+2. Descobrir não garante uso. O interesse é moderado, e a barreira que aparece é de **oferta**.
+3. **Em aberto:** como kit + QR respondem à barreira de oferta. Por exemplo: o kit ajudar o dono a escolher um desconto que pareça valer a pena, ou mostrar o desconto concreto já no display. Ainda não há decisão.
+
+---
+
+## Histórico de versão
+
+| Versão | Data | Autor | Mudança |
+|---|---|---|---|
+| 1 | 26/11/2026 | Fernando + Claude | Relatório inicial: achados, barreiras, brainstorming de soluções e plano de coleta |
+| 2 | 26/11/2026 | Fernando + Claude | Seção 7: o que o CG em Dobro muda |
+| 3 | 26/11/2026 | Fernando + Claude | Decisão provisória (Descoberta), solução escolhida (kit + QR) e checagem de cobertura em CG (7.6 a 7.9) |
+| 4 | 27/11/2026 | Fernando + Claude | Link para a decisão do survey na seção 4 |
+| 5 | 27/11/2026 | Fernando + Claude | Seção "Decisão atual" atualizada com o survey, item 7 no resumo e seção 8 (resultado do survey). Leitura do Fernando: "desconto pequeno" é barreira hipotética. Inclui o histórico de versão |

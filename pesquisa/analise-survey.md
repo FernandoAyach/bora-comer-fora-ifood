@@ -98,4 +98,14 @@ Conhece 13,8% (IC 8,9% a 20,8%), mediana 7, Oferta 90,8% vs Confiança 15,4%. Na
 ## Perguntas em aberto (para interpretar com o Fernando)
 
 1. A barreira mais citada é "o desconto é pequeno demais", vinda de quem nunca viu o desconto. Isso é um problema real de valor ou uma **expectativa** que a divulgação pode corrigir mostrando o desconto concreto? A resposta muda o que o kit precisa dizer.
-2. H1 e H2 dizem que **descoberta é um problema**. A H3 diz que, depois de descobrir, o que pesa é **a oferta**. A solução (kit + QR) cuida da primeira parte. O que nela responde à segunda, ou seja, convencer o restaurante a oferecer um desconto que pareça valer a pena?
+   - **Leitura do Fernando (27/11):** é uma barreira **hipotética**. A pergunta era o que "impediria", não uma avaliação do desconto real. Fica como hipótese a validar.
+2. **(Em aberto)** H1 e H2 dizem que **descoberta é um problema**. A H3 diz que, depois de descobrir, o que pesa é **a oferta**. A solução (kit + QR) cuida da primeira parte. O que nela responde à segunda, ou seja, convencer o restaurante a oferecer um desconto que pareça valer a pena?
+
+---
+
+## Histórico de versão
+
+| Versão | Data | Autor | Mudança |
+|---|---|---|---|
+| 1 | 27/11/2026 | Fernando + Claude | Análise das 143 respostas: H1, H2 (com top-2-box e o recorte de quem não conhecia), H3 pelos dois critérios, segmentos e limitações |
+| 2 | 27/11/2026 | Fernando + Claude | Leitura do Fernando sobre "desconto pequeno" (barreira hipotética). Inclui o histórico de versão |

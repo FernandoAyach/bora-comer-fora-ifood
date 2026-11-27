@@ -1,7 +1,7 @@
 # Decisão: aplicar um survey para testar a hipótese de Descoberta
 
 - **Data:** 27/11/2026
-- **Status:** aprovada pelo Fernando. O formulário foi validado com um amigo e falta uma segunda pessoa antes do envio.
+- **Status:** **concluída** em 27/11/2026. O survey recebeu 143 respostas, e o resultado está abaixo.
 - **Material:** perguntas e plano de análise em [survey-descoberta.md](survey-descoberta.md). O script que gera o formulário está em [criar-formulario.gs](criar-formulario.gs).
 
 ## Decisão
@@ -45,6 +45,24 @@ A comparação usa a **proporção de respondentes que marcam pelo menos uma op�
 
 - **27/11, 11:11:** a H3 foi revisada. A versão anterior comparava barreiras de informação (dúvidas sobre as regras do cupom) com barreiras de valor, mas a P11 final do formulário não tem opções de dúvida. A nova H3 (Oferta vs Confiança) usa o formulário como está, sem mudar a P11.
 
+## Resultado (27/11/2026)
+
+143 respostas, 133 de usuários do iFood. Números completos em [analise-survey.md](analise-survey.md).
+
+| Hipótese | Resultado | Situação |
+|---|---|---|
+| H1 | 14% conhecem (19/133; IC 95% de 9% a 21%) | **Confirmada** com folga |
+| H2 | Mediana 7 no total e 6 entre quem não conhecia; 27% deram 9 ou 10 | **Se sustenta**, com interesse **moderado** |
+| H3 | Oferta 90% vs Confiança 15%. Opção mais marcada: "desconto pequeno demais" 56% vs "medo de não funcionar" 14% | **Confirmada:** a oferta domina |
+
+**Leitura do Fernando:** "desconto pequeno" é uma barreira **hipotética**. A pessoa diz o que a impediria, não que viu o desconto e achou pequeno. Fica como hipótese a validar.
+
+## Fechamento
+
+- A Descoberta como problema principal (decisão de 26/11) passa a ter evidência quantitativa, ainda que de uma amostra de conveniência.
+- Descobrir não basta: o interesse é moderado e a barreira dominante é a oferta. **Como a solução (kit + QR) responde à oferta continua em aberto.**
+- Próximo passo: validar o "desconto pequeno" mostrando o desconto real a algumas pessoas.
+
 ## Alternativa considerada
 
 - **Seguir só com as conversas com amigos.** Foi descartada por ser uma amostra pequena e enviesada.
@@ -52,3 +70,13 @@ A comparação usa a **proporção de respondentes que marcam pelo menos uma op�
 ## Limitação
 
 A amostra é de conveniência (a rede do Fernando, com peso em Campo Grande). Os resultados valem **"entre os respondentes"**, separados por cidade e frequência de comer fora, e não para "os usuários do iFood" em geral.
+
+---
+
+## Histórico de versão
+
+| Versão | Data | Autor | Mudança |
+|---|---|---|---|
+| 1 | 27/11/2026 | Fernando + Claude | Decisão registrada: data, porquê, hipóteses H1 a H3, alternativa e limitação |
+| 2 | 27/11/2026 | Fernando + Claude | H3 revisada para Oferta vs Confiança, porque a P11 final não tem opções de dúvida |
+| 3 | 27/11/2026 | Fernando + Claude | Resultado das 143 respostas e fechamento da decisão. Inclui o histórico de versão |

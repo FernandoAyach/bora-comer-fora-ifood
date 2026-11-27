@@ -100,9 +100,10 @@ Texto da seção (neutro, sem adjetivos):
 - Ser no app que eu já tenho
 - Não ter mensalidade
 - Receber cashback para a próxima visita
-- Nada, não me interessa
+- Nada me faria usar
+- Outro (texto livre)
 
-**P11. O que impediria você de usar? Marque até 2.** (caixas de seleção, opcional)
+**P11. O que impediria você de usar? Marque até 2.** (caixas de seleção, obrigatória)
 - Os restaurantes que eu frequento não participam
 - O desconto é pequeno demais para compensar
 - Já uso outro clube de desconto
@@ -110,6 +111,8 @@ Texto da seção (neutro, sem adjetivos):
 - Prefiro não depender de app no restaurante
 - Os pratos que participam não me interessam
 - Os dias e horários para usar são muito limitados
+- Nada me impediria
+- Outro (texto livre)
 
 **P12. Se você visse na mesa de um restaurante um QR code dizendo "ganhe desconto do iFood na sua próxima visita", você escanearia?** (múltipla escolha, obrigatória)
 - Sim
@@ -135,3 +138,17 @@ Texto da seção (neutro, sem adjetivos):
 8. **Recortes:** tudo acima por cidade (P1) e por frequência de comer fora (P3). Quem come fora toda semana é o público que importa.
 
 Ferramenta: a planilha do Google Forms basta (TABELA DINÂMICA e CONT.SE). Se quiser, um script em Python com `statsmodels.stats.proportion.proportion_confint(method="wilson")` calcula os intervalos.
+
+---
+
+## Histórico de versão
+
+| Versão | Data | Autor | Mudança |
+|---|---|---|---|
+| 1 | 27/11/2026 | Fernando + Claude | Survey inicial: 14 perguntas, ferramenta, amostra mínima e plano de análise |
+| 2 | 27/11/2026 | Fernando + Claude | 12 perguntas: saíram a grade de apps e clubes, outros apps de comida e substituto de clube, a pedido do Fernando |
+| 3 | 27/11/2026 | Fernando + Claude | Novas opções na pergunta de barreiras e "sem mensalidade" mais explícito; script do Google Forms |
+| 4 | 27/11/2026 | Fernando + Claude | Sincronizado com a versão final do Google Forms, ajustada pelo Fernando com um amigo |
+| 5 | 27/11/2026 | Fernando + Claude | Critérios de refutação passam a apontar para a decisão do survey |
+| 6 | 27/11/2026 | Fernando + Claude | Plano de análise com a H3 revisada (Oferta vs Confiança) |
+| 7 | 27/11/2026 | Fernando + Claude | Sincronizado com o formulário que foi a campo: P11 obrigatória, com "Nada me impediria" e "Outro"; P10 com "Nada me faria usar" e "Outro". Inclui o histórico de versão |
