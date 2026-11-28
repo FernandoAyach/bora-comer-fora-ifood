@@ -18,9 +18,9 @@ export function Feed({ recomendacao, aoRecomecar }: FeedProps) {
   );
 }
 
-const SEM_PREFERENCIA = "sem preferência";
+export const SEM_PREFERENCIA = "sem preferência";
 
-function dimensoes(entendimento: Entendimento): [string, string | null][] {
+export function dimensoes(entendimento: Entendimento): [string, string | null][] {
   const { comida, experiencia, orcamentoPorPessoa, companhia, grupo, quando, onde } = entendimento;
   const pessoas = grupo ? `${grupo} ${grupo === 1 ? "pessoa" : "pessoas"}` : null;
 
@@ -64,7 +64,7 @@ function EntendiAssim({ entendimento, total, aoRecomecar }: EntendiAssimProps) {
   );
 }
 
-function TelaDaExperiencia({ experiencia, prioritaria }: { experiencia: Experiencia; prioritaria: boolean }) {
+export function TelaDaExperiencia({ experiencia, prioritaria }: { experiencia: Experiencia; prioritaria: boolean }) {
   const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, oferta } = experiencia;
 
   return (
@@ -91,6 +91,6 @@ function TelaDaExperiencia({ experiencia, prioritaria }: { experiencia: Experien
   );
 }
 
-function reais(valor: number): string {
+export function reais(valor: number): string {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 }
