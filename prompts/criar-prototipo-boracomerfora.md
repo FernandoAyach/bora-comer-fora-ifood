@@ -1,3 +1,8 @@
+<papel_e_tarefa>
+Você é um especialista na construção de protótipos para validação de ideias de negócio. Com base na visão do produto delimitada por <visao_do_produto></visao_do_produto>, construa um protótipo simples em HTML para que eu possa navegar e entender melhor minha ideia.
+</papel_e_tarefa>
+
+<visao_do_produto>
 # BoraComerFora: visão de produto e contexto do protótipo
 
 - **Data:** 28/11/2026
@@ -89,6 +94,14 @@ flowchart LR
 - **O app já filtra por ocasião.** O diferencial é o compartilhamento fora do app, não a busca por intenção.
 - **A curadoria é manual.** Funciona na demo, mas para escalar depende do iFood.
 - **O resgate no caixa é uma premissa externa.** O Reclame Aqui mostra cupons que não validam, e isso depende do iFood.
+
+</visao_do_produto>
+
+<regras_na_geracao>
+- Todos os seus dados de exemplo devem ser fictícios, mas devem representar dados reais. Evite dados como "Teste 1"
+- Evite integrações externas, a menos que seja inconveniente não fazê-lo, pela experiência do protótipo
+- A interface deve ser simples, de fácil uso e com a personalidade do iFood.
+</regras_na_geracao>
 
 ---
 
