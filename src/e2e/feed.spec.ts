@@ -8,18 +8,36 @@ test("o pedido da Universitária leva ao Entendi assim e ao feed", async ({ page
   await page.getByLabel(/sua vontade/i).fill(PEDIDO_DA_UNIVERSITARIA);
   await page.getByRole("button", { name: "Bora!" }).click();
 
-  await expect(page.getByRole("heading", { name: "Entendi assim" })).toBeVisible();
-  await expect(page.getByText("até R$ 40 por pessoa")).toBeVisible();
-  await expect(page.getByText("sem preferência").first()).toBeVisible();
-
   const primeira = page.getByRole("article").first();
-  await primeira.scrollIntoViewIfNeeded();
   await expect(primeira).toContainText("Pastel do Japonês");
   await expect(primeira).toContainText("R$ 25 por pessoa");
   await expect(primeira).toContainText("Comer Fora");
   await expect(primeira).toContainText("2 por 1");
   await expect(primeira).toContainText("dois pastéis pelo preço de um");
   await expect(page.getByText("dados simulados", { exact: false })).toBeVisible();
+
+  await page.getByRole("button", { name: /entendi assim/i }).click();
+  const gaveta = page.getByRole("dialog", { name: "Entendi assim" });
+  await expect(gaveta).toContainText("até R$ 40 por pessoa");
+  await expect(gaveta).toContainText("sem preferência");
+
+  await gaveta.getByRole("button", { name: "Mudar o pedido" }).click();
+  await expect(page.getByLabel(/sua vontade/i)).toHaveValue(PEDIDO_DA_UNIVERSITARIA);
+});
+
+test.describe("no computador", () => {
+  test.use({ viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false });
+
+  test("um momento em linha leva ao feed com a foto ao lado do texto", async ({ page }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: /com os amigos/i }).click();
+    await page.getByRole("button", { name: "Bora!" }).click();
+
+    const primeira = page.getByRole("article").first();
+    await expect(primeira).toContainText("01 / 05");
+    await expect(primeira).toContainText("Benefício Comer Fora");
+  });
 });
 
 test("com o LLM falhando, a entrada oferece tentar de novo e guarda o pedido", async ({ page }) => {

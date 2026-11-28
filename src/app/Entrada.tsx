@@ -1,6 +1,8 @@
 import { useRef, type FormEvent } from "react";
 import { TAMANHO_MAXIMO_PEDIDO } from "../shared/contrato";
 import { Baralho } from "./Baralho";
+import { MomentosEmLinha } from "./MomentosEmLinha";
+import { useTelaGrande } from "./useTelaGrande";
 
 interface EntradaProps {
   pedido: string;
@@ -11,6 +13,7 @@ interface EntradaProps {
 
 export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaProps) {
   const formulario = useRef<HTMLFormElement>(null);
+  const telaGrande = useTelaGrande();
 
   function enviar(evento: FormEvent) {
     evento.preventDefault();
@@ -58,7 +61,7 @@ export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaPr
         </button>
       </form>
 
-      <Baralho aoEscolher={escolherMomento} />
+      {telaGrande ? <MomentosEmLinha aoEscolher={escolherMomento} /> : <Baralho aoEscolher={escolherMomento} />}
     </section>
   );
 }

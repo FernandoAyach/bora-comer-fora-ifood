@@ -1,4 +1,6 @@
-import type { Entendimento, Experiencia, Recomendacao } from "../shared/contrato";
+import type { Experiencia, Recomendacao } from "../shared/contrato";
+import { EntendiAssim } from "./EntendiAssim";
+import { reais } from "./formatar";
 
 interface FeedProps {
   recomendacao: Recomendacao;
@@ -9,68 +11,35 @@ export function Feed({ recomendacao, aoRecomecar }: FeedProps) {
   const { entendimento, experiencias } = recomendacao;
 
   return (
-    <main className="feed">
-      <EntendiAssim entendimento={entendimento} total={experiencias.length} aoRecomecar={aoRecomecar} />
-      {experiencias.map((experiencia, posicao) => (
-        <TelaDaExperiencia key={experiencia.id} experiencia={experiencia} prioritaria={posicao === 0} />
-      ))}
-    </main>
-  );
-}
-
-const SEM_PREFERENCIA = "sem preferência";
-
-function dimensoes(entendimento: Entendimento): [string, string | null][] {
-  const { comida, experiencia, orcamentoPorPessoa, companhia, grupo, quando, onde } = entendimento;
-  const pessoas = grupo ? `${grupo} ${grupo === 1 ? "pessoa" : "pessoas"}` : null;
-
-  return [
-    ["Comida", comida],
-    ["Experiência", experiencia],
-    ["Orçamento", orcamentoPorPessoa ? `até ${reais(orcamentoPorPessoa)} por pessoa` : null],
-    ["Companhia", [companhia, pessoas].filter(Boolean).join(", ") || null],
-    ["Quando", quando],
-    ["Onde", onde],
-  ];
-}
-
-interface EntendiAssimProps {
-  entendimento: Entendimento;
-  total: number;
-  aoRecomecar: () => void;
-}
-
-function EntendiAssim({ entendimento, total, aoRecomecar }: EntendiAssimProps) {
-  return (
-    <section className="tela tela-entendi" aria-labelledby="entendi-titulo">
-      <h1 id="entendi-titulo" className="titulo">
-        Entendi assim
-      </h1>
-      <dl className="dimensoes">
-        {dimensoes(entendimento).map(([nome, valor]) => (
-          <div key={nome} className="dimensao">
-            <dt>{nome}</dt>
-            <dd className={valor ? undefined : "sem-preferencia"}>{valor ?? SEM_PREFERENCIA}</dd>
-          </div>
+    <>
+      <EntendiAssim entendimento={entendimento} aoRecomecar={aoRecomecar} />
+      <main className="feed" aria-label={`${experiencias.length} experiências`}>
+        {experiencias.map((experiencia, posicao) => (
+          <TelaDaExperiencia key={experiencia.id} experiencia={experiencia} posicao={posicao} total={experiencias.length} />
         ))}
-      </dl>
-      <p className="convite-rolar">
-        {total} {total === 1 ? "experiência" : "experiências"} para você. Role para ver ↓
-      </p>
-      <button type="button" className="botao-texto" onClick={aoRecomecar}>
-        Mudar o pedido
-      </button>
-    </section>
+      </main>
+    </>
   );
 }
 
-function TelaDaExperiencia({ experiencia, prioritaria }: { experiencia: Experiencia; prioritaria: boolean }) {
+interface TelaDaExperienciaProps {
+  experiencia: Experiencia;
+  posicao: number;
+  total: number;
+}
+
+const doisDigitos = (numero: number) => String(numero).padStart(2, "0");
+
+function TelaDaExperiencia({ experiencia, posicao, total }: TelaDaExperienciaProps) {
   const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, oferta } = experiencia;
 
   return (
     <article className="tela tela-experiencia" aria-label={`${titulo}, ${nome}`}>
-      <img src={foto} alt="" loading={prioritaria ? "eager" : "lazy"} />
+      <img src={foto} alt="" loading={posicao === 0 ? "eager" : "lazy"} />
       <div className="tela-info">
+        <p className="tela-posicao" aria-hidden="true">
+          {doisDigitos(posicao + 1)} <span>/ {doisDigitos(total)}</span>
+        </p>
         <span className="selo">{compatibilidade}</span>
         <h2 className="tela-titulo">{titulo}</h2>
         <p className="tela-lugar">
@@ -89,8 +58,4 @@ function TelaDaExperiencia({ experiencia, prioritaria }: { experiencia: Experien
       </div>
     </article>
   );
-}
-
-function reais(valor: number): string {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 }
