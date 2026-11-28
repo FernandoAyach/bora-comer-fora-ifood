@@ -1,0 +1,494 @@
+# Spec: Versão funcional do BoraComerFora
+
+## Metadados
+
+| Campo | Valor |
+|---|---|
+| Título | Versão funcional do BoraComerFora |
+| Tarefa | Plano de implementação, em issues verticais, de uma versão funcional do BoraComerFora em React, publicada num link de desenvolvimento da Cloudflare, com identidade visual própria |
+| Ferramenta | Claude Code |
+| Autor | Fernando Ayach |
+| Data | 28/11/2026 |
+| Versão | 1 |
+
+## Prompt original
+
+```
+@docs/descoberta/visao-produto-boracomerfora.md Vamos fazer uma versão funcional deste produto. Utilize as jornadas, as proto-personas e a visão para embasar a implementação. Seu trabalho é chegar num plano de implementação, divido em issues verticais, ou seja, que resultem em um incremento completo do sistema, testável por mim.
+
+O sistema deve ser feito em React. Utilize os princípios de clean code e DRY. Quero fazer o deploy na Cloudflare em um link de desenvolvimento.
+
+A interface não pode ser que nem a do iFood, vamos criar uma paleta nova e um design mais original.
+```
+
+## Contexto da decisão
+
+Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-produto-boracomerfora.md), as 4 jornadas em [jornadas/](../docs/descoberta/jornadas/), as [proto-personas](../docs/descoberta/proto-personas/proto-personas.md), a [decisão da solução](../docs/decisoes/decisao-solucao-boracomerfora.md) e a [spec do protótipo](prototipo-boracomerfora.md) v3.
+
+| # | Pergunta | Resposta do Fernando |
+|---|---|---|
+| P1 | Como o sistema interpreta a vontade (o "Entendi assim")? | **O LLM faz tudo**: interpreta, ranqueia e escreve as explicações |
+| P2 | De onde vem o catálogo que o LLM recebe? | Curadoria em arquivo versionado: cerca de 25 restaurantes de Campo Grande com dados simulados. Só valem IDs que existem no catálogo |
+| P3 | O que acontece quando o amigo abre o link do convite? | Link real, salvo no servidor (KV), **sem votação**. Quem abre, sem login, vê o plano e as opções. A decisão acontece na conversa do grupo |
+| P4 | Como o convite chega ao WhatsApp? | Compartilhamento nativo (Web Share API). No desktop, wa.me e "copiar link". Prévia do link (Open Graph) com título e foto |
+| P5 | As três métricas da visão são medidas? | Sim, com contadores próprios e anônimos e uma página /metricas |
+| P6 | O que "Seguir para o Comer Fora" faz? | Tela com a oferta, as regras e um passo a passo do resgate, e um botão que abre o iFood. O clique conta como métrica |
+| P7 | Como saber onde a pessoa está? | GPS do navegador. Se a pessoa negar ou estiver fora de Campo Grande, ela escolhe um bairro numa lista. O LLM também entende "perto da faculdade" |
+| P8 | E o mapa? | Sem mapa embutido. Um botão "Como chegar" abre a rota a pé no app de mapas |
+| P9 | Oportunidades das jornadas (parte 1) | **Economia em reais** e **funcionamento e datas**. Entram. Custo total da saída e corrigir o "Entendi assim" ficam de fora |
+| P10 | Oportunidades das jornadas (parte 2) | **Guardar curtidas sem login** entra. "Já conheço", tags práticas e tempo a pé no topo ficam de fora |
+| P11 | Como funciona a voz? | Reconhecimento de fala do navegador (Web Speech API) em pt-BR. Sem suporte, o botão some |
+| P12 | Direção visual | **Noite na cidade**: grafite #141318, limão #C6F432 para a ação, lilás #B49CFF de apoio, off-white #F4F1EA para o texto, tipografia Bricolage Grotesque |
+| P13 | Stack e hospedagem | Vite + React + TypeScript, servidos como assets de um Cloudflare Worker, que também expõe a API e a prévia do link |
+| P14 | Qual modelo? | "Deixe configurável, usando o api client do openrouter" |
+| P15 | Como proteger o link público? | Rate limit por IP no Worker e teto de gasto na chave do OpenRouter. Sem login |
+| P16 | E se o LLM falhar? | Validação por schema. Descarta IDs fora do catálogo e lugares fechados. Se não sobrar nada, ou a chamada falhar, a tela pede para tentar de novo e preserva o pedido |
+| P17 | Quantas experiências por pedido? | Até 8, com "mostrar mais 8" no fim do feed |
+| P18 | Fotos | Mais fotos com licença livre, uma por restaurante, servidas localmente, sem pessoas identificáveis e com créditos |
+| P19 | Nomes reais num link público? | Restaurantes **reais com aviso** de dados simulados em todas as telas e na prévia do link |
+| P20 | Deploy | Criar GitHub com CI (muda a decisão de 26/11 de não usar GitHub) |
+| P21 | Onde ficam as issues? | Na spec e no GitHub. As issues são criadas com `gh` depois da aprovação |
+| P22 | Como o CI publica? | GitHub Actions, repositório privado. Preview por PR e deploy no link fixo de desenvolvimento quando o código entra na main |
+| Seam | Onde os testes tocam o sistema | A API HTTP do Worker como seam principal, mais um E2E fino por issue com o caminho feliz. O OpenRouter é trocado por um fake com respostas gravadas |
+
+**Padrões do Claude, aceitos junto com o entendimento compartilhado:**
+- Modelo padrão Claude Haiku 5.5 no OpenRouter.
+- O convite expira em 30 dias.
+- O código fica em `src/`.
+- Um carregamento por busca, sem streaming.
+- Selo por indicação e votação fora (visão v4).
+- Os 4 atalhos de momento do protótipo continuam.
+
+## Problema
+
+O BoraComerFora existe hoje como protótipo HTML local, com interpretação por palavras-chave, convite e WhatsApp simulados e nenhuma medição. Assim não dá para testar a proposta de verdade. Ninguém de fora consegue abrir o link, frases fora do vocabulário viram "sem preferência" e nenhuma das três métricas da visão pode ser observada:
+- taxa de compartilhamento;
+- conversão do link compartilhado;
+- cliques em "ir para o iFood".
+
+As jornadas pedem coisas que o protótipo não faz:
+- a Universitária quer saber em reais quanto economiza;
+- o Home Office e o Casal querem só o que está aberto no horário certo ("agora", "sábado");
+- todos querem que o convite chegue de fato ao grupo;
+- todos querem que as curtidas não se percam.
+
+## Solução
+
+Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimento da Cloudflare, com identidade própria "Noite na cidade". O fluxo segue a visão e as jornadas:
+
+1. **Contar a vontade:** texto livre, voz ou um dos 4 atalhos de momento (Com os amigos, Encontro a dois, Matar uma vontade, Sair da rotina).
+2. **"Entendi assim":** o LLM devolve as dimensões que entendeu:
+   - comida;
+   - experiência;
+   - orçamento;
+   - companhia;
+   - quando (data e horário);
+   - onde.
+
+   O que não foi dito aparece como "sem preferência".
+3. **Feed vertical em tela cheia:** até 8 experiências abertas no horário pedido, na ordem do ranking do LLM. Cada uma traz:
+   - título de experiência, narrativa e "Por que combina";
+   - nível de compatibilidade;
+   - preço por pessoa e distância;
+   - o benefício do Comer Fora e se ele vale naquele horário;
+   - a **economia em reais** para a pessoa e para o grupo.
+
+   No fim do feed, "mostrar mais 8".
+4. **Curtir e convidar:** a pessoa curte de 2 a 3 lugares e define o plano (quando, horário, quantas pessoas). O link real vai pela folha de compartilhar do sistema. O amigo abre o link sem login, vê o plano e as opções e pode seguir para o Comer Fora.
+5. **Seguir para o Comer Fora:** uma tela com a oferta, as regras, o passo a passo do resgate e um botão que abre o iFood.
+6. **Lembrar sem login:** as curtidas e o último pedido ficam no navegador.
+7. **Medir:** eventos anônimos alimentam uma página /metricas com as três métricas da visão.
+
+## Histórias de usuário
+
+**Entrada e pedido**
+1. Como Universitária do Delivery, eu quero abrir o link sem instalar nada e sem criar conta, para que eu teste na hora em que o grupo pergunta "onde a gente vai?".
+2. Como qualquer pessoa, eu quero descrever em palavras o que estou a fim de viver, para que eu não precise saber de antemão o nome de um restaurante.
+3. Como Home Office que Precisa Arejar, eu quero falar a minha vontade no microfone, para que eu resolva o almoço com uma frase enquanto calço o tênis.
+4. Como pessoa sem uma ideia formada, eu quero tocar num atalho de momento, para que eu comece sem escrever nada.
+5. Como pessoa que testa de um navegador sem reconhecimento de voz, eu quero que o botão de falar simplesmente não apareça, para que eu não toque em algo que não funciona.
+
+**Interpretação**
+6. Como qualquer pessoa, eu quero ver o "Entendi assim" com as dimensões que o sistema extraiu, para que eu perceba quando ele entendeu errado.
+7. Como qualquer pessoa, eu quero ver o que ficou "sem preferência", para que eu saiba o que posso detalhar num novo pedido.
+8. Como Casal da Ocasião Especial, eu quero dizer "sábado à noite" e receber lugares abertos nesse dia e horário, para que eu planeje com antecedência e não receba opções para hoje.
+9. Como Home Office, eu quero dizer "agora" ou não dizer nada e receber só o que está aberto neste momento, para que eu não ande até um lugar fechado.
+10. Como Universitária, eu quero dizer "uns 40 reais cada" e ver esse orçamento entendido por pessoa, para que nada estoure o meu limite.
+11. Como Universitária, eu quero dizer "perto da faculdade" e ter as distâncias calculadas a partir de lá, para que o lugar seja viável para a galera.
+
+**Localização**
+12. Como qualquer pessoa, eu quero que o sistema use a minha localização, se eu permitir, para que a distância seja real.
+13. Como pessoa que negou o GPS ou está fora de Campo Grande, eu quero escolher um bairro numa lista, para que eu ainda receba distâncias que façam sentido.
+
+**Feed**
+14. Como qualquer pessoa, eu quero rolar as experiências uma por tela, em tela cheia, para que descobrir seja leve como no Instagram e no TikTok.
+15. Como qualquer pessoa, eu quero que cada experiência tenha um título e uma narrativa, para que eu imagine o programa, e não só o restaurante.
+16. Como Universitária, eu quero ver por que cada lugar combina com o que pedi, para que a recomendação não pareça propaganda.
+17. Como Caçador de 2 por 1, eu quero que o ranking siga a compatibilidade com a minha vontade, e não o tamanho do desconto, para que não fique igual ao clube.
+18. Como qualquer pessoa, eu quero ver o nível de compatibilidade de cada opção, para que eu diferencie a melhor das alternativas.
+19. Como Universitária, eu quero ver em reais quanto eu economizo e quanto a mesa economiza, para que eu decida se compensa sair em vez de pedir.
+20. Como Home Office, eu quero ver se o benefício vale no horário que pedi, para que eu não descubra a regra só no caixa.
+21. Como qualquer pessoa, eu quero ver o preço por pessoa e a distância em cada tela, para que eu saiba se o lugar cabe no meu bolso e no meu tempo.
+22. Como pessoa que não se convenceu com as 8 primeiras, eu quero tocar em "mostrar mais 8" no fim do feed, para que eu explore sem refazer o pedido.
+23. Como Home Office, eu quero tocar em "Como chegar" e abrir a rota a pé no app de mapas, para que eu saia direto.
+24. Como qualquer pessoa, eu quero que, se o sistema falhar, o meu pedido continue escrito e haja um botão de tentar de novo, para que eu não tenha que digitar tudo outra vez.
+25. Como qualquer pessoa, eu quero saber em todas as telas que os dados são simulados, para que eu não chegue a um restaurante esperando uma oferta que não existe.
+
+**Convite**
+26. Como quem organiza o rolê, eu quero curtir (❤️) de 2 a 3 lugares enquanto rolo, para que eu leve opções ao grupo em vez de decidir sozinho.
+27. Como quem organiza, eu quero definir quando, que horas e quantas pessoas, com valores sugeridos a partir do meu pedido, para que o convite já traga o plano.
+28. Como quem organiza, eu quero mandar o convite pela folha de compartilhar do celular, para que ele chegue ao WhatsApp, ao Instagram ou ao Slack, onde o grupo já conversa.
+29. Como quem organiza no computador, eu quero abrir o WhatsApp com o texto pronto ou copiar o link, para que eu compartilhe mesmo sem a folha nativa.
+30. Como amigo convidado, eu quero ver uma prévia bonita do link no WhatsApp, com título, foto e o aviso de dados simulados, para que eu entenda o convite em segundos.
+31. Como amigo convidado, eu quero abrir o link sem login e ver o plano e as opções, para que participar não dê trabalho.
+32. Como amigo convidado, eu quero ver uma mensagem clara quando o convite expirou ou não existe, para que eu não fique numa tela quebrada.
+33. Como casal, eu quero que o mesmo convite sirva para duas pessoas, para que a gente decida a dois pelo link.
+
+**Seguir para o Comer Fora**
+34. Como Escaldada do Caixa, eu quero ver a oferta, as regras e um passo a passo curto do resgate antes de sair de casa, para que eu tenha certeza de que o desconto vai funcionar.
+35. Como qualquer pessoa, eu quero um botão que abra o iFood a partir do restaurante escolhido, para que eu use o benefício no fluxo real.
+36. Como amigo convidado, eu quero seguir para o Comer Fora direto da página do convite, para que o grupo use o benefício depois de decidir na conversa.
+
+**Lembrar sem login**
+37. Como Universitária, eu quero que as minhas curtidas e o meu último pedido fiquem salvos no navegador, para que eu não refaça tudo no próximo rolê.
+38. Como qualquer pessoa, eu quero poder limpar o que ficou salvo, para que o navegador não guarde o que eu não quero.
+
+**Medição (Fernando como dono do produto)**
+39. Como Fernando, eu quero ver a taxa de compartilhamento (sessões que compartilharam um convite ÷ sessões que receberam um feed), para que eu valide a hipótese de que as pessoas mandam o link.
+40. Como Fernando, eu quero ver a conversão do link compartilhado (aberturas de convite por convidados que chegaram ao Comer Fora ÷ aberturas por convidados), para que eu saiba se o link traz gente ao fluxo.
+41. Como Fernando, eu quero ver os cliques em "ir para o iFood", para que eu meça a saída para o fluxo real.
+42. Como Fernando, eu quero que as aberturas do convite pelo próprio criador não contem como conversão, para que a métrica não se infle sozinha.
+
+**Operação (Fernando como desenvolvedor)**
+43. Como Fernando, eu quero que cada PR ganhe um link de preview com a versão daquela issue, para que eu teste antes de aprovar.
+44. Como Fernando, eu quero que entrar na main publique no link fixo de desenvolvimento, para que haja sempre uma versão estável para mostrar.
+45. Como Fernando, eu quero trocar o modelo do LLM por configuração, sem mexer no código, para que eu compare modelos depois.
+46. Como Fernando, eu quero que quem abusar do link receba uma mensagem amigável de "muitas buscas, espera um minuto", para que o meu crédito no OpenRouter não acabe numa tarde.
+47. Como Fernando, eu quero que a chave do OpenRouter nunca chegue ao navegador, para que ninguém a copie.
+48. Como Fernando, eu quero que a interface tenha identidade própria, sem o vermelho do iFood, para que eu avalie o BoraComerFora como produto e não como uma tela do app.
+
+## Decisões de implementação
+
+### Arquitetura
+
+- **Um projeto, um Worker.** A SPA em React + TypeScript (Vite) é servida como assets estáticos de um Cloudflare Worker. O mesmo Worker expõe a API e reescreve o HTML da página de convite para a prévia Open Graph. Plugin oficial da Cloudflare para Vite, deploy com wrangler.
+- **Recursos da Cloudflare:**
+
+  | Recurso | Uso |
+  |---|---|
+  | KV | Convites, com expiração de 30 dias |
+  | D1 | Eventos de métrica. Contagem exige agregação atômica, que o KV não garante |
+  | Rate Limiting binding | Busca por IP |
+  | Secret | Chave do OpenRouter |
+
+- **Contratos da API:**
+
+  | Rota | O que faz |
+  |---|---|
+  | Recomendar | Recebe o pedido, a localização, a lista de IDs já vistos e o tamanho do grupo. Devolve o "Entendi assim" e até 8 experiências |
+  | Criar convite | Recebe os IDs das opções e o plano. Devolve o ID curto |
+  | Ler convite | Pelo ID |
+  | Registrar evento | Um dos eventos da seção Métricas |
+  | Ler métricas | Devolve as três métricas |
+
+  Os tipos de pedido e resposta ficam num só módulo compartilhado entre o Worker e a interface (DRY).
+
+### LLM (P1, P14, P16, P17)
+
+- **Cliente:** SDK oficial do OpenRouter em TypeScript. O modelo vem de uma variável de ambiente, com Claude Haiku 5.5 como padrão; o ID exato no OpenRouter é confirmado na issue 2. A base URL também é configurável, para que os testes apontem para um fake.
+- **O que o LLM recebe:**
+  - o pedido;
+  - a data e a hora atuais no fuso de Campo Grande (America/Campo_Grande);
+  - a localização de origem;
+  - a lista de bairros de referência;
+  - o catálogo com a distância de cada restaurante até a origem;
+  - os IDs já vistos.
+
+  O catálogo vai num bloco estável do prompt, para aproveitar o cache do provedor.
+- **O que o LLM devolve** (saída estruturada em JSON):
+  - o "Entendi assim": comida, experiência, orçamento por pessoa, companhia, tamanho do grupo, quando (data e hora resolvidas, como "sábado 20h") e onde. "Perto da faculdade" vira um dos bairros de referência;
+  - para cada uma das até 8 experiências, em ordem: o ID, o título de experiência, a narrativa, o "Por que combina" e o nível de compatibilidade ("Combina muito", "Combina bem", "Alternativa").
+- **Fronteira de confiança:** o LLM escolhe e escreve, **o código calcula**. Preço, distância, oferta, validade da oferta no horário e economia em reais vêm sempre do catálogo e de funções determinísticas, nunca do texto do LLM. Assim ele não inventa números.
+- **Validação (P16):** a resposta passa por um schema.
+  - São descartados os IDs fora do catálogo, os repetidos, os já vistos e os restaurantes fechados no "quando" interpretado.
+  - Se a chamada falhar, estourar o tempo limite ou não sobrar nenhuma experiência, a API devolve um erro tipado. A tela mostra "não consegui entender agora", com o pedido preservado e um botão de tentar de novo.
+  - Não há um segundo motor de ranking.
+- **Mostrar mais 8 (P17):** a mesma rota, com a lista de IDs já vistos. A interface mantém o pedido e o "Entendi assim" e só acrescenta telas ao feed. Quando o catálogo aberto se esgota, a última tela diz que não há mais opções e sugere outro pedido.
+
+### Catálogo (P2, P18, P19)
+
+- **O arquivo:** um JSON versionado com cerca de 25 restaurantes reais de Campo Grande, ampliando os 11 do protótipo. Eles cobrem os pedidos das 4 jornadas: bares baratos para a galera, japonês, almoço executivo perto de casa, lugar romântico que aceita criança, hamburgueria nova.
+- **Campos de cada restaurante:**
+  - ID estável, nome, bairro, endereço e coordenadas;
+  - tipos de comida, ambientes, companhias e refeições;
+  - preço médio por pessoa;
+  - horário de funcionamento por dia da semana;
+  - oferta do Comer Fora: tipo (2 por 1 ou % no salão), valor, dias e horários em que vale, e regras em texto;
+  - foto e crédito.
+- **Dados simulados:** oferta, preço, horário e narrativas são simulados. Uma faixa fixa em todas as telas avisa: "Dados simulados: ofertas e preços não são reais". O mesmo aviso vai na descrição da prévia Open Graph (P19).
+- **Fotos:** uma por restaurante, com licença livre (Wikimedia Commons ou Unsplash), só comida e ambiente, sem pessoas identificáveis. Convertidas para WebP, servidas pelo Worker, com um arquivo de créditos ao lado. As 9 fotos do protótipo são reaproveitadas.
+- **Bairros de referência:** uma lista de bairros e pontos de Campo Grande com coordenadas, como Centro, UFMS, Afonso Pena, Chácara Cachoeira e Rui Barbosa. Ela é a única fonte para o seletor de bairro (P7) e para o "onde" do LLM (DRY).
+
+### Regras de negócio determinísticas
+
+- **Distância:** haversine entre a origem e o restaurante, exibida em metros ou km.
+- **Aberto em:** uma função que responde se o restaurante está aberto numa data e hora, levando em conta horários que passam da meia-noite. Na ausência de "quando", vale agora.
+- **Oferta vale em:** a mesma ideia, aplicada aos dias e horários da oferta. Se o lugar está aberto mas a oferta não vale naquele horário, a tela mostra "benefício não vale neste horário" e não mostra a economia.
+- **Economia em reais (P9):**
+  - **2 por 1:** o preço por pessoa vezes o número de pares do grupo (arredondado para baixo), dividido pelo grupo para o valor por pessoa;
+  - **% no salão:** o preço por pessoa vezes o percentual, por pessoa e para a mesa.
+
+  O tamanho do grupo vem do "Entendi assim". Se ele não foi informado, o padrão do protótipo vale: 2 para "a dois", 4 sem companhia definida, 1 para "sozinho".
+- **Plano do convite:** é pré-preenchido pelo "quando" e pela companhia interpretados, como no protótipo. Almoço vira 12h e jantar vira 19h30 quando não há horário.
+
+### Interface e identidade (P12)
+
+- **Paleta "Noite na cidade":** fundo grafite #141318, ação em limão #C6F432, apoio em lilás #B49CFF e texto em off-white #F4F1EA. A tipografia é Bricolage Grotesque, grande e condensada nos títulos.
+- **Tokens:** as cores, os espaçamentos e os raios vivem como variáveis CSS num único lugar, e os componentes só usam os tokens. Sem biblioteca de componentes. O contraste mínimo é AA.
+- **O que fica de fora:** o vermelho do iFood. A marca iFood só aparece onde o produto leva ao iFood.
+- **Formato:** mobile-first. No desktop, a aplicação fica centralizada numa coluna com largura de celular.
+- **Feed:** rolagem vertical com encaixe (CSS scroll-snap) e foto em tela cheia com degradê. As informações ficam embaixo à esquerda e as ações (❤️ curtir, "Como chegar", "Comer Fora") numa barra lateral direita. Curtir não redesenha o feed nem perde a posição da rolagem.
+- **Telas, por rota:**
+  - Entrada;
+  - Feed, em que o "Entendi assim" é a primeira tela;
+  - Plano do convite;
+  - Convite aberto, por ID;
+  - Seguir para o Comer Fora;
+  - Métricas.
+
+  Usar rotas permite que o link do convite e o botão voltar do navegador funcionem.
+- **Voz (P11):** Web Speech API em pt-BR. Quando a fala termina, o texto vai para o campo e a busca roda sozinha. Sem suporte, o botão não aparece.
+- **Localização (P7):** o GPS é pedido ao tocar em buscar, e não ao abrir a página. Se a pessoa negar, se der erro ou se a posição estiver a mais de 30 km do centro de Campo Grande, aparece o seletor de bairro. A escolha fica salva no navegador. Se o pedido citar um lugar ("perto da faculdade"), o "onde" do LLM vale mais que o GPS.
+- **Como chegar (P8):** um link universal do Google Maps com o destino e o modo a pé, que abre o app de mapas instalado.
+- **Compartilhar (P4):** a folha nativa de compartilhar quando existir. Caso contrário, um botão wa.me com o texto pronto e um botão "copiar link".
+- **Prévia Open Graph:** ao servir a página de um convite, o Worker injeta título, descrição (plano e aviso de dados simulados) e a foto da primeira opção no HTML, sem renderizar o React no servidor.
+- **Seguir para o Comer Fora (P6):** a tela mostra o restaurante, o plano (se veio de um convite), a oferta e as regras, e um passo a passo do resgate em 3 itens. O botão "Abrir no iFood" abre o site ou o app do iFood. O produto não promete cair na página do restaurante, porque não há deep link público.
+- **Lembrar sem login (P10):** as curtidas e o último pedido ficam no localStorage. Ao voltar, a entrada oferece "continuar de onde parei" e há um "limpar meus dados". Isso fica num único módulo de armazenamento local, também usado pela localização e pelo ID anônimo de sessão.
+
+### Convite (P3)
+
+- **Regras:** de 2 a 3 opções, e o botão de convidar só libera com pelo menos 2. O plano tem data, horário e número de pessoas. O ID é curto e aleatório.
+- **Armazenamento:** o convite é salvo no KV com expiração de 30 dias e guarda os IDs dos restaurantes e os textos que o LLM gerou para eles. Assim o convidado vê exatamente o que o criador viu, sem chamar o LLM de novo.
+- **Convite expirado ou inexistente:** a tela diz isso e oferece "contar a minha vontade".
+- **Sem votação:** a decisão acontece na conversa do grupo (visão v3 e jornada da Universitária).
+
+### Métricas (P5)
+
+- **Eventos anônimos:**
+
+  | Evento | Quando acontece |
+  |---|---|
+  | `feed_exibido` | A pessoa recebe um feed |
+  | `convite_compartilhado` | Ela compartilha um convite |
+  | `convite_aberto` | Alguém abre um convite |
+  | `comer_fora_clicado` | Alguém clica em "Abrir no iFood" |
+
+  Cada evento leva o ID anônimo de sessão, gerado no navegador e sem cookie, e o ID do convite quando houver. Não há IP, texto do pedido nem dado pessoal.
+- **Separar o criador do convidado:** o navegador lembra os IDs dos convites que ele mesmo criou. A abertura feita pelo criador vai marcada e não entra na conversão.
+- **Fórmulas:**
+  - **Taxa de compartilhamento:** sessões com `convite_compartilhado` ÷ sessões com `feed_exibido`;
+  - **Conversão do link compartilhado:** sessões de convidados com `convite_aberto` seguido de `comer_fora_clicado` ÷ sessões de convidados com `convite_aberto`;
+  - **Cliques em "ir para o iFood":** total, separando os que vieram do feed dos que vieram do convite.
+- **A página /metricas:** mostra os três números e os totais por trás deles. É pública como o resto, porque só tem contagens.
+- **Limite:** os previews de PR usam o mesmo KV e o mesmo D1 do link fixo, então os testes do Fernando entram na contagem. Isso é aceito nesta versão.
+
+### Segurança e custo (P15)
+
+- **Rate limit:** só na rota de recomendar, com 10 buscas por minuto por IP. Ao estourar, a API responde 429 e a tela diz "muitas buscas seguidas, tenta de novo em um minuto".
+- **Chave do OpenRouter:** é um secret do Worker e nunca sai do servidor. O Fernando define um teto de gasto na própria chave do OpenRouter.
+- **Validação de entrada:** o tamanho do pedido é limitado (500 caracteres), os IDs dos convites são conferidos contra o catálogo e o plano é validado na fronteira da API.
+
+### Repositório e CI (P20, P21, P22)
+
+- **GitHub:** repositório privado no GitHub, com o histórico atual (documentos e diário juntos).
+- **Workflow do GitHub Actions:**
+  - **Em todo PR:** instala, roda lint, typecheck, testes de API e E2E e publica uma versão de preview (`wrangler versions upload`). A URL do preview vai num comentário no PR;
+  - **Na main:** faz o mesmo e publica no link fixo de desenvolvimento (`<nome>.workers.dev`).
+- **Segredos do GitHub:** o token e o account ID da Cloudflare. A chave do OpenRouter fica como secret do Worker, configurada uma vez com wrangler.
+- **Passos que só o Fernando pode fazer:** criar a conta e o token da Cloudflare, criar a chave do OpenRouter com teto e autorizar o `gh`. Eles entram como checklist na issue 1.
+- **Issues:** cada issue abaixo vira uma issue no GitHub, criada com `gh` depois da aprovação desta spec, e é entregue num PR com preview.
+
+### Plano de implementação: issues verticais
+
+Cada issue termina com uma versão publicada que o Fernando testa pelo preview do PR. Cada uma tem seus testes de API e um E2E do caminho feliz.
+
+#### Issue 1. Esqueleto no ar
+- **Objetivo:** o link de desenvolvimento abre a tela de entrada com a identidade "Noite na cidade", e o pipeline de PR → preview → main funciona.
+- **Inclui:**
+  - o repositório privado no GitHub;
+  - o projeto Vite + React + TS servido pelo Worker;
+  - os tokens de design;
+  - a tela de entrada (campo, os 4 atalhos e o botão "Bora!", ainda sem buscar);
+  - a faixa de dados simulados;
+  - uma rota de saúde na API;
+  - o workflow do Actions com lint, typecheck, testes, preview por PR e deploy na main;
+  - a infraestrutura de testes (pool de Workers no Vitest e Playwright);
+  - o checklist dos passos manuais do Fernando.
+- **Aceite:**
+  - o PR mostra a URL de preview, que abre a entrada no celular;
+  - depois do merge, `<nome>.workers.dev` mostra a mesma tela;
+  - não há vermelho do iFood.
+
+#### Issue 2. Do pedido ao feed
+- **Objetivo:** escrever uma vontade (ou tocar num atalho) e receber o "Entendi assim" e um feed de até 8 experiências geradas pelo LLM.
+- **Inclui:**
+  - o catálogo com cerca de 25 restaurantes e fotos;
+  - os bairros de referência;
+  - a rota de recomendar com o cliente do OpenRouter configurável;
+  - o schema e a validação (descarta IDs inválidos e repetidos);
+  - o erro tipado com "tentar de novo" e o pedido preservado;
+  - o rate limit;
+  - a tela "Entendi assim";
+  - o feed vertical com encaixe: foto, título, narrativa, "Por que combina", compatibilidade, preço por pessoa e oferta (ainda sem economia nem validade no horário).
+- **Origem fixa:** o Centro de Campo Grande, até a issue 3.
+- **Aceite:**
+  - o pedido da Universitária ("lugar barato pra comer com a galera, uns 40 reais cada") traz bares e lanchonetes até R$ 40 nas primeiras telas;
+  - "Matar uma vontade" traz hamburgueria;
+  - um ID inventado pelo fake não aparece;
+  - com o fake falhando, aparece "tentar de novo" com o texto preservado;
+  - a 11ª busca no mesmo minuto mostra a mensagem de limite.
+
+#### Issue 3. Onde estou e como chegar
+- **Objetivo:** distâncias reais a partir da pessoa e rota a pé.
+- **Inclui:**
+  - o GPS no momento da busca;
+  - o seletor de bairro (por negação, erro ou posição fora de Campo Grande), salvo no navegador;
+  - o "onde" interpretado ("perto da faculdade" vira UFMS) com prioridade sobre o GPS;
+  - a distância por haversine em cada tela;
+  - o botão "Como chegar".
+- **Aceite:**
+  - testando de fora de Campo Grande, o seletor aparece e as distâncias mudam com o bairro;
+  - "perto da faculdade" mostra no "Entendi assim" o onde = UFMS e distâncias medidas de lá;
+  - "Como chegar" abre a rota a pé.
+
+#### Issue 4. Quando e quanto
+- **Objetivo:** recomendar só o que está aberto no momento pedido e mostrar a economia em reais.
+- **Inclui:**
+  - o horário de funcionamento e a validade da oferta no catálogo;
+  - o "quando" resolvido pelo LLM ("agora", "hoje à noite", "sábado 20h");
+  - o descarte dos fechados;
+  - "benefício não vale neste horário";
+  - a economia por pessoa e para o grupo, por tipo de oferta, com o tamanho do grupo interpretado.
+- **Aceite:**
+  - o pedido do Casal ("sábado, lugar bonito e tranquilo, que aceite criança") mostra no "Entendi assim" o sábado à noite e só lugares abertos no sábado;
+  - um lugar fechado no horário nunca aparece;
+  - num 2 por 1 com grupo de 4, a economia da mesa é igual a 2 vezes o preço por pessoa;
+  - fora do horário da oferta, a economia não aparece.
+
+#### Issue 5. Falar a vontade
+- **Objetivo:** pedir por voz.
+- **Inclui:** o botão de microfone com Web Speech API em pt-BR, o estado "ouvindo", a transcrição no campo, a busca automática ao terminar e o botão escondido sem suporte.
+- **Aceite:**
+  - no Chrome do celular ou no Safari do iPhone, falar o pedido do Home Office leva ao feed;
+  - num navegador sem suporte, o botão não aparece.
+- **Teste:** é manual, porque o E2E não simula microfone.
+
+#### Issue 6. Mostrar mais 8
+- **Objetivo:** explorar além das 8 primeiras sem refazer o pedido.
+- **Inclui:** a última tela do feed com "mostrar mais 8", a chamada com os IDs já vistos, o descarte de repetidos e a tela "acabaram as opções" quando o catálogo aberto se esgota.
+- **Aceite:**
+  - tocar em "mostrar mais" acrescenta experiências novas, sem repetir nenhuma e sem voltar ao topo do feed;
+  - num pedido restrito, aparece a tela de fim.
+
+#### Issue 7. Curtir e convidar
+- **Objetivo:** montar um convite real e mandá-lo para alguém que o abre sem login.
+- **Inclui:**
+  - o ❤️ na barra lateral, sem perder a rolagem;
+  - o botão flutuante "Convidar para o rolê (n)", liberado de 2 a 3 curtidas;
+  - a tela do plano, pré-preenchida;
+  - a rota de criar e ler convite no KV, com 30 dias;
+  - a folha de compartilhar, com wa.me e "copiar link" como alternativa;
+  - a página do convite com o plano e as opções em feed;
+  - a prévia Open Graph com o aviso;
+  - a tela de convite expirado ou inexistente.
+- **Aceite:**
+  - o Fernando curte 3 lugares e manda o link para o próprio WhatsApp;
+  - a prévia mostra o título, a foto e o aviso;
+  - o link abre em outro aparelho, sem login, com as mesmas opções e textos;
+  - uma 4ª curtida não entra;
+  - um ID inexistente mostra a tela de convite não encontrado.
+
+#### Issue 8. Seguir para o Comer Fora
+- **Objetivo:** levar ao fluxo real com o resgate explicado.
+- **Inclui:**
+  - o botão "Comer Fora" em cada tela do feed e em cada opção do convite;
+  - a tela com o restaurante, o plano (quando vem do convite), a oferta, as regras, a validade no horário e o passo a passo do resgate em 3 itens;
+  - o botão "Abrir no iFood".
+- **Aceite:**
+  - do feed e do convite, a tela mostra o restaurante certo e o plano certo;
+  - "Abrir no iFood" abre o iFood;
+  - a marca iFood só aparece aqui e nas menções ao benefício.
+
+#### Issue 9. Lembrar sem login
+- **Objetivo:** não perder as curtidas e o pedido entre visitas.
+- **Inclui:** o módulo de armazenamento local, com as curtidas, o último pedido, o "Entendi assim" e a localização escolhida; o "continuar de onde parei" na entrada; e o "limpar meus dados".
+- **Aceite:**
+  - ao fechar e reabrir o link, as curtidas e o último pedido estão lá;
+  - "limpar meus dados" zera tudo, inclusive o bairro salvo.
+
+#### Issue 10. Métricas
+- **Objetivo:** observar as três métricas da visão.
+- **Inclui:**
+  - o ID anônimo de sessão;
+  - a rota de eventos gravando no D1;
+  - os quatro eventos disparados nos pontos certos;
+  - a marcação de abertura pelo criador;
+  - a rota e a página /metricas com as três métricas e os totais.
+- **Aceite:**
+  - depois de o Fernando fazer uma busca, compartilhar, abrir o convite em outro aparelho e clicar em "Abrir no iFood", /metricas mostra a taxa de compartilhamento em 100%, a conversão em 100% e 1 clique vindo do convite;
+  - abrir o próprio convite no mesmo navegador não muda a conversão.
+
+**Ordem e dependências:**
+- 1 → 2 → (3, 4, 5, 6, em qualquer ordem) → 7 → 8 → 9 → 10.
+- A issue 9 depende da 7, porque guarda as curtidas.
+- A issue 10 depende da 7 e da 8, porque mede o compartilhamento e o clique.
+
+## Decisões de teste
+
+- **O que é um bom teste aqui:** observa só o comportamento externo, ou seja, a resposta HTTP da API ou o que aparece na tela. Nunca funções internas, estado do React ou a forma do prompt.
+- **Fake do OpenRouter:** o LLM é não determinístico, então os testes apontam a base URL do OpenRouter para um fake.
+  - **Respostas normais:** o fake devolve respostas gravadas, uma por cenário, a partir dos pedidos das 4 jornadas (Universitária, Caçador, Casal e Home Office).
+  - **Respostas defeituosas:** também tem cenários com ID inventado, restaurante fechado, JSON inválido, erro 500 e timeout.
+  - **Sem rede:** nenhum teste chama o OpenRouter de verdade.
+- **Seam principal: a API HTTP do Worker.** Usa o Vitest com o pool de Workers da Cloudflare, que roda o Worker com KV, D1 e rate limit locais. Cobre:
+  - **recomendar:** schema; descarte de IDs inválidos, repetidos, já vistos e fechados; erro tipado; 429 do rate limit; limite de tamanho do pedido;
+  - **valores calculados:** economia em reais nos dois tipos de oferta e nos tamanhos de grupo de borda (1, 2, 3 e 4 pessoas); "benefício não vale neste horário"; abertura em horários que passam da meia-noite; distância;
+  - **convite:** criação, leitura, expiração, ID inexistente, opções fora do catálogo e menos de 2 ou mais de 3 opções;
+  - **prévia Open Graph:** as metatags no HTML da página de convite;
+  - **métricas:** as fórmulas com eventos de criador e de convidado.
+- **E2E fino (Playwright):** um teste por issue, com o caminho feliz que o Fernando veria. Roda contra o Worker local com o fake e em largura de celular. A voz (issue 5) e o GPS real ficam no roteiro manual. O GPS é simulado no Playwright pela permissão de geolocalização.
+- **Smoke manual com o LLM real:** em cada preview de PR que mexe na recomendação, o Fernando roda os pedidos das 4 jornadas e confere o "Entendi assim" e o feed. Esse é o único lugar onde a qualidade do LLM é avaliada.
+- **CI:** o lint, o typecheck, a API e o E2E rodam em todo PR e bloqueiam o deploy se falharem.
+- **Precedentes:** não há testes automatizados no repositório. O roteiro manual da spec do protótipo serve de base para os cenários de E2E.
+
+## Fora de escopo
+
+- **Votação no link:** é da segunda etapa (visão v3 e jornadas).
+- **Selo por indicação, check-in e cartela:** não fazem parte da visão v4.
+- **Estimativa do custo total da saída** (10%, estacionamento, orçamento "com tudo") e **correção do "Entendi assim" com um toque**: o P9 deixou as duas de fora.
+- **Outras oportunidades das jornadas:** "já conheço", tags práticas, "com criança" como restrição e tempo a pé no topo, que o P10 deixou de fora. O LLM ainda pode usar "com criança" na interpretação e no ranking, mas não há tag nem filtro dedicado.
+- **Mapas:** mapa embutido e mapa ilustrativo.
+- **Voz no servidor:** transcrição por Whisper.
+- **Dados e integrações reais:** integração com o iFood (restaurantes, ofertas, deep link para o Comer Fora), Google Places e reserva de mesa.
+- **Contas:** login, conta e sincronização entre aparelhos.
+- **Comunicação proativa:** lembretes, notificações e avisos de benefício novo.
+- **Separar as métricas por ambiente:** os previews de PR e o link fixo contam juntos.
+- **Domínio próprio:** o link fica no `workers.dev`.
+- **Polimento para a banca.**
+
+## Notas adicionais
+
+- **Restaurantes reais com dados simulados (P19):** o aviso aparece nas telas e na prévia do link, mas uma captura de tela pode circular sem ele. Antes de divulgar o link fora do círculo de teste, vale rever esta decisão.
+- **Mudança de decisão anterior:** em 26/11 o Fernando pediu o repositório sem GitHub. O P20 muda isso: o repositório vai para o GitHub, privado, com o diário e o PDF do case.
+- **"O LLM faz tudo" com limite:** pela P1, o LLM interpreta, ranqueia e escreve. Esta spec acrescenta que os números (preço, distância, oferta, economia) e o filtro de aberto ou fechado são do código. Isso atende o P16, que pede para descartar restaurantes fechados, e evita números inventados na tela.
+- **Qualidade do ranking:** não há teste automatizado da qualidade do LLM. O smoke manual com as 4 jornadas é o controle. Se o ranking decepcionar, trocar o modelo pela configuração (P14) é o primeiro passo.
+- **Público:** o recorte de 18 a 24 anos segue em aberto na visão, como registrado nas specs anteriores. O catálogo cobre também o Casal e o Home Office, que estão fora dessa faixa, porque as jornadas os incluem.
+- **Custo:** cada busca é uma chamada ao LLM com o catálogo no prompt, com cache. O teto no OpenRouter é a proteção final.
+
+---
+
+## Histórico de versão
+
+| Versão | Data | Autor | Mudança |
+|---|---|---|---|
+| 1 | 28/11/2026 | Fernando + Claude | Spec gerada a partir do grilling (P1 a P22 e o seam), com o plano em 10 issues verticais |

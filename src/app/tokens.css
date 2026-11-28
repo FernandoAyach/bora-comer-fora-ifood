@@ -1,0 +1,26 @@
+/* Identidade "Noite na cidade". Componentes só usam estes tokens. */
+:root {
+  --cor-fundo: #141318;
+  --cor-superficie: #1f1d25;
+  --cor-borda: #34313d;
+  --cor-texto: #f4f1ea;
+  --cor-texto-suave: #b9b4ab;
+  --cor-acao: #c6f432;
+  --cor-texto-na-acao: #141318;
+  --cor-apoio: #b49cff;
+
+  --fonte: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --largura-condensada: 75%;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+
+  --raio-campo: 20px;
+  --raio-pilula: 999px;
+
+  --largura-app: 480px;
+}
