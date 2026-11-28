@@ -54,10 +54,30 @@ button {
   text-align: center;
 }
 
+/* Logo fixa no canto superior esquerdo, espelhando o botão "Entendi assim". A pílula branca a deixa legível sobre as fotos. */
+.logo {
+  position: fixed;
+  top: calc(var(--altura-aviso) + var(--espaco-3));
+  left: max(var(--espaco-4), calc((100vw - var(--largura-app)) / 2 + var(--espaco-4)));
+  z-index: 20;
+  display: flex;
+  padding: 6px var(--espaco-3);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-fundo);
+  box-shadow: 0 6px 20px #0b0b0c40;
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 32px;
+}
+
 .app {
   max-width: var(--largura-app);
   margin: 0 auto;
-  padding: var(--espaco-4) var(--espaco-4) calc(var(--espaco-8) + env(safe-area-inset-bottom));
+  /* Abaixo da logo fixa: 32px da imagem, 12px da pílula e o respiro de cima. */
+  padding: calc(var(--espaco-3) + 44px + var(--espaco-4)) var(--espaco-4) calc(var(--espaco-8) + env(safe-area-inset-bottom));
 }
 
 .entrada {
@@ -976,6 +996,11 @@ button {
   .entendi-botao {
     top: calc(var(--altura-aviso) + var(--espaco-5));
     right: var(--espaco-6);
+  }
+
+  .logo {
+    top: calc(var(--altura-aviso) + var(--espaco-5));
+    left: var(--espaco-6);
   }
 
   .feed {
