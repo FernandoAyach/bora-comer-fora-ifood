@@ -422,3 +422,11 @@ Em uma frase: qual linha você mudaria, e por quê? Depois disso, eu salvo a ver
 ## 13:57 — Fernando
 
 alem da visão do produto, traz mais contexto com base no que eu te falei, pra embasar melhor o prototipo que vou construri
+
+## 13:58 — Claude (coordenador)
+
+O documento de visão do BoraComerFora está salvo no repositório, em `produto/visao-produto-boracomerfora.md`, para embasar o protótipo. Ele reúne a visão provisória, as evidências do survey e do iFood, o fluxo em 6 passos, as regras com o status de cada uma, o escopo do MVP, as métricas sugeridas e os riscos.
+
+Dois pontos seguem em aberto: o limite antifraude e se o público de 18 a 24 anos é uma escolha sua ou só reflete a amostra.
+
+Pergunta: qual métrica você quer que o protótipo prove para a banca, o compartilhamento ou a conversão em check-in?
