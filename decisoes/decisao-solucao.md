@@ -1,7 +1,7 @@
 # Decisão: construir o Kit + QR
 
 - **Data:** 28/11/2026
-- **Status:** **solução escolhida**. Os riscos foram levantados, R1 e R2 são os críticos, e as mitigações estão pendentes.
+- **Status:** **em revisão** (28/11). O Kit + QR segue como escolha registrada, mas um fato novo (abaixo) põe o diferencial em xeque. O Fernando ainda não decidiu se mantém ou troca a solução.
 - **Base:** [decisao-survey.md](decisao-survey.md) (H1: só 14% dos usuários do iFood conhecem o Comer Fora) e o relatório de pesquisa.
 
 ## Decisão
@@ -84,6 +84,14 @@ R1 a R5 estão nas palavras do Fernando. As observações marcadas como **sugest
 - **R7:** ainda pendente do ok do Fernando.
 - **R8:** confirmado como risco; a criticidade ainda não foi definida. Está ligado ao R1 pelo incentivo do dono.
 
+## Fato novo (28/11)
+
+Fonte: post do blog de parceiros do iFood, publicado em 26/11/2026, salvo em [pesquisa/fontes/ifood-blog-comer-fora-2026-11-26.md](../pesquisa/fontes/ifood-blog-comer-fora-2026-11-26.md).
+
+- **O iFood já entrega um kit com display e QR.** "Todo restaurante que entra no Comer Fora recebe o kit padrão, com display de balcão, displays de mesa com QR Code e um adesivo com as instruções para a equipe", em 5 a 7 dias. Isso **resolve o R2**.
+- **O QR no salão esconde o 2 por 1 e mostra a fidelidade.** Quem escaneia na mesa faz check-in, "o 2 por 1 deixa de aparecer e a jornada de fidelidade ganha destaque". Isso **mitiga o R8**.
+- **O diferencial do Kit + QR está em xeque.** Se o kit já existe e a divulgação continua baixa, a questão em aberto passa a ser a **ativação**, ou seja, o restaurante usar o que já recebeu (**R1**).
+
 ## Mitigações
 
 Pendente.
@@ -98,3 +106,4 @@ Pendente.
 | 2 | 28/11/2026 | Fernando + Claude | Criticidade dos riscos: R2 crítico para o Fernando; coordenador contesta R1 e R6 (em discussão) |
 | 3 | 28/11/2026 | Fernando + Claude | R1 passa a crítico (precisa de incentivo); R6 vira premissa externa; novo R8 (canibalização) com a pergunta do incentivo do dono em aberto |
 | 4 | 28/11/2026 | Fernando + Claude | Fernando confirma R6 como premissa externa e R8 como risco; três opções de incentivo ao dono (rede, horário vazio, iFood) registradas, em aberto |
+| 5 | 28/11/2026 | Fernando + Claude | Fato novo: post do iFood de 26/11 (kit + QR já existem; R2 resolvido, R8 mitigado). Decisão em revisão; solução não trocada |
