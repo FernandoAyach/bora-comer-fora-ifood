@@ -97,7 +97,7 @@ Fonte: post do blog de parceiros do iFood, publicado em 26/11/2026, salvo em [pe
 
 ## Mitigações
 
-Pendente.
+Não se aplicam: a solução foi descartada antes de chegar a esta etapa.
 
 ---
 
