@@ -1,0 +1,253 @@
+/* PROTÓTIPO, descartável: estilos das variantes da abertura do convite. */
+
+.pt-seletor {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #7c3aed;
+  color: #fff;
+  font: 600 14px/1 system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px #0006;
+}
+
+.pt-seletor button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff26;
+  color: #fff;
+}
+
+/* A: faixa fixa com o plano. */
+.pa-faixa {
+  position: fixed;
+  top: calc(var(--altura-aviso) + var(--espaco-3));
+  left: 50%;
+  z-index: 20;
+  display: grid;
+  gap: 2px;
+  width: min(calc(100vw - 2 * var(--espaco-4)), calc(var(--largura-app) - 2 * var(--espaco-4)));
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  translate: -50% 0;
+  border-radius: var(--raio-campo);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  box-shadow: 0 8px 24px #0b0b0c40;
+}
+
+.pa-faixa strong {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+.pa-faixa span {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+/* B: página com ingresso e lista. */
+.pb-pagina {
+  display: grid;
+  gap: var(--espaco-6);
+  padding-bottom: 96px;
+}
+
+.pb-ingresso {
+  display: grid;
+  gap: var(--espaco-4);
+  padding: var(--espaco-6) var(--espaco-5);
+  border: 2px dashed var(--cor-texto);
+  border-radius: var(--raio-carta);
+}
+
+.pb-rotulo {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pb-quando {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+
+.pb-dia {
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pb-data {
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-acao);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.pb-detalhes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding-top: var(--espaco-4);
+  border-top: 2px dashed var(--cor-borda);
+}
+
+.pb-detalhes dt {
+  color: var(--cor-texto-suave);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pb-detalhes dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.pb-texto {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.pb-opcoes {
+  display: grid;
+  gap: var(--espaco-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pb-opcao {
+  overflow: hidden;
+  border-radius: var(--raio-carta);
+  background: var(--cor-superficie);
+}
+
+.pb-opcao img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.pb-opcao-info {
+  display: grid;
+  justify-items: start;
+  gap: var(--espaco-2);
+  padding: var(--espaco-4) var(--espaco-5) var(--espaco-5);
+}
+
+.pb-opcao-info h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.pb-opcao-info p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.pb-lugar {
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.pb-opcao .beneficio {
+  width: 100%;
+}
+
+/* C: capa com mosaico de fotos e painel branco. */
+.pc-capa {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--cor-fundo);
+}
+
+.pc-mosaico {
+  display: grid;
+  gap: 3px;
+  min-height: 0;
+}
+
+.pc-mosaico img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.pc-mosaico-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pc-mosaico-3 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.pc-mosaico-3 img:first-child {
+  grid-row: 1 / -1;
+}
+
+.pc-painel {
+  display: grid;
+  gap: var(--espaco-3);
+  margin-top: calc(-1 * var(--raio-carta));
+  padding: var(--espaco-6) var(--espaco-5) calc(var(--espaco-8) + 56px);
+  border-radius: var(--raio-carta) var(--raio-carta) 0 0;
+  background: var(--cor-fundo);
+  position: relative;
+}
+
+.pc-titulo {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.pc-plano {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.pc-nomes {
+  display: grid;
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.pc-nomes span {
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+}
+
+.pc-entrar {
+  margin-top: var(--espaco-2);
+  background: var(--cor-acao);
+  color: var(--cor-texto-na-acao);
+}
