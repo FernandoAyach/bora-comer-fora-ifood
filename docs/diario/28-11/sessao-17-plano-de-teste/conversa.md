@@ -17,3 +17,11 @@ não vai dar pra saber se fez checkin, é simulado. Então só o compartilhament
 ## 19:42 — Claude (coordenador)
 
 Fechado: o plano vai medir compartilhamento, conversão e abertura do Comer Fora. Uma lacuna para você pensar: [especulando] "conversão" em quê? Se for o clique para o iFood, ela é a mesma métrica da abertura. Qual evento separa as duas?
+
+## 19:43 — Fernando
+
+seria que um amigo que eu compartilhei acessou o ifood, sabe? é diferente eu ter somente a métrica de abrir
+
+## 19:43 — Claude (coordenador)
+
+Agora ficou claro, e a distinção é boa: a conversão mede o efeito da indicação, e a abertura mede só o interesse. [certeza, pela sua definição] Para medir isso, o link compartilhado precisa carregar quem compartilhou, como um `?ref=`, e vou deixar isso no plano. Um cuidado: [especulando] o clique para o iFood não prova que o amigo usou o Comer Fora depois. Como você vai apresentar esse limite para a banca?

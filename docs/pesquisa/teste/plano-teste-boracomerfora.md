@@ -33,6 +33,19 @@ As três estão explícitas na visão v5 e implementadas em `/metricas` [certeza
 | M2 | **Conversão do link compartilhado** | sessões de convidados que abriram o convite e depois abriram o Comer Fora daquele convite ÷ sessões de convidados que abriram o convite | Aberturas feitas pelo criador, no mesmo navegador, ficam de fora |
 | M3 | **Aberturas da explicação do Comer Fora** | total, separado entre "do feed" e "do convite" | Abrir a gaveta do Comer Fora |
 
+**Definição do Fernando (28/11, 19:43):** "seria que um amigo que eu compartilhei acessou o ifood, sabe? é diferente eu ter somente a métrica de abrir". Então:
+- **M3 (abertura)** é qualquer pessoa que segue para o Comer Fora. Mede interesse.
+- **M2 (conversão)** é só o **amigo que chegou pelo link compartilhado** seguindo para o Comer Fora. Mede o efeito da indicação.
+
+**Como o código já atende isso** [certeza, `metricas.ts` e `eventos.ts`]:
+- **Quem compartilhou já vai no link.** Cada convite tem um ID próprio, o link é `/c/<id>`, e o evento do amigo leva esse ID. Isso cumpre o papel do `?ref=`, sem mudar código.
+- **O criador já sai da conversão.** O navegador dele lembra os convites que criou, e a abertura feita por ele é marcada e excluída da M2.
+- **O que ainda não fica marcado** é se o criador abrir o próprio link em *outro* aparelho: nesse caso, conta como amigo.
+
+**Lacuna em aberto:** desde a spec v7, não existe clique que leve ao iFood. O evento `comer_fora_clicado` é a **abertura da explicação** do Comer Fora, não o acesso ao app. Hoje, "o amigo acessou o iFood" é medido por essa abertura, que funciona como proxy. Para medir o acesso ao iFood de verdade, é preciso devolver um botão "abrir no iFood" com evento próprio, o que é uma issue pequena no app. O Fernando decide se o proxy basta para o teste.
+
+**Limite para a banca:** nem a abertura nem um clique para o iFood provam que o amigo usou o Comer Fora depois. Sem integração, o teste vê a intenção, não o resgate [certeza].
+
 ## 3. Plano de teste
 
 Duas frentes no mesmo dia, 29/11. A moderada explica o *porquê*, e a não moderada dá os números.
@@ -124,3 +137,4 @@ Propostos aqui para serem fechados **antes** do teste, como foi feito no survey.
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Revisão dos riscos para o produto publicado, plano de teste (moderado, não moderado e restaurante), medição na Cloudflare com janela de tempo e critérios de sucesso propostos |
+| 2 | 28/11/2026 | Fernando + Claude | Definição de conversão do Fernando (amigo que chegou pelo link e seguiu para o Comer Fora), como o ID do convite cumpre o papel de ref e a lacuna da saída para o iFood |
