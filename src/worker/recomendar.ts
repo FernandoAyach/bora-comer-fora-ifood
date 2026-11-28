@@ -53,8 +53,8 @@ Responda só com JSON no esquema pedido.
 - Respeite o orçamento: nada acima do orçamento por pessoa nas primeiras posições.
 - Ranqueie pela vontade da pessoa, nunca pelo tamanho do desconto.
 - titulo: o programa, não o nome do restaurante ("Pastel e caldo de cana depois da aula").
-- narrativa: duas frases que fazem a pessoa imaginar o rolê.
-- porQueCombina: uma frase ligando o lugar ao que a pessoa pediu.
+- narrativa: uma frase curta que faz a pessoa imaginar o rolê.
+- porQueCombina: uma frase curta ligando o lugar ao que a pessoa pediu.
 - compatibilidade: "Combina muito", "Combina bem" ou "Alternativa".
 - Não escreva preços, descontos nem distâncias nos textos: a tela mostra esses números.
 
@@ -77,10 +77,12 @@ async function perguntarAoLlm(pedido: string, env: Env): Promise<SaidaDoLlm> {
   const cliente = new OpenRouter({ apiKey: env.OPENROUTER_API_KEY, serverURL: env.OPENROUTER_BASE_URL, timeoutMs: TEMPO_LIMITE_MS, retryConfig: { strategy: "none" } });
 
   try {
+    const inicio = Date.now();
     const resultado = await cliente.chat.send({
       chatRequest: {
         model: env.OPENROUTER_MODEL,
         stream: false,
+        reasoning: { effort: "none" },
         messages: [
           { role: "system", content: [{ type: "text", text: INSTRUCOES, cacheControl: { type: "ephemeral" } }] },
           { role: "user", content: `Agora: ${agoraEmCampoGrande()}. Origem: ${ORIGEM}.\nPedido: ${pedido}` },
@@ -88,6 +90,7 @@ async function perguntarAoLlm(pedido: string, env: Env): Promise<SaidaDoLlm> {
         responseFormat: { type: "json_schema", jsonSchema: { name: "recomendacao", strict: true, schema: ESQUEMA_DE_SAIDA } },
       },
     });
+    console.log(JSON.stringify({ evento: "llm", modelo: env.OPENROUTER_MODEL, ms: Date.now() - inicio, uso: resultado.usage }));
     const conteudo = resultado.choices[0]?.message.content;
     if (typeof conteudo !== "string") throw new FalhaDoLlm("resposta sem texto");
     return SaidaDoLlm.parse(JSON.parse(conteudo));
