@@ -359,3 +359,19 @@ Tem força: ataca a H1 fora do app e conversa com a sua amostra, em que 64% têm
 [especulando] Juntar as duas resolve o item 3: a página compartilhável mais selos extras para quem traz o amigo.
 
 Me explique com as suas palavras: o que essa página faz que o CG em Dobro já não faz?
+
+## 13:43 — Fernando
+
+Então, pensei em juntar as coisas também, eu posso, assim que escolher um restaurante, mandar para um amigo e, para cada amigo que fizer checkin, eu ganho selo, algo assim
+
+## 13:43 — Claude (coordenador)
+
+Juntar faz sentido, e tem um ganho que talvez você não tenha notado: **o selo sai da cartela do próprio restaurante.** [especulando] O dono só "paga" o selo quando ganha um cliente novo. Isso dá a ele um incentivo concreto, que é o que faltava no R1, e evita a canibalização do R8.
+
+Dois casos de borda para fechar a regra:
+1. **O amigo vai junto ou depois?** O 2 por 1 já é para duas pessoas. Se os dois vão juntos e os dois fazem check-in, quem convidou ganha selo por um amigo que comeu de graça na mesma mesa. Vale isso, ou o selo só conta quando o amigo volta em outra visita?
+2. **Fraude:** o que impede alguém de criar contas falsas para "indicar"? O check-in exige presença física, e a palavra do dia ajuda, mas defina um limite, como 3 selos por indicação por mês.
+
+Na demo, sem integração, o check-in do amigo fica simulado. Você consegue sustentar isso para a banca?
+
+Se você responder o item 1, eu registro a decisão de solução.
