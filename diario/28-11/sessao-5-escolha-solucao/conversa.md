@@ -109,3 +109,17 @@ Certo, essa é a pergunta. Para um restaurante sozinho, o incentivo é fraco. [e
 [acho que sim] A 2 é a única que você controla e que transforma a canibalização em benefício para o dono. O seu contato pode validar isso: ele tem horário vazio?
 
 Pergunta: qual das três você defenderia para a banca, e por quê?
+
+## 09:28 — Fernando
+
+O iFood, dia 26/11, literalmente chegou na mesma conclusão que a gente: https://blog-parceiros.ifood.com.br/comer-fora/
+
+## 09:29 — Claude (coordenador)
+
+Não consegui abrir a página, porque o site recusou o acesso automático. Então não sei o que ela diz de fato.
+
+Se o iFood chegou mesmo à mesma conclusão, isso corta para os dois lados. [especulando]
+- **A favor:** valida o diagnóstico. A descoberta no salão é um problema que o próprio iFood reconhece.
+- **Contra:** se ele já entrega um kit, o seu MVP deixa de ser novidade. A banca vai perguntar o que você faz que o iFood ainda não faz.
+
+Para eu avaliar, me diga: o post só *recomenda* que o restaurante divulgue, ou ele já *entrega* o material, como display e QR? E tem algum incentivo para o dono, o que responderia ao R8?
