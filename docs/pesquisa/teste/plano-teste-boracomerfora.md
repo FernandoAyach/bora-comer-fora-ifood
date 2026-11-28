@@ -1,7 +1,7 @@
 # BoraComerFora: revisão de riscos e plano de teste com usuários
 
 - **Data:** 28/11/2026
-- **Status:** proposta. O Fernando ainda não aprovou o plano nem os critérios de sucesso.
+- **Status:** proposta. O formato do teste foi decidido pelo Fernando em 28/11. As metas e a projeção ainda precisam do ok dele.
 - **Base:** [visão de produto v5](../../descoberta/visao-produto-boracomerfora.md), [decisão do BoraComerFora v3](../../decisoes/decisao-solucao-boracomerfora.md), [spec da versão funcional v9](../../../specs/versao-funcional-boracomerfora.md) e o código em `src/` (commit `5e639f3`).
 - **O que está publicado:** o Worker `bora-comer-fora-ifood` no `workers.dev`. A pessoa escreve ou fala o que quer viver, o LLM interpreta ("Entendi assim") e monta um feed de até 8 experiências a partir de 24 restaurantes reais de Campo Grande com ofertas simuladas. A pessoa curte de 1 a 3 lugares, monta o convite e o compartilha. O amigo abre o link sem login e pode abrir a explicação do Comer Fora. Não há selo, check-in nem saída para o iFood.
 
@@ -48,58 +48,48 @@ As três estão explícitas na visão v5 e implementadas em `/metricas` [certeza
 
 ## 3. Plano de teste
 
-Duas frentes no mesmo dia, 29/11. A moderada explica o *porquê*, e a não moderada dá os números.
+**Decisões do Fernando (28/11, 19:46):** "vou publicar para várias pessoas, que nem no survey." Sobre o botão para o iFood: "não, para não confundir o usuário, afinal, a oferta é ficticia." E o público é "primordialmente de campo grande". Por isso:
+- **A frente B (aberta) é a principal.** Ela dá os números.
+- **A M2 continua medida por proxy:** o amigo abrir a explicação do Comer Fora. Não haverá botão para o iFood.
+- **A moderada (A) encolhe** para 2 ou 3 pessoas. Ela serve para o feedback qualitativo e para checar a interpretação do LLM, que os números não mostram [acho que sim].
+- **A conversa com o restaurante (C) fica opcional.** Ele não é usuário do produto e não entra nas métricas. Vale só se ele estiver à mão, como sinal sobre a escala (R1) [acho que sim].
 
 ### 3.1 Público e recrutamento
 
 | Frente | Quem | Quantos | Como recrutar |
 |---|---|---|---|
-| **A. Moderada** | Jovens de 18 a 24 anos que usam o iFood, que é o perfil dominante do survey (64%) e da proto-persona Universitária. Se der, 1 casal, para a jornada do Casal da ocasião especial | **5 pessoas** (U1 a U5), cerca de 20 min cada | Amigos e colegas, presencial ou por videochamada com a tela compartilhada |
-| **B. Não moderada** | Quem estiver nos grupos onde o survey circulou | Meta de **30 sessões com feed** e **10 convidados** abrindo convites [especulando: o mínimo para a taxa não ser decidida por 2 ou 3 pessoas] | Mensagem nos mesmos grupos de WhatsApp e Facebook do survey, com o link, a frase "é um protótipo, as ofertas são fictícias" e o pedido "se curtir, manda para quem você sairia" |
-| **C. Restaurante** | O contato dono de restaurante, parceiro do iFood | 1 conversa, cerca de 15 min | Direto com ele |
+| **B. Aberta (principal)** | Quem estiver nos grupos onde o survey circulou, com peso em Campo Grande | Meta de **100 sessões com feed** e **30 convidados** abrindo convites. Mínimo aceitável: 30 sessões e 10 convidados [especulando: abaixo disso, 2 ou 3 pessoas decidem a taxa] | Mensagem nos mesmos grupos de WhatsApp e Facebook do survey, com o link, a frase "é um protótipo, as ofertas são fictícias" e o pedido "se curtir, manda para quem você sairia" |
+| **A. Moderada (apoio)** | Jovens de 18 a 24 anos que usam o iFood | **2 ou 3 pessoas** (U1 a U3), cerca de 15 min cada | Amigos e colegas, presencial ou por videochamada |
+| **C. Restaurante (opcional)** | O contato dono de restaurante | 1 conversa, 10 min | Direto com ele |
 
 Nenhum dado pessoal: os participantes são U1, U2 etc. O pedido escrito no app não é salvo nos eventos [certeza, spec]. Nas anotações, registre só o comportamento e frases sem nome.
 
-### 3.2 Roteiro da sessão moderada (frente A)
+### 3.2 Feedback da frente B
 
-1. **Contexto (1 min):** "É um protótipo de um produto que ajuda a decidir onde sair para comer. As ofertas são fictícias. Pense em voz alta, não existe resposta errada."
-2. **Tarefa 1, a própria vontade (5 min):** "Pense numa saída que você faria este fim de semana e peça ao app." Observe sem ajudar.
-   - O "Entendi assim" acertou? Conte acerto, acerto parcial ou erro. É a medida da **qualidade da interpretação**.
-   - A pessoa entendeu o feed e o motivo de cada recomendação?
-3. **Tarefa 2, convidar (5 min):** "Monte um convite para quem você iria." Observe se ela curte, define o plano e compartilha sem ajuda.
-   - Peça que mande de verdade para um amigo, se ela topar. Isso alimenta a M2 com um convidado real.
-4. **Tarefa 3, Comer Fora (3 min):** "Como você usaria o desconto deste lugar?" Ela encontra e entende a explicação do Comer Fora?
-5. **Perguntas finais (5 min):**
-   - "Você mandaria esse link no seu grupo? Por quê?" É o teste direto da hipótese de compartilhamento.
-   - "O que você usaria hoje no lugar disto?" Respostas esperadas: Instagram, Google Maps, CG em Dobro, o próprio iFood.
-   - "Você sabia que o iFood tem o Comer Fora?" É a checagem da H1 nesta amostra.
-   - "De 0 a 10, quanto você usaria de novo?"
-   - "O que faltou?"
+Hoje não existe pedido de feedback dentro do app [certeza, código]. Recomendo um **Google Forms anônimo de 4 perguntas**, enviado junto com o link, que reaproveita o padrão do `criar-formulario.gs` do survey [acho que sim]:
+1. "Conseguiu achar um lugar que combinasse com o que você queria?" (sim, mais ou menos, não)
+2. "Mandou o convite para alguém?" (sim, não; se não, por quê?)
+3. "De 0 a 10, quanto você usaria de novo?"
+4. "O que faltou?" (aberta)
 
-**Ficha por participante** (uma linha por pessoa numa planilha): interpretação (acerto, parcial, erro), concluiu as tarefas 2 e 3 sem ajuda (sim/não), mandaria no grupo (sim/não e o motivo), nota de 0 a 10, alternativa atual e uma frase literal marcante.
+A pergunta 2 cruza com a M1: se muita gente disser "mandei" e a M1 for baixa, o evento de compartilhamento está perdendo casos.
 
-### 3.3 Conversa com o dono de restaurante (frente C)
+### 3.3 Roteiro da sessão moderada (frente A, 15 min)
 
-Mostre um convite aberto e a gaveta do Comer Fora. Perguntas:
-1. "Se um cliente chegasse aqui por um link desses, isso faria diferença para você?"
-2. "Isso te faria aderir ao Comer Fora?" É o teste do R1 na forma nova.
-3. "O que te preocupa em aparecer num link desses?" Busque preço errado, oferta que ele não dá e a expectativa do cliente no caixa (R6).
+1. **Contexto:** "É um protótipo que ajuda a decidir onde sair para comer. As ofertas são fictícias. Pense em voz alta."
+2. **Tarefa 1:** "Peça ao app uma saída que você faria este fim de semana." O "Entendi assim" acertou? Anote acerto, acerto parcial ou erro.
+3. **Tarefa 2:** "Monte um convite para quem você iria." Ela consegue sem ajuda?
+4. **Perguntas:** "Você mandaria esse link no seu grupo? Por quê?", "O que você usaria hoje no lugar disto?" e "O que faltou?"
 
-É n=1 e serve como sinal qualitativo, não como prova [certeza].
+### 3.4 Conversa com o restaurante (frente C, opcional)
 
-### 3.4 Feedback da frente B
-
-No fim do convite e do feed não existe hoje um pedido de feedback [certeza, código]. Duas opções, da mais barata para a mais cara:
-1. **Sem código:** junto com o link nos grupos, mandar um Google Forms anônimo de 4 perguntas: "Conseguiu achar um lugar?" (sim/não), "Mandou para alguém?" (sim/não), "Usaria de novo, de 0 a 10?" e "O que faltou?" (aberta). Dá para reaproveitar o padrão do `criar-formulario.gs` do survey.
-2. **Com código:** um link "Dá um feedback?" no rodapé que abre o mesmo Forms. É uma issue pequena, mas exige mexer no app.
-
-Recomendo a 1 para o 29/11 [acho que sim].
+Mostre um convite e a gaveta do Comer Fora e pergunte: "Se um cliente chegasse por um link desses, isso te faria aderir ao Comer Fora?" e "O que te preocupa em aparecer num link desses?". É n=1 e serve como sinal, não como prova [certeza].
 
 ## 4. Como medir na Cloudflare
 
 A instrumentação já existe: os eventos ficam no D1 `bora-comer-fora-eventos` e a página `/metricas` calcula as três métricas [certeza]. Falta só isolar a janela do teste, porque `/metricas` soma tudo desde o começo, inclusive os testes do Fernando.
 
-**Recomendado (sem mudar o código):** anote a hora de início do teste e rode a consulta só nessa janela. O `criado_em` está em UTC, então 09:00 de Campo Grande (UTC-4) equivale a 13:00 UTC.
+**Recomendado (sem mudar o código):** anote a hora de início da divulgação e rode a consulta só nessa janela. O `criado_em` está em UTC, então 09:00 de Campo Grande (UTC-4) equivale a 13:00 UTC.
 
 ```bash
 npx wrangler d1 execute bora-comer-fora-eventos --remote --command "SELECT evento, criador, COUNT(*) AS eventos, COUNT(DISTINCT sessao) AS sessoes FROM eventos WHERE criado_em >= '2026-11-29 13:00:00' GROUP BY evento, criador"
@@ -107,28 +97,69 @@ npx wrangler d1 execute bora-comer-fora-eventos --remote --command "SELECT event
 
 Com essas contagens:
 - **M1** = sessões de `convite_compartilhado` ÷ sessões de `feed_exibido`;
-- **M2** = conferir pela consulta da conversão em `metricas.ts`, acrescentando o mesmo filtro de data;
-- **M3** = total de `comer_fora_clicado`, separado entre com e sem convite.
+- **M2** = a consulta de conversão de `metricas.ts`, com o mesmo filtro de data;
+- **M3** = total de `comer_fora_clicado`, separado entre com e sem convite;
+- **K (novo, derivado)** = sessões de convidados com `convite_aberto` (criador = 0) ÷ sessões com `convite_compartilhado`. Diz quantos amigos abrem cada convite e alimenta a projeção. Sai da mesma consulta, sem código novo.
 
-**Alternativa:** tirar um print de `/metricas` antes do teste e subtrair as contagens depois. Funciona para os totais, mas as taxas precisam ser recalculadas à mão.
+**Regras para não contaminar:** o Fernando não usa o link durante a janela, ou usa sempre o mesmo navegador.
 
-**Regras para não contaminar:** o Fernando não usa o link de produção durante a janela, ou usa sempre o mesmo navegador. Nos testes moderados, cada pessoa usa o próprio celular.
+## 5. Metas, com embasamento
 
-## 5. Critérios de sucesso
+Não existe benchmark público para "convite de saída gastronômica em grupo de WhatsApp". As referências mais próximas são de programas de indicação e de cliques em mensagens de WhatsApp, e cada fonte define as taxas de um jeito. Por isso, servem como faixa, não como alvo exato [certeza, as próprias fontes alertam para isso].
 
-Propostos aqui para serem fechados **antes** do teste, como foi feito no survey. São todos [especulando], porque não há benchmark público para um produto assim.
-
-| Métrica | Sucesso | Hipótese cai se |
+| Referência | Número | Fonte |
 |---|---|---|
-| M1. Compartilhamento | ≥ 30% das sessões com feed compartilham | < 15% |
-| M2. Conversão do link | ≥ 30% dos convidados abrem o Comer Fora | < 10% |
-| M3. Aberturas do Comer Fora | Pelo menos 1 abertura para cada 3 sessões com feed, somando feed e convite | Quase ninguém abre, mesmo entre os moderados |
-| Interpretação (moderada) | Acerto ou acerto parcial em ≥ 4 de 5 | ≥ 2 erros |
-| "Mandaria no grupo" (moderada) | ≥ 3 de 5 dizem sim com um motivo concreto | ≤ 1 de 5 |
+| Taxa de compartilhamento em programas de indicação, por setor | 4,8% (B2B) a 20,8% (automotivo); vestuário 5,2% | [Extole](https://docs.extole.com/guides/dashboards-and-reporting/extole-dashboards-and-metrics/how-to-measure-and-benchmark-your-referral-program-success) |
+| Taxa de indicação média | 2,35% | [Rivo](https://www.rivo.io/blog/calculating-referral-program-success) |
+| Regra de bolso para indicação | < 4% fraco, ~10% sólido, > 15% forte | [Kissmetrics](https://fr.slideshare.net/kissmetrics/how-top-brands-use-referral-programs-to-drive-customer-acquisition) |
+| Melhores programas: participantes que indicam | 19,2% | [GrowSurf](https://growsurf.com/statistics/referral-program-benchmarks/) |
+| Conversão de quem clica num link de indicação | 1,3% (B2B) a 17,1% (automotivo) | [Extole](https://docs.extole.com/guides/dashboards-and-reporting/extole-dashboards-and-metrics/how-to-measure-and-benchmark-your-referral-program-success) |
+| Cliques em links de mensagens de WhatsApp | 11,8% (382 marcas); percentil 75 da Meta: 18,7% | [Chatarmin](https://chatarmin.com/en/studies/whatsapp-benchmark), [Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/view-metrics/) |
 
-**Como ler:** se M1 for alta e M2 baixa, as pessoas compartilham, mas o convite não leva o amigo a se interessar pelo Comer Fora. Se M1 for baixa e a moderada disser "mandaria", há um atrito no fluxo de convite, e não falta de vontade [acho que sim].
+**Por que a meta fica acima da média de indicação:** no BoraComerFora, convidar é a ação principal do fluxo, e não um pedido lateral de "indique um amigo". E o público do teste é morno, porque vem da rede do Fernando [acho que sim]. Isso infla os números, e por isso a projeção aplica um desconto (seção 6).
 
-**Limite que vai para a banca:** a amostra é de conveniência e pequena, e os dados são simulados. O teste mostra sinais de comportamento, não impacto no negócio [certeza].
+| Métrica | Meta (sucesso) | Piso (hipótese cai) | Base |
+|---|---|---|---|
+| M1. Compartilhamento | ≥ 15% | < 4% | Faixa "forte" e "fraca" de indicação (Kissmetrics); topo da Extole ~20% |
+| M2. Conversão do link | ≥ 15% | < 5% | Conversão de indicação da Extole (até 17%) e cliques de WhatsApp (12% a 19%). Aqui é um toque dentro da página já aberta, então 15% é alcançável [especulando] |
+| M3. Aberturas do Comer Fora | ≥ 20% das sessões com feed | < 5% | Sem benchmark. No survey, 77,6% disseram que leriam um QR de mesa para ver o desconto, o que mostra interesse declarado [especulando] |
+| K. Amigos por convite | ≥ 2 | < 1 | Um convite de grupo deve ser aberto por mais de uma pessoa [especulando] |
+
+**Moderada (apoio):** interpretação certa ou parcialmente certa em todas as sessões, e pelo menos 2 de 3 dizendo que mandariam no grupo, com um motivo concreto.
+
+**Como ler:** se M1 for alta e M2 baixa, as pessoas compartilham, mas o convite não desperta interesse pelo Comer Fora. Se M1 for baixa e o Forms disser "mandei", há um atrito no fluxo do convite ou uma falha na medição [acho que sim].
+
+## 6. Projeção para Campo Grande
+
+O case pede uma expectativa de impacto. A projeção usa o público de 18 a 24 anos de Campo Grande e três cenários. Depois do teste, os valores de M1, K, M2 e M3 são trocados pelos medidos, **com desconto de 50%** pelo viés da amostra engajada [especulando].
+
+**Premissas:**
+
+| Premissa | Conservador | Base | Otimista | Fonte |
+|---|---|---|---|---|
+| Pessoas de 18 a 24 anos em Campo Grande | 90.568 | 90.568 | 90.568 | IBGE, Censo 2022, tabela 9514 ([SIDRA](https://apisidra.ibge.gov.br/values/t/9514/n6/5002704/v/93/p/2022/c2/6794/c287/all/c286/113635)) [certeza] |
+| Usam o iFood | 39% | 60% | 80% | O survey dá 93% (133/143), mas a amostra é engajada. O conservador usa a penetração de delivery no Brasil projetada pela [Statista](https://www.statista.com/topics/6993/online-food-delivery-in-brazil) (38,8%). Base e otimista são [especulando] |
+| Não conhecem o Comer Fora | 86% | 86% | 86% | Survey: só 14,3% conhecem [certeza na amostra] |
+| Recebem o link "de primeira mão" no ano (sementes) | 5% | 10% | 20% | [especulando]: depende de quanto o link é divulgado, por exemplo pelo próprio iFood |
+| M1, K, M2 e M3 | 4%, 1, 5%, 10% | 10%, 2, 15%, 20% | 15%, 3, 17%, 30% | Pisos, valores sólidos e metas da seção 5 |
+
+**Cálculo:** público-alvo = população × usa iFood × não conhece. Sementes = público-alvo × % de sementes. O fator viral é v = M1 × K. Como v < 1, o convite não se espalha sozinho, e o total de sessões é sementes ÷ (1 − v). Os convidados são o total menos as sementes. Quem chega à explicação do Comer Fora soma as sementes × M3 e os convidados × M2.
+
+| Resultado (por ano) | Conservador | Base | Otimista |
+|---|---|---|---|
+| Público-alvo (jovens que usam o iFood e não conhecem o Comer Fora) | 30.271 | 46.570 | 62.093 |
+| Sementes | 1.514 | 4.657 | 12.419 |
+| Fator viral (v) | 0,04 | 0,20 | 0,45 |
+| Convidados que chegam pelo link | 63 | 1.164 | 10.161 |
+| **Pessoas que chegam à explicação do Comer Fora** | **155** | **1.106** | **5.453** |
+| % do público-alvo | 0,5% | 2,4% | 8,8% |
+
+**Leituras:**
+- **O fator viral fica abaixo de 1 em todos os cenários** [certeza, pela conta]. O BoraComerFora amplifica a divulgação, mas não substitui a divulgação. O número que mais move o resultado é o de sementes, ou seja, quanto o iFood (ou o restaurante) põe o link na frente das pessoas.
+- **Para comparar com o briefing:** o briefing quer levar o Comer Fora de 2,5 para 5 mi de usuários ativos até 2028, dobrando a base, que é cerca de 4% dos 65 mi de usuários do iFood (números fictícios do briefing) [certeza]. No cenário base, o BoraComerFora leva 2,4% do público-alvo jovem da cidade até a explicação do Comer Fora por ano. Isso é intenção, não usuário ativo [certeza].
+- **O que a projeção não mede:** se a pessoa usou o cupom e se a saída substituiu um delivery. Sem integração com o iFood, é uma limitação assumida (seção 2).
+
+**Limite que vai para a banca:** a amostra é de conveniência, os dados são simulados e as premissas de penetração e de sementes são estimativas. O teste mostra sinais de comportamento, não impacto no negócio [certeza].
 
 ---
 
@@ -139,3 +170,4 @@ Propostos aqui para serem fechados **antes** do teste, como foi feito no survey.
 | 1 | 28/11/2026 | Fernando + Claude | Revisão dos riscos para o produto publicado, plano de teste (moderado, não moderado e restaurante), medição na Cloudflare com janela de tempo e critérios de sucesso propostos |
 | 2 | 28/11/2026 | Fernando + Claude | Definição de conversão do Fernando (amigo que chegou pelo link e seguiu para o Comer Fora), como o ID do convite cumpre o papel de ref e a lacuna da saída para o iFood |
 | 3 | 28/11/2026 | Fernando + Claude | Viés de autoclique e falta de integração com o iFood registrados como limitações assumidas pelo Fernando |
+| 4 | 28/11/2026 | Fernando + Claude | Frente aberta vira a principal (moderada encolhe, restaurante opcional); sem botão para o iFood; metas embasadas em benchmarks públicos; métrica K; projeção para Campo Grande com dados do IBGE e desconto pela amostra engajada |
