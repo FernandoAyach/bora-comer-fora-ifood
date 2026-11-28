@@ -77,3 +77,19 @@ Concordo que o R2 é crítico. [especulando] Se o kit não chega impresso ao sal
 - **O R6 também derruba a solução.** Se o cupom falha no caixa, o kit funciona, mas o cliente sai frustrado. Divulgar mais, nesse caso, só multiplica as reclamações.
 
 Me explique com as suas palavras: por que o R6 seria otimização e não um risco fatal? Se você me convencer, eu registro só o R2 como crítico.
+
+## 09:11 — Fernando
+
+R6 não é controlável da minha parte, é coisa do iFood. Agora o R1 é crítico mesmo, precisa de algum incentivo.
+
+Além do mais, se o kit ta no restaurante, tem a possibilidade das pessoas que estão ali já serem clientes fidelizados. Então a próxima visita pouco importa
+
+## 09:11 — Claude (coordenador)
+
+Sobre o R6, concordo em parte. Não controlar um risco não o torna pequeno. Ele entra como **premissa externa**: "a solução supõe que o resgate no caixa funcione", com o Reclame Aqui como evidência de que isso nem sempre acontece. A banca valoriza quando você deixa explícito do que a solução depende.
+
+O ponto novo que você trouxe é forte e merece virar o R8, **canibalização**. [especulando] Quem está no salão já é cliente, então o desconto vai para alguém que voltaria de qualquer jeito. Isso piora o R1, porque o dono perde margem com cliente fiel. E isso explicaria, em parte, por que só 20% divulgam hoje.
+
+Um contraexemplo: o cliente fiel do restaurante A não é cliente de B, C e D. Se o QR apresenta o Comer Fora como um *programa*, e não só como o cupom de A, o salão de A vira porta de entrada para a rede.
+
+Pergunta: nesse caso, qual é o incentivo para o dono de A divulgar algo que manda o cliente dele para B?
