@@ -264,3 +264,20 @@ Mais dois pontos do post que pesam na sua decisão:
 
 - **O post é de 26/11.** O kit pode ser novo, e o dado de que só 20% divulgam talvez seja anterior a ele. Nesse caso, a baixa divulgação pode já estar se resolvendo sozinha. [especulando] Vale confirmar com o seu contato desde quando ele tem o kit.
 - **Não há incentivo para divulgar.** O dono paga R$ 99 por mês depois de 3 meses e não ganha destaque nem taxa menor por expor o kit. [certeza, pelo post] Isso reforça que o R1 é o ponto em aberto.
+
+## 09:31 — Fernando
+
+Meu contato não tem o kit, e nem conhecia o Comer Fora também. Nossa estatística ainda está valendo, só 14% conhecem, na nossa amostra. Precisamos pensar em outra coisa. O desafio foi publicado no dia 26/11 também.
+
+## 09:31 — Claude (coordenador)
+
+O seu contato traz um dado que muda o foco: **ele é parceiro do iFood e não conhece o Comer Fora.** [certeza, pelo seu relato, n=1] Então a descoberta falha também do lado do restaurante, e não só do lado do cliente. E sem restaurante na rede, a oferta fica pequena, o que liga a H1 à H3.
+
+Uma hipótese de direção: [especulando]
+- **Ativar o restaurante que já está no delivery.** Uma ferramenta mostra ao dono, com os números dele, quanto o Comer Fora traria: o custo do 2 por 1 contra o cliente novo e a fidelidade, comparado com os R$ 99 por mês. Isso responde ao R1 com um incentivo concreto, que é o retorno visível, e você pode testar hoje com o seu contato.
+
+Dois cuidados:
+1. **n=1.** Um dono que não conhece não prova que a maioria não conhece. Você consegue falar com mais 3 ou 4 donos até amanhã?
+2. **O desafio e o post saíram no mesmo dia.** O briefing provavelmente já supõe esse modelo novo, com 2 por 1, fidelidade e kit. Releia o briefing pensando nisso: ele pede para atacar o cliente ou o restaurante?
+
+Para você, o gargalo agora é o restaurante não aderir, ou o restaurante aderir e não divulgar?

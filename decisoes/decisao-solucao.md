@@ -1,7 +1,7 @@
 # Decisão: construir o Kit + QR
 
 - **Data:** 28/11/2026
-- **Status:** **em revisão** (28/11). O Kit + QR segue como escolha registrada, mas um fato novo (abaixo) põe o diferencial em xeque. O Fernando ainda não decidiu se mantém ou troca a solução.
+- **Status:** **descartada** (28/11). O Fernando descartou o Kit + QR depois do fato novo: "Precisamos pensar em outra coisa". A nova solução está pendente.
 - **Base:** [decisao-survey.md](decisao-survey.md) (H1: só 14% dos usuários do iFood conhecem o Comer Fora) e o relatório de pesquisa.
 
 ## Decisão
@@ -92,6 +92,9 @@ Fonte: post do blog de parceiros do iFood, publicado em 26/11/2026, salvo em [pe
 - **O QR no salão esconde o 2 por 1 e mostra a fidelidade.** Quem escaneia na mesa faz check-in, "o 2 por 1 deixa de aparecer e a jornada de fidelidade ganha destaque". Isso **mitiga o R8**.
 - **O diferencial do Kit + QR está em xeque.** Se o kit já existe e a divulgação continua baixa, a questão em aberto passa a ser a **ativação**, ou seja, o restaurante usar o que já recebeu (**R1**).
 
+- **Dado novo (n=1):** o contato do Fernando é parceiro do iFood, não tem o kit e não conhecia o Comer Fora. Nas palavras dele: "Meu contato não tem o kit, e nem conhecia o Comer Fora também. Nossa estatística ainda está valendo, só 14% conhecem, na nossa amostra." Ele também observou: "O desafio foi publicado no dia 26/11 também."
+- **Desfecho:** o Kit + QR foi **descartado** como solução ("Precisamos pensar em outra coisa"). A nova solução fica pendente e será registrada numa decisão própria.
+
 ## Mitigações
 
 Pendente.
@@ -107,3 +110,4 @@ Pendente.
 | 3 | 28/11/2026 | Fernando + Claude | R1 passa a crítico (precisa de incentivo); R6 vira premissa externa; novo R8 (canibalização) com a pergunta do incentivo do dono em aberto |
 | 4 | 28/11/2026 | Fernando + Claude | Fernando confirma R6 como premissa externa e R8 como risco; três opções de incentivo ao dono (rede, horário vazio, iFood) registradas, em aberto |
 | 5 | 28/11/2026 | Fernando + Claude | Fato novo: post do iFood de 26/11 (kit + QR já existem; R2 resolvido, R8 mitigado). Decisão em revisão; solução não trocada |
+| 6 | 28/11/2026 | Fernando + Claude | Kit + QR descartado pelo Fernando; dado novo do contato (parceiro, sem kit, não conhecia o Comer Fora; n=1). Nova solução pendente |
