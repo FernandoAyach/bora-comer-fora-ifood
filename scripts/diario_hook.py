@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hook Stop do Claude Code: acrescenta o último turno (prompt + resposta) ao diário de bordo.
 
-Estrutura: diario/DD-MM/sessao-N-tema/conversa.md
+Estrutura: docs/diario/DD-MM/sessao-N-tema/conversa.md
 O tema vem das primeiras palavras do primeiro prompt. A pasta pode ser renomeada
 à vontade: ela é achada pelo arquivo .session_id dentro dela.
 """
@@ -12,7 +12,7 @@ import unicodedata
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "diario"
+ROOT = Path(__file__).resolve().parents[1] / "docs" / "diario"
 
 
 def text_of(content):
