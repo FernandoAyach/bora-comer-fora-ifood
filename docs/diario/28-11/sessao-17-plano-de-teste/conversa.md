@@ -60,6 +60,43 @@ Combinado: sem botão para o iFood, e a conversão fica como proxy. Vou fundamen
 
 Público primordialmente de campo grande
 
+## 19:50 — Claude (coordenador)
+
+O plano de teste foi atualizado com metas embasadas e com a projeção para Campo Grande.
+
+**Teste:** o foco é a divulgação aberta, com meta de 100 sessões e 30 amigos convidados (mínimo de 30 e 10) e um Forms de 4 perguntas. Duas ou três conversas curtas trazem o feedback qualitativo.
+
+**Metas:** compartilhamento ≥ 15%, conversão ≥ 15%, abertura do Comer Fora em ≥ 20% das sessões e pelo menos 2 amigos por convite. [acho que sim] Elas vêm de benchmarks de indicação (Extole, Kissmetrics, GrowSurf), mas essas fontes são de fornecedores e cada uma define as taxas de um jeito.
+
+**Projeção:** a cidade tem 90.568 jovens de 18 a 24 anos [certeza, pelo Censo 2022 do IBGE]. Daí saem 155, 1.106 ou 5.453 pessoas por ano chegando ao Comer Fora, conforme o cenário.
+
+O achado que importa: [especulando] o fator viral fica abaixo de 1 em todos os cenários. Ou seja, o produto amplifica a divulgação, mas não a substitui. Isso enfraquece ou fortalece a sua tese para a banca? Preciso do seu ok nas metas antes de você publicar.
+
+## 19:51 — Fernando
+
+como podemos incluir o público mais adulto nessa
+
+## 19:51 — Claude (coordenador)
+
+Dá para incluir, mas primeiro decida o papel desse público: ele entra como **segmento da projeção** ou como **público-alvo do produto**? São coisas diferentes.
+
+- **Na projeção:** basta somar faixas do IBGE (25 a 34 e 35 a 44 anos) com taxas próprias. [especulando] Eles usam menos o compartilhamento em grupo, mas saem mais em casal ou em família, e o 2 por 1 combina com isso.
+- **No teste:** segmente as métricas por faixa etária. Uma pergunta de idade no Forms resolve. Para recrutar, use grupos de trabalho ou de família em vez dos grupos de faculdade. [acho que sim] O survey teve só 36% de pessoas fora dos 18 a 24, então vai ser preciso buscar esse público ativamente.
+
+Um contraexemplo para a sua visão de produto: ela diz "jovens de 18 a 24". Se o adulto entra, a frase muda, e o diferencial "circula nos grupos de amigos" fica mais fraco para ele. Por que um casal de 35 anos usaria o BoraComerFora em vez de abrir o iFood direto? Se você tiver a resposta, eu atualizo o plano e a projeção.
+
 ## 19:53 — Fernando
 
 90.568 jovens é só em cg, mas e se fizermos a nivel de brasil?
+
+## 19:53 — Claude (coordenador)
+
+Vou fazer a projeção também em escala nacional, com as faixas adultas em um cenário separado. Mas há um cuidado: [especulando] o seu teste mede só Campo Grande, e o Comer Fora não está em todas as cidades. Por isso o número do Brasil é um teto teórico, não uma previsão. Sugiro apresentar Campo Grande como o número que você mediu e o Brasil como o potencial. Faz sentido para você?
+
+## 19:54 — Fernando
+
+Justamente, esse produto é um "jet-ski", pra testar localmente antes de escalar. Foque nos jovens por agora
+
+## 19:54 — Claude (coordenador)
+
+Fechado: o foco fica nos jovens, e o número do Brasil aparece só como potencial. A metáfora do jet-ski funciona bem para a banca, porque explica por que o escopo é pequeno. Para ela se sustentar, defina o critério de escala: [especulando] qual resultado do teste faria você dizer "vale levar para outras cidades"?
