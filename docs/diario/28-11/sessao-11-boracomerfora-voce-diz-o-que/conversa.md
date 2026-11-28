@@ -175,3 +175,18 @@ _(sem texto)_
 
 ---
 
+## 16:08
+
+**Usuário:**
+
+commita o que temos
+
+**Claude:**
+
+Tudo commitado em `main`, em dois commits no mesmo padrão dos anteriores. Não fiz push.
+
+- **`9c85a9d` Produto:** as 4 jornadas, o prompt `mapear-jornada-de-usuario.md` e a visão v4, que é a versão enxuta com só a visão e as métricas.
+- **`3760bda` Diário:** a sessão 9 atualizada e as sessões 10 e 11, que são novas.
+
+---
+
