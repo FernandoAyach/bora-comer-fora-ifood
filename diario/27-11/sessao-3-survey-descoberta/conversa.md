@@ -404,7 +404,7 @@ Minha hipótese estratégica seria:
 
 > O Comer Fora precisa deixar de ser percebido como uma funcionalidade escondida de delivery e passar a ser percebido como um motivo concreto para escolher um restaurante e sair de casa.
 
-## **1. Dez ideias de produto**
+### **1. Dez ideias de produto**
 
 Organizei as ideias considerando três princípios:
 
@@ -550,7 +550,7 @@ Restaurante
 
 **Diferencial:** coloca a informação onde o problema acontece: no salão, durante o atendimento.
 
-## **2. As três melhores ideias**
+### **2. As três melhores ideias**
 
 Eu escolheria as ideias **6, 8 e 2**. Elas permitem testar hipóteses diferentes do problema, contemplando os dois lados do marketplace.
 
@@ -756,7 +756,7 @@ Ataca principalmente a percepção da oferta, não sua composição.
 
 A ideia também gera um diagnóstico importante: se muitos usuários avaliarem corretamente uma promoção e ainda assim a considerarem ruim, teremos evidência mais concreta de que precisamos melhorar o benefício, não apenas sua comunicação.
 
-## **3. Comparação das três escolhidas**
+### **3. Comparação das três escolhidas**
 
 | Dimensão              | Copilot               | Gerador de campanhas | Vale a Pena?        |
 | --------------------- | --------------------- | -------------------- | ------------------- |
@@ -775,7 +775,7 @@ O conjunto cobre três perguntas fundamentais:
 2. O restaurante consegue comunicar o benefício?
 3. O consumidor percebe valor suficiente para utilizá-lo?
 
-## **4. Premissas do briefing que eu questionaria**
+### **4. Premissas do briefing que eu questionaria**
 
 Aqui está, na minha opinião, a parte mais importante do exercício de Product Management: não aceitar automaticamente a causa raiz apresentada.
 
@@ -904,7 +904,7 @@ Eu gostaria de entender a definição de usuário ativo e acompanhar:
 
 Afinal, não basta fazer o cliente abrir a aba. Precisamos fazer com que ele saia de casa, consuma e queira repetir a experiência.
 
-## **5. Como eu executaria o desafio em três dias**
+### **5. Como eu executaria o desafio em três dias**
 
 Considerando uma pessoa, três dias e IA como elemento central, evitaria construir três produtos completos.
 
@@ -950,7 +950,7 @@ Ofertas e regras reais ou simuladas
 
 Não tentaria integrar com o iFood real em três dias. Utilizaria dados estruturados e cenários controlados, deixando explícito o que é simulado.
 
-## **6. Minha conclusão estratégica**
+### **6. Minha conclusão estratégica**
 
 Eu defenderia uma tese um pouco diferente da causa raiz apresentada:
 
@@ -1014,7 +1014,7 @@ Isso muda bastante minha priorização. Na verdade, acho que melhora o exercíci
 
 Eu revisaria as prioridades usando uma perspectiva mais pragmática de Product Management: impacto no comportamento, proximidade da causa raiz, viabilidade em três dias e capacidade de validar hipóteses.
 
-## **1. Nova priorização das 10 ideias**
+### **1. Nova priorização das 10 ideias**
 
 Eu reorganizaria as ideias originais e acrescentaria algumas alternativas mais diretamente ligadas ao comportamento do consumidor.
 
@@ -1036,7 +1036,7 @@ Minha mudança mais importante foi incluir duas ideias que considero potencialme
 - **Oferta em destaque:** resolve diretamente o problema de descoberta dentro do app.
 - **Convide para Comer:** explora a dimensão social do consumo presencial.
 
-## **2. As três melhores ideias agora**
+### **2. As três melhores ideias agora**
 
 Nova recomendação
 
@@ -1180,7 +1180,7 @@ Restaurantes já divulgam o benefício de maneira adequada, mas não conseguem g
 
 Não melhora diretamente a oferta. Entretanto, permite comunicar melhor as condições, destacar os benefícios e reduzir dúvidas. Deve ser combinado com uma oferta minimamente competitiva.
 
-## **3. Comparação estratégica**
+### **3. Comparação estratégica**
 
 | Critério                  | Oferta em destaque | Copilot  | Kit de ativação |
 | ------------------------- | ------------------ | -------- | --------------- |
@@ -1197,7 +1197,7 @@ Minha recomendação seria não escolher as três apenas pela facilidade de prot
 2. **Oferta:** fazer o restaurante ter motivos para participar.
 3. **Execução:** fazer o restaurante comunicar e entregar a experiência corretamente.
 
-## **4. O que eu realmente construiria em três dias?**
+### **4. O que eu realmente construiria em três dias?**
 
 Eu construiria o **Kit de ativação do salão**, com um pequeno experimento de Oferta em destaque.
 
@@ -1235,7 +1235,7 @@ Escopo recomendado
 | 2   | Geração de materiais com IA, QR Codes e página de ofertas.           |
 | 3   | Instrumentação, testes ponta a ponta e demonstração.                 |
 
-## **5. Uma última recomendação de PM**
+### **5. Uma última recomendação de PM**
 
 Eu evitaria defender que o problema está definitivamente na descoberta.
 
