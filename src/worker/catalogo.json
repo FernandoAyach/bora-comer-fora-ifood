@@ -1,0 +1,170 @@
+[
+  {
+    "id": "cantina-romana", "nome": "Cantina Romana", "bairro": "Jardim dos Estados",
+    "descricao": "Cantina tradicional desde 1978, massas da casa e clima intimista.",
+    "comidas": ["italiana", "massa"], "ambientes": ["aconchegante", "romântico"], "companhias": ["dois", "família"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 95, "oferta": { "tipo": "desconto", "percentual": 20, "regras": "20% no consumo do salão, exceto bebidas alcoólicas." },
+    "foto": "/fotos/lasanha.webp"
+  },
+  {
+    "id": "pizzaria-romana", "nome": "Pizzaria Romana", "bairro": "Centro",
+    "descricao": "Pizzaria de bairro, ambiente leve e pizza grande para dividir.",
+    "comidas": ["pizza", "italiana"], "ambientes": ["descontraído"], "companhias": ["dois", "amigos", "família"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 55, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, a cada duas pizzas iguais, uma sai de graça." },
+    "foto": "/fotos/pizza.webp"
+  },
+  {
+    "id": "fogo-caipira", "nome": "Fogo Caipira", "bairro": "Jardim dos Estados",
+    "descricao": "Cozinha regional premiada desde 1995, ambiente rústico. Para mostrar Campo Grande a alguém.",
+    "comidas": ["regional", "carne", "peixe"], "ambientes": ["aconchegante", "diferente"], "companhias": ["dois", "família", "amigos"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 75, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois pratos principais pelo preço de um." },
+    "foto": "/fotos/regional.webp"
+  },
+  {
+    "id": "casa-do-peixe", "nome": "Casa do Peixe", "bairro": "Amambai",
+    "descricao": "Rodízio de peixes de rio, mesa farta para comemorar com a família ou a turma.",
+    "comidas": ["peixe", "regional"], "ambientes": ["descontraído", "diferente"], "companhias": ["família", "amigos"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 85, "oferta": { "tipo": "desconto", "percentual": 15, "regras": "15% no rodízio, consumido no salão." },
+    "foto": "/fotos/peixe.webp"
+  },
+  {
+    "id": "kyoodai", "nome": "Kyoodai", "bairro": "Centro",
+    "descricao": "Sobá, o prato símbolo de Campo Grande, rápido e barato.",
+    "comidas": ["sobá", "oriental"], "ambientes": ["rápido", "diferente", "descontraído"], "companhias": ["sozinho", "dois", "amigos"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 35, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois sobás pelo preço de um." },
+    "foto": "/fotos/soba.webp"
+  },
+  {
+    "id": "feira-central", "nome": "Feira Central", "bairro": "Centro",
+    "descricao": "A feira mais famosa da cidade: barracas de sobá, espetinho e muita gente à noite.",
+    "comidas": ["sobá", "espetinho", "oriental"], "ambientes": ["descontraído", "ao ar livre", "diferente"], "companhias": ["amigos", "família", "dois"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 40, "oferta": { "tipo": "desconto", "percentual": 10, "regras": "10% nas barracas participantes." },
+    "foto": "/fotos/soba.webp"
+  },
+  {
+    "id": "safari-burger", "nome": "Safari Burger", "bairro": "Centro",
+    "descricao": "Hambúrguer artesanal premiado, num lugar descontraído.",
+    "comidas": ["hambúrguer"], "ambientes": ["descontraído", "novo"], "companhias": ["dois", "amigos", "sozinho"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 45, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois burgers iguais pelo preço de um." },
+    "foto": "/fotos/burger.webp"
+  },
+  {
+    "id": "bufalo-beef-burger", "nome": "Bufalo Beef Burger", "bairro": "Jardim dos Estados",
+    "descricao": "Burger de carne de búfalo, famoso pela experiência na mesa.",
+    "comidas": ["hambúrguer"], "ambientes": ["diferente", "novo", "descontraído"], "companhias": ["dois", "amigos"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 55, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois burgers iguais pelo preço de um." },
+    "foto": "/fotos/burger-2.webp"
+  },
+  {
+    "id": "york-sandwich-shop", "nome": "York Sandwich Shop", "bairro": "Chácara Cachoeira",
+    "descricao": "Sanduíches e burgers no estilo nova-iorquino.",
+    "comidas": ["hambúrguer", "sanduíche"], "ambientes": ["descontraído", "novo"], "companhias": ["sozinho", "dois", "amigos"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 45, "oferta": { "tipo": "desconto", "percentual": 15, "regras": "15% no consumo do salão." },
+    "foto": "/fotos/burger-4.webp"
+  },
+  {
+    "id": "burger-pub", "nome": "Burger Pub", "bairro": "Tijuca",
+    "descricao": "Hamburgueria com cara de pub, chopp e mesa grande para a galera.",
+    "comidas": ["hambúrguer", "bar", "petisco"], "ambientes": ["descontraído"], "companhias": ["amigos", "dois"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 40, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois burgers iguais pelo preço de um." },
+    "foto": "/fotos/burger-3.webp"
+  },
+  {
+    "id": "michellis-hamburgueria", "nome": "Michellis Hamburgueria", "bairro": "Centro",
+    "descricao": "Hamburgueria de bairro, porção generosa e preço camarada.",
+    "comidas": ["hambúrguer", "lanche"], "ambientes": ["descontraído", "rápido"], "companhias": ["sozinho", "amigos"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 38, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois burgers iguais pelo preço de um." },
+    "foto": "/fotos/burger-2.webp"
+  },
+  {
+    "id": "exp-burgers", "nome": "Exp Burgers", "bairro": "Rui Barbosa",
+    "descricao": "Burger bem avaliado e barato, bom para dividir batata com a turma.",
+    "comidas": ["hambúrguer", "lanche"], "ambientes": ["descontraído", "rápido"], "companhias": ["amigos", "sozinho"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 30, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois burgers iguais pelo preço de um." },
+    "foto": "/fotos/burger.webp"
+  },
+  {
+    "id": "burger-rocks", "nome": "Burger Rocks", "bairro": "Jardim dos Estados",
+    "descricao": "Hamburgueria com decoração de rock e som alto.",
+    "comidas": ["hambúrguer"], "ambientes": ["diferente", "música ao vivo"], "companhias": ["amigos", "dois"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 45, "oferta": { "tipo": "desconto", "percentual": 10, "regras": "10% no consumo do salão." },
+    "foto": "/fotos/burger-3.webp"
+  },
+  {
+    "id": "mercearia-bar", "nome": "Mercearia Bar", "bairro": "Jardim dos Estados",
+    "descricao": "Bar com mais de 200 cervejas, mesas na calçada e clima de resenha.",
+    "comidas": ["bar", "petisco"], "ambientes": ["descontraído", "ao ar livre"], "companhias": ["amigos"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 50, "oferta": { "tipo": "desconto", "percentual": 15, "regras": "15% na conta do salão." },
+    "foto": "/fotos/chopp.webp"
+  },
+  {
+    "id": "divino-botequim", "nome": "Divino Botequim", "bairro": "Centro",
+    "descricao": "Petiscos de boteco, chopp gelado e música ao vivo.",
+    "comidas": ["bar", "petisco"], "ambientes": ["música ao vivo", "descontraído", "ao ar livre"], "companhias": ["amigos", "dois"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 40, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois chopps pelo preço de um." },
+    "foto": "/fotos/chopp.webp"
+  },
+  {
+    "id": "cachacaria-brasil", "nome": "Cachaçaria Brasil", "bairro": "Chácara Cachoeira",
+    "descricao": "Carta de cachaças e caipirinhas, ambiente aberto e preço camarada.",
+    "comidas": ["bar", "petisco"], "ambientes": ["descontraído", "ao ar livre", "música ao vivo"], "companhias": ["amigos", "dois"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 45, "oferta": { "tipo": "desconto", "percentual": 20, "regras": "20% na conta do salão." },
+    "foto": "/fotos/caipirinha.webp"
+  },
+  {
+    "id": "choppao", "nome": "Choppão", "bairro": "Centro",
+    "descricao": "Casa tradicional de carne na chapa e chopp, para a mesa grande.",
+    "comidas": ["carne", "bar", "petisco"], "ambientes": ["descontraído"], "companhias": ["amigos", "família"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 70, "oferta": { "tipo": "desconto", "percentual": 15, "regras": "15% na conta do salão." },
+    "foto": "/fotos/picanha.webp"
+  },
+  {
+    "id": "almoco-e-tal", "nome": "Almoço e Tal", "bairro": "Centro",
+    "descricao": "Pratos executivos servidos rápido. Resolve o almoço de quem tem uma hora.",
+    "comidas": ["brasileira", "carne"], "ambientes": ["rápido"], "companhias": ["sozinho", "dois"], "refeicoes": ["almoço"],
+    "precoPorPessoa": 35, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois executivos pelo preço de um." },
+    "foto": "/fotos/regional.webp"
+  },
+  {
+    "id": "pastel-do-japones", "nome": "Pastel do Japonês", "bairro": "Centro",
+    "descricao": "Clássico da Afonso Pena, pastel de recheio farto e caldo de cana.",
+    "comidas": ["lanche", "pastel"], "ambientes": ["rápido", "descontraído"], "companhias": ["sozinho", "amigos"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 25, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois pastéis pelo preço de um." },
+    "foto": "/fotos/pastel.webp"
+  },
+  {
+    "id": "imperio-do-sushi", "nome": "Império do Sushi", "bairro": "Centro",
+    "descricao": "Japonês de combinados fartos, bom para dividir.",
+    "comidas": ["japonesa", "sushi"], "ambientes": ["descontraído"], "companhias": ["amigos", "dois", "família"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 70, "oferta": { "tipo": "desconto", "percentual": 20, "regras": "20% nos combinados, no salão." },
+    "foto": "/fotos/sushi.webp"
+  },
+  {
+    "id": "tako-sushi", "nome": "Tako Sushi", "bairro": "Vilas Boas",
+    "descricao": "Culinária japonesa autêntica, peixe fresco e balcão.",
+    "comidas": ["japonesa", "sushi"], "ambientes": ["aconchegante"], "companhias": ["dois", "amigos"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 80, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois combinados iguais pelo preço de um." },
+    "foto": "/fotos/sushi-3.webp"
+  },
+  {
+    "id": "imakay", "nome": "Imakay", "bairro": "Jardim dos Estados",
+    "descricao": "Japonês com toque peruano, ambiente bonito para uma ocasião especial.",
+    "comidas": ["japonesa", "peruana", "sushi"], "ambientes": ["romântico", "aconchegante", "diferente"], "companhias": ["dois", "família"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 120, "oferta": { "tipo": "desconto", "percentual": 15, "regras": "15% no consumo do salão, exceto bebidas." },
+    "foto": "/fotos/sashimi.webp"
+  },
+  {
+    "id": "ryori-sushi-bar", "nome": "Ryori Sushi e Bar", "bairro": "Jardim dos Estados",
+    "descricao": "Sushi bar com drinks, bom para esticar a noite.",
+    "comidas": ["japonesa", "sushi", "bar"], "ambientes": ["descontraído", "novo"], "companhias": ["amigos", "dois"], "refeicoes": ["jantar"],
+    "precoPorPessoa": 90, "oferta": { "tipo": "desconto", "percentual": 20, "regras": "20% no consumo do salão." },
+    "foto": "/fotos/sushi.webp"
+  },
+  {
+    "id": "taiyo-sushi-bar", "nome": "Taiyô Sushi Bar", "bairro": "Centro",
+    "descricao": "Referência de japonês na cidade, sashimi e balcão tranquilo.",
+    "comidas": ["japonesa", "sushi"], "ambientes": ["aconchegante", "romântico"], "companhias": ["dois", "sozinho"], "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 85, "oferta": { "tipo": "2por1", "regras": "Na primeira visita, dois combinados iguais pelo preço de um." },
+    "foto": "/fotos/sashimi.webp"
+  }
+]

@@ -1,9 +1,41 @@
+import { TAMANHO_MAXIMO_PEDIDO, type CodigoDeErro } from "../shared/contrato";
+import { FalhaDoLlm, recomendar } from "./recomendar";
+
+const erro = (codigo: CodigoDeErro, status: number) => Response.json({ erro: codigo }, { status });
+
 export default {
-  fetch(request) {
+  async fetch(request, env) {
     const { pathname } = new URL(request.url);
 
     if (pathname === "/api/saude") return Response.json({ status: "ok" });
+    if (pathname === "/api/recomendar" && request.method === "POST") return rotaRecomendar(request, env);
 
-    return Response.json({ erro: "rota_inexistente" }, { status: 404 });
+    return erro("rota_inexistente", 404);
   },
 } satisfies ExportedHandler<Env>;
+
+async function rotaRecomendar(request: Request, env: Env): Promise<Response> {
+  const ip = request.headers.get("cf-connecting-ip") ?? "local";
+  const { success } = await env.LIMITE_BUSCA.limit({ key: ip });
+  if (!success) return erro("limite", 429);
+
+  const pedido = await lerPedido(request);
+  if (!pedido) return erro("pedido_invalido", 400);
+
+  try {
+    return Response.json(await recomendar(pedido, env));
+  } catch (falha) {
+    if (!(falha instanceof FalhaDoLlm)) throw falha;
+    console.error(falha, falha.cause);
+    return erro("llm_indisponivel", 502);
+  }
+}
+
+async function lerPedido(request: Request): Promise<string | null> {
+  const corpo: unknown = await request.json().catch(() => null);
+  const pedido = (corpo as { pedido?: unknown } | null)?.pedido;
+  if (typeof pedido !== "string") return null;
+
+  const limpo = pedido.trim();
+  return limpo && limpo.length <= TAMANHO_MAXIMO_PEDIDO ? limpo : null;
+}

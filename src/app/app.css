@@ -44,7 +44,9 @@ button {
   top: 0;
   z-index: 10;
   margin: 0;
-  padding: var(--espaco-1) var(--espaco-4);
+  height: var(--altura-aviso);
+  padding: 0 var(--espaco-4);
+  line-height: var(--altura-aviso);
   background: var(--cor-acao);
   color: var(--cor-texto-na-acao);
   font-size: 0.75rem;
@@ -221,4 +223,152 @@ button {
   font-size: 0.9375rem;
   line-height: 1.35;
   opacity: 0.9;
+}
+
+.botao-texto {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.feed {
+  max-width: var(--largura-app);
+  height: calc(100dvh - var(--altura-aviso));
+  margin: 0 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+}
+
+.tela {
+  position: relative;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.tela-entendi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espaco-5);
+  padding: var(--espaco-6) var(--espaco-4);
+}
+
+.dimensoes {
+  display: grid;
+  gap: var(--espaco-2);
+  margin: 0;
+}
+
+.dimensao {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+}
+
+.dimensao dt {
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.dimensao dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.dimensao .sem-preferencia {
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.convite-rolar {
+  margin: 0;
+  font-weight: 700;
+}
+
+.tela-entendi .botao-texto {
+  align-self: flex-start;
+  color: var(--cor-texto-suave);
+}
+
+.tela-experiencia {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  color: var(--cor-texto-na-foto);
+  background: var(--cor-texto);
+}
+
+.tela-experiencia img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tela-experiencia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 30%, #000000e6 75%);
+}
+
+.tela-info {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--espaco-2);
+  padding: var(--espaco-6) var(--espaco-5) calc(var(--espaco-6) + env(safe-area-inset-bottom));
+}
+
+.tela-info p {
+  margin: 0;
+}
+
+.selo,
+.oferta {
+  justify-self: start;
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-acao);
+  color: var(--cor-texto-na-acao);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.tela-titulo {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.tela-lugar {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.tela-narrativa,
+.tela-combina {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.tela-numeros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-3);
+  font-weight: 700;
 }
