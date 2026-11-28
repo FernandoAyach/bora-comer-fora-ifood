@@ -34,7 +34,7 @@ São simulados, com base no briefing: "Sem dados fornecidos. Use dados públicos
 - **Diferencial:** o app já filtra por ocasião ("romântico", "ao ar livre", "pra brindar", segundo o post de 26/11). O diferencial é o **compartilhamento fora do app**, não a busca por intenção.
 - **Curadoria:** para a demo, uma lista manual de restaurantes resolve. Para escalar, depende do iFood.
 - **Fraude** (sugestão do coordenador): limitar os selos por indicação por mês, por exemplo 3. O check-in exige presença física, e a palavra do dia ajuda.
-- **Regra pendente** (sugestão do coordenador, ainda sem o ok do Fernando): só conta o amigo que faz a **primeira visita** àquele restaurante. Sem isso, dois amigos se revezam e ganham selos para sempre.
+- **Regra aprovada** (sugerida pelo coordenador, aprovada pelo Fernando com "ok" às 13:46): só conta o amigo que faz a **primeira visita** àquele restaurante. Sem isso, dois amigos se revezam e ganham selos para sempre.
 
 ## Alternativa descartada
 
@@ -52,3 +52,4 @@ São simulados, com base no briefing: "Sem dados fornecidos. Use dados públicos
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Decisão registrada: BoraComerFora (página compartilhável por intenção + selo por indicação), porquê, origem, dados simulados, riscos e pontos abertos, alternativa descartada e recomendações ao iFood |
+| 2 | 28/11/2026 | Fernando + Claude | Regra da primeira visita aprovada pelo Fernando |

@@ -389,3 +389,11 @@ Fechado, a simulação está coberta pelo próprio briefing. [certeza, pelo trec
 Um ponto fica em aberto como regra a definir: [especulando] se o amigo já usou o Comer Fora antes, ele conta? Se contar, dois amigos se revezam e ganham selos para sempre. Sugiro que só conte o amigo que faz a primeira visita àquele restaurante.
 
 Me diga, com as suas palavras, por que essa solução ataca a causa raiz (H1) e não só um sintoma. Essa frase vai abrir a sua apresentação.
+
+## 13:46 — Claude (coordenador)
+
+A decisão pelo BoraComerFora está documentada e commitada, e o diário de hoje está em dia. Falta o seu ok para a regra de que só conta o amigo que visita aquele restaurante pela primeira vez.
+
+## 13:46 — Fernando
+
+ok
