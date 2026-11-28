@@ -60,3 +60,20 @@ Faltaram dois riscos, na minha opinião:
 - **R7, a medição sem integração:** você vai saber quantos leram o QR, mas não quantos resgataram o cupom. Esse é um limite que você vai ter que admitir para a banca.
 
 Pergunta: de todos esses riscos, qual derruba a solução se acontecer? Esse é o primeiro que precisa de mitigação.
+
+## 09:08 — Claude (coordenador)
+
+A decisão do Kit + QR está documentada e commitada. Os seus riscos R1 a R5 entraram com as suas palavras, e o R6 e o R7 ficaram como propostos, esperando o seu ok. As mitigações ficaram como pendentes. Uma pendência antiga continua: você me confirma que a reorganização das pastas em `decisoes/` e `pesquisa/survey/` foi sua? Com isso eu faço o commit do restante da estrutura.
+
+## 09:09 — Fernando
+
+Pra mim o mais crítico é o 2, que inviabiliza a nossa solução sabe. O restante é otimização
+
+## 09:09 — Claude (coordenador)
+
+Concordo que o R2 é crítico. [especulando] Se o kit não chega impresso ao salão, nada mais da solução acontece. Mas discordo de que o resto seja só otimização, em dois pontos:
+
+- **O R1 é o mesmo risco visto de outro ângulo.** Um dono que esquece o kit dá no mesmo que um kit que nunca foi impresso. A sua própria tese é que só 20% divulgam hoje, então por que eles imprimiriam algo novo?
+- **O R6 também derruba a solução.** Se o cupom falha no caixa, o kit funciona, mas o cliente sai frustrado. Divulgar mais, nesse caso, só multiplica as reclamações.
+
+Me explique com as suas palavras: por que o R6 seria otimização e não um risco fatal? Se você me convencer, eu registro só o R2 como crítico.

@@ -1,7 +1,7 @@
 # Decisão: construir o Kit + QR
 
 - **Data:** 28/11/2026
-- **Status:** **solução escolhida**. Os riscos foram levantados, e as mitigações ainda estão pendentes.
+- **Status:** **solução escolhida**. Os riscos foram levantados, a criticidade está em discussão e as mitigações estão pendentes.
 - **Base:** [decisao-survey.md](decisao-survey.md) (H1: só 14% dos usuários do iFood conhecem o Comer Fora) e o relatório de pesquisa.
 
 ## Decisão
@@ -63,6 +63,12 @@ R1 a R5 estão nas palavras do Fernando. As observações marcadas como **sugest
 
 **R7 (proposto pelo coordenador, pendente do ok do Fernando).** A medição sem integração mostra quantos leram o QR, mas não quantos resgataram o cupom. É um limite a admitir na banca.
 
+### Criticidade (em discussão)
+
+- **Fernando:** "Pra mim o mais crítico é o 2, que inviabiliza a nossa solução sabe. O restante é otimização"
+- **Coordenador (contesta):** concorda que o R2 é crítico, mas acha que o R1 e o R6 também derrubam a solução. O R1 é o mesmo risco por outro ângulo: um dono que esquece o kit dá no mesmo que um kit nunca impresso, e hoje só 20% divulgam. O R6 faz o kit trazer o cliente para a frustração no caixa, o que multiplica as reclamações.
+- **Status:** em aberto. O R2 é crítico para os dois; R1 e R6 ainda em discussão.
+
 ## Mitigações
 
 Pendente.
@@ -74,3 +80,4 @@ Pendente.
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Decisão registrada: Kit + QR, porquê, MVP sem integração, alternativas descartadas, riscos R1 a R5 (Fernando) e R6 e R7 (propostos). Mitigações pendentes |
+| 2 | 28/11/2026 | Fernando + Claude | Criticidade dos riscos: R2 crítico para o Fernando; coordenador contesta R1 e R6 (em discussão) |
