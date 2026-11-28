@@ -9,7 +9,7 @@
 | Ferramenta | Claude Code |
 | Autor | Fernando Ayach |
 | Data | 28/11/2026 |
-| Versão | 2 |
+| Versão | 3 |
 
 ## Prompt original
 
@@ -160,7 +160,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 42. Como Fernando, eu quero que as aberturas do convite pelo próprio criador não contem como conversão, para que a métrica não se infle sozinha.
 
 **Operação (Fernando como desenvolvedor)**
-43. Como Fernando, eu quero que cada PR ganhe um link de preview com a versão daquela issue, para que eu teste antes de aprovar.
+43. Como Fernando, eu quero avaliar cada issue na conversa e no link de desenvolvimento, sem PR, para que o ciclo seja curto.
 44. Como Fernando, eu quero que entrar na main publique no link fixo de desenvolvimento, para que haja sempre uma versão estável para mostrar.
 45. Como Fernando, eu quero trocar o modelo do LLM por configuração, sem mexer no código, para que eu compare modelos depois.
 46. Como Fernando, eu quero que quem abusar do link receba uma mensagem amigável de "muitas buscas, espera um minuto", para que o meu crédito no OpenRouter não acabe numa tarde.
@@ -290,7 +290,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
   - **Conversão do link compartilhado:** sessões de convidados com `convite_aberto` seguido de `comer_fora_clicado` ÷ sessões de convidados com `convite_aberto`;
   - **Cliques em "ir para o iFood":** total, separando os que vieram do feed dos que vieram do convite.
 - **A página /metricas:** mostra os três números e os totais por trás deles. É pública como o resto, porque só tem contagens.
-- **Limite:** os previews de PR usam o mesmo KV e o mesmo D1 do link fixo, então os testes do Fernando entram na contagem. Isso é aceito nesta versão.
+- **Limite:** os testes do Fernando no link de desenvolvimento entram na contagem. Isso é aceito nesta versão.
 
 ### Segurança e custo (P15)
 
@@ -301,20 +301,20 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 ### Repositório e CI (P20, P21, P22)
 
 - **GitHub:** repositório privado no GitHub, com o histórico atual (documentos e diário juntos).
-- **Testes no GitHub Actions:** em todo PR e na main, instala e roda lint, typecheck, testes de API e E2E. O check `verificar` é obrigatório para o merge (proteção da main), e é isso que garante que só código testado chega ao link fixo.
+- **Sem PR por issue** (pedido do Fernando, v3): cada issue é commitada direto na main e o Fernando a avalia na conversa e no link de desenvolvimento.
+- **Testes:** rodam localmente antes de cada commit e, de novo, no GitHub Actions a cada push na main (lint, typecheck, API e E2E). O Actions não bloqueia o deploy: um teste quebrado aparece como falha no commit, já publicado.
 - **Deploy no Workers Builds** (P22 revista): o repositório está ligado ao Worker `bora-comer-fora-ifood` pelo painel da Cloudflare, com diretório raiz `src`.
-  - **Em todo PR:** a Cloudflare publica uma versão de preview e comenta a URL no PR;
   - **Na main:** publica no link fixo de desenvolvimento (`bora-comer-fora-ifood.<conta>.workers.dev`).
 - **Segredos:** nenhum no GitHub. A chave do OpenRouter fica como secret do Worker, configurada uma vez pelo painel ou com wrangler.
-- **Passos que só o Fernando pode fazer:** ajustar o diretório raiz no Workers Builds, proteger a main exigindo o `verificar`, criar a chave do OpenRouter com teto e autorizar o `gh`. Eles entram como checklist na issue 1.
-- **Issues:** cada issue abaixo vira uma issue no GitHub, criada com `gh` depois da aprovação desta spec, e é entregue num PR com preview.
+- **Passos que só o Fernando pode fazer:** ajustar o diretório raiz no Workers Builds, criar a chave do OpenRouter com teto e autorizar o `gh`. Eles entram como checklist na issue 1.
+- **Issues:** cada issue abaixo vira uma issue no GitHub, criada com `gh` depois da aprovação desta spec, e é entregue por commit direto na main.
 
 ### Plano de implementação: issues verticais
 
-Cada issue termina com uma versão publicada que o Fernando testa pelo preview do PR. Cada uma tem seus testes de API e um E2E do caminho feliz.
+Cada issue termina com uma versão publicada que o Fernando testa no link de desenvolvimento. Cada uma tem seus testes de API e um E2E do caminho feliz.
 
 #### Issue 1. Esqueleto no ar
-- **Objetivo:** o link de desenvolvimento abre a tela de entrada com a identidade "Noite na cidade", e o pipeline de PR → preview → main funciona.
+- **Objetivo:** o link de desenvolvimento abre a tela de entrada com a identidade "Noite na cidade", e o push na main publica sozinho.
 - **Inclui:**
   - o repositório privado no GitHub;
   - o projeto Vite + React + TS servido pelo Worker;
@@ -322,12 +322,11 @@ Cada issue termina com uma versão publicada que o Fernando testa pelo preview d
   - a tela de entrada (campo, os 4 atalhos e o botão "Bora!", ainda sem buscar);
   - a faixa de dados simulados;
   - uma rota de saúde na API;
-  - o workflow do Actions com lint, typecheck e testes, e o Workers Builds com preview por PR e deploy na main;
+  - o workflow do Actions com lint, typecheck e testes, e o Workers Builds com deploy na main;
   - a infraestrutura de testes (pool de Workers no Vitest e Playwright);
   - o checklist dos passos manuais do Fernando.
 - **Aceite:**
-  - o PR mostra a URL de preview, que abre a entrada no celular;
-  - depois do merge, `<nome>.workers.dev` mostra a mesma tela;
+  - o push na main publica sozinho, e `bora-comer-fora-ifood.<conta>.workers.dev` abre a entrada no celular;
   - não há vermelho do iFood.
 
 #### Issue 2. Do pedido ao feed
@@ -458,8 +457,8 @@ Cada issue termina com uma versão publicada que o Fernando testa pelo preview d
   - **prévia Open Graph:** as metatags no HTML da página de convite;
   - **métricas:** as fórmulas com eventos de criador e de convidado.
 - **E2E fino (Playwright):** um teste por issue, com o caminho feliz que o Fernando veria. Roda contra o Worker local com o fake e em largura de celular. A voz (issue 5) e o GPS real ficam no roteiro manual. O GPS é simulado no Playwright pela permissão de geolocalização.
-- **Smoke manual com o LLM real:** em cada preview de PR que mexe na recomendação, o Fernando roda os pedidos das 4 jornadas e confere o "Entendi assim" e o feed. Esse é o único lugar onde a qualidade do LLM é avaliada.
-- **CI:** o lint, o typecheck, a API e o E2E rodam em todo PR e bloqueiam o merge se falharem. O preview de um PR com teste quebrado ainda é publicado pelo Workers Builds, mas não chega à main.
+- **Smoke manual com o LLM real:** a cada entrega que mexe na recomendação, no link de desenvolvimento, o Fernando roda os pedidos das 4 jornadas e confere o "Entendi assim" e o feed. Esse é o único lugar onde a qualidade do LLM é avaliada.
+- **CI:** o lint, o typecheck, a API e o E2E rodam localmente antes de cada commit e no Actions a cada push na main. Não há PR nem bloqueio de deploy (v3).
 - **Precedentes:** não há testes automatizados no repositório. O roteiro manual da spec do protótipo serve de base para os cenários de E2E.
 
 ## Fora de escopo
@@ -473,7 +472,7 @@ Cada issue termina com uma versão publicada que o Fernando testa pelo preview d
 - **Dados e integrações reais:** integração com o iFood (restaurantes, ofertas, deep link para o Comer Fora), Google Places e reserva de mesa.
 - **Contas:** login, conta e sincronização entre aparelhos.
 - **Comunicação proativa:** lembretes, notificações e avisos de benefício novo.
-- **Separar as métricas por ambiente:** os previews de PR e o link fixo contam juntos.
+- **Separar as métricas por ambiente:** os testes do Fernando e o uso real contam juntos.
 - **Domínio próprio:** o link fica no `workers.dev`.
 - **Polimento para a banca.**
 
@@ -494,3 +493,4 @@ Cada issue termina com uma versão publicada que o Fernando testa pelo preview d
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Spec gerada a partir do grilling (P1 a P22 e o seam), com o plano em 10 issues verticais |
 | 2 | 28/11/2026 | Fernando + Claude | P22 revista: o deploy passa do GitHub Actions para o Workers Builds, ligado pelo Fernando no painel da Cloudflare. O Actions só testa, e o check `verificar` vira obrigatório para o merge |
+| 3 | 28/11/2026 | Fernando + Claude | Sem PR por issue: cada issue vai direto para a main e o Fernando avalia na conversa. Saem o preview por PR e a proteção da main |
