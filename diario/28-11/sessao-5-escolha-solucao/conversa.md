@@ -375,3 +375,17 @@ Dois casos de borda para fechar a regra:
 Na demo, sem integração, o check-in do amigo fica simulado. Você consegue sustentar isso para a banca?
 
 Se você responder o item 1, eu registro a decisão de solução.
+
+## 13:45 — Fernando
+
+Sobre o amigo, a ideia é ir junto.
+
+Consigo simular sim, já que no Briefing ta assim: Sem dados fornecidos. Use dados públicos ou de exemplo criados por você. Os números deste briefing são fictícios.
+
+## 13:45 — Claude (coordenador)
+
+Fechado, a simulação está coberta pelo próprio briefing. [certeza, pelo trecho que você citou] Vou registrar a decisão: **BoraComerFora**, uma página compartilhável por intenção. Você escolhe o restaurante, manda para o amigo, e ganha um selo na cartela daquele restaurante quando ele faz check-in junto com você.
+
+Um ponto fica em aberto como regra a definir: [especulando] se o amigo já usou o Comer Fora antes, ele conta? Se contar, dois amigos se revezam e ganham selos para sempre. Sugiro que só conte o amigo que faz a primeira visita àquele restaurante.
+
+Me diga, com as suas palavras, por que essa solução ataca a causa raiz (H1) e não só um sintoma. Essa frase vai abrir a sua apresentação.
