@@ -23,6 +23,10 @@ test("curtir 3 lugares, criar o convite e abrir o link sem login", async ({ page
   const convidado = await (await browser.newContext()).newPage();
   await convidado.goto(link!);
   await expect(convidado.getByText("sexta, 04/12 às 20:00 · 4 pessoas")).toBeVisible();
+  await expect(convidado.getByRole("list", { name: "Opções" }).getByRole("listitem")).toHaveText([/Pastel do Japonês/, /Divino Botequim/, /Burger Pub/]);
+
+  await convidado.getByRole("button", { name: "Ver as 3 opções" }).click();
+  await expect(convidado.getByRole("article").first()).toBeInViewport();
   await expect(convidado.getByRole("article")).toHaveCount(3);
   await expect(convidado.getByRole("article").first()).toContainText("Rolê no pastel-do-japones");
 });

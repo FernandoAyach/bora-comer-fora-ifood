@@ -597,9 +597,8 @@ button {
   padding-bottom: calc(var(--espaco-8) + 56px + env(safe-area-inset-bottom));
 }
 
-/* Telas sem foto do feed: capa do convite e fim do feed. */
-.tela-fim,
-.tela-capa {
+/* Fim do feed: tela sem foto. */
+.tela-fim {
   display: grid;
   align-content: center;
   justify-items: start;
@@ -607,26 +606,62 @@ button {
   padding: var(--espaco-8) var(--espaco-5);
 }
 
-.tela-fim h2,
-.capa-titulo {
+.tela-fim h2 {
   margin: 0;
   font-size: 2rem;
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
-.tela-fim p,
-.tela-capa p {
+.tela-fim p {
   margin: 0;
 }
 
-.tela-capa {
-  background: var(--cor-acao);
-  color: var(--cor-texto-na-acao);
+/* Capa do convite: mosaico com as fotos das opções e um painel branco com o plano. */
+.capa-convite {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--cor-fundo);
 }
 
-.capa-titulo {
-  font-size: 3rem;
+.capa-mosaico {
+  display: grid;
+  gap: 3px;
+  min-height: 0;
+}
+
+.capa-mosaico img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.capa-mosaico-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.capa-mosaico-3 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.capa-mosaico-3 img:first-child {
+  grid-row: 1 / -1;
+}
+
+.capa-painel {
+  position: relative;
+  display: grid;
+  gap: var(--espaco-3);
+  margin-top: calc(-1 * var(--raio-carta));
+  padding: var(--espaco-6) var(--espaco-5) calc(var(--espaco-6) + env(safe-area-inset-bottom));
+  border-radius: var(--raio-carta) var(--raio-carta) 0 0;
+  background: var(--cor-fundo);
+}
+
+.capa-painel p {
+  margin: 0;
 }
 
 .capa-rotulo {
@@ -636,9 +671,41 @@ button {
   text-transform: uppercase;
 }
 
+.capa-titulo {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
 .capa-plano {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
+}
+
+.capa-opcoes-rotulo {
+  margin-top: var(--espaco-2);
+  color: var(--cor-texto-suave);
+}
+
+.capa-opcoes {
+  display: grid;
+  gap: var(--espaco-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.capa-opcoes span {
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+}
+
+.capa-entrar {
+  margin-top: var(--espaco-2);
+  background: var(--cor-acao);
+  color: var(--cor-texto-na-acao);
 }
 
 /* Gavetas do plano do convite e do Comer Fora. */
