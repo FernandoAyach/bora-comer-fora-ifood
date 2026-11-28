@@ -59,3 +59,7 @@ Combinado: sem botão para o iFood, e a conversão fica como proxy. Vou fundamen
 ## 19:46 — Fernando
 
 Público primordialmente de campo grande
+
+## 19:53 — Fernando
+
+90.568 jovens é só em cg, mas e se fizermos a nivel de brasil?

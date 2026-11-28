@@ -159,6 +159,31 @@ O case pede uma expectativa de impacto. A projeção usa o público de 18 a 24 a
 - **Para comparar com o briefing:** o briefing quer levar o Comer Fora de 2,5 para 5 mi de usuários ativos até 2028, dobrando a base, que é cerca de 4% dos 65 mi de usuários do iFood (números fictícios do briefing) [certeza]. No cenário base, o BoraComerFora leva 2,4% do público-alvo jovem da cidade até a explicação do Comer Fora por ano. Isso é intenção, não usuário ativo [certeza].
 - **O que a projeção não mede:** se a pessoa usou o cupom e se a saída substituiu um delivery. Sem integração com o iFood, é uma limitação assumida (seção 2).
 
+### 6.1 Extrapolação para o Brasil
+
+Pedido do Fernando (28/11, 19:53): "90.568 jovens é só em cg, mas e se fizermos a nivel de brasil?"
+
+**O teste mede só a rede do Fernando, com peso em Campo Grande.** Aplicar as mesmas taxas ao Brasil é uma premissa [especulando]. A conta é a mesma da seção 6. Muda só a população, e a penetração do iFood fica mais baixa, porque o uso de apps de delivery é menor fora dos grandes centros, segundo a Klavi ([Gironews](https://gironews.com/food-service/ifood-domina-92-do-mercado-de-delivery-no-brasil-no-1o-trimestre-de-2025-aponta-estudo/)) [acho que sim].
+
+| Premissa | Conservador | Base | Otimista | Fonte |
+|---|---|---|---|---|
+| Pessoas de 18 a 24 anos no Brasil | 21.237.108 | 21.237.108 | 21.237.108 | IBGE, Censo 2022, tabela 9514 ([SIDRA](https://apisidra.ibge.gov.br/values/t/9514/n1/all/v/93/p/2022/c2/6794/c287/all/c286/113635)) [certeza] |
+| Pessoas de 25 a 44 anos no Brasil (cenário à parte) | 63.187.801 | 63.187.801 | 63.187.801 | Mesma tabela [certeza] |
+| Usam o iFood | 25% | 40% | 60% | [especulando], abaixo de Campo Grande. Referência: 65 mi de usuários do iFood para 203 mi de habitantes dá cerca de 32% da população total |
+| Não conhecem o Comer Fora, sementes, M1, K, M2 e M3 | iguais aos de Campo Grande | | | Extrapolação [especulando] |
+
+| Resultado (por ano) | Conservador | Base | Otimista |
+|---|---|---|---|
+| **18 a 24 anos:** público-alvo | 4,55 mi | 7,28 mi | 10,92 mi |
+| **18 a 24 anos:** chegam à explicação do Comer Fora | **23 mil** | **173 mil** | **959 mil** |
+| **25 a 44 anos:** público-alvo | 13,54 mi | 21,66 mi | 32,49 mi |
+| **25 a 44 anos:** chegam à explicação do Comer Fora | **69 mil** | **514 mil** | **2,85 mi** |
+
+**Leituras:**
+- **O cenário de 25 a 44 anos é o mais especulativo.** O survey tem 64% de respondentes de 18 a 24 anos, e o produto foi desenhado para eles (proto-persona Universitária). As taxas de compartilhamento de um público mais velho podem ser bem diferentes [especulando].
+- **Para comparar com o briefing:** a meta é ganhar mais 2,5 mi de usuários ativos do Comer Fora até 2028. No cenário base, 18 a 24 anos levam 173 mil pessoas por ano até a explicação, cerca de 7% desse ganho, e somando 25 a 44 chegam a 687 mil por ano. Isso é **intenção**, não usuário ativo: sem integração, não se sabe quantos usam o cupom [certeza].
+- **A sensibilidade é a mesma de Campo Grande:** o resultado é proporcional ao número de sementes. Em escala nacional, quem pode semear é o próprio iFood, por push ou destaque no app, e isso já está nas recomendações ao iFood [acho que sim].
+
 **Limite que vai para a banca:** a amostra é de conveniência, os dados são simulados e as premissas de penetração e de sementes são estimativas. O teste mostra sinais de comportamento, não impacto no negócio [certeza].
 
 ---
@@ -171,3 +196,4 @@ O case pede uma expectativa de impacto. A projeção usa o público de 18 a 24 a
 | 2 | 28/11/2026 | Fernando + Claude | Definição de conversão do Fernando (amigo que chegou pelo link e seguiu para o Comer Fora), como o ID do convite cumpre o papel de ref e a lacuna da saída para o iFood |
 | 3 | 28/11/2026 | Fernando + Claude | Viés de autoclique e falta de integração com o iFood registrados como limitações assumidas pelo Fernando |
 | 4 | 28/11/2026 | Fernando + Claude | Frente aberta vira a principal (moderada encolhe, restaurante opcional); sem botão para o iFood; metas embasadas em benchmarks públicos; métrica K; projeção para Campo Grande com dados do IBGE e desconto pela amostra engajada |
+| 5 | 28/11/2026 | Fernando + Claude | Extrapolação da projeção para o Brasil (18 a 24 anos e, à parte, 25 a 44), com dados do IBGE e penetração do iFood menor fora dos grandes centros |
