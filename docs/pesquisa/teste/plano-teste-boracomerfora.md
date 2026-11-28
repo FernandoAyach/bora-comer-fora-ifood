@@ -182,7 +182,48 @@ Aplicar as taxas de Campo Grande ao país é uma premissa [especulando]. Além d
 
 **Sensibilidade:** o resultado é proporcional ao número de sementes. Em escala nacional, quem pode semear é o próprio iFood, por push ou destaque no app, e isso já está nas recomendações ao iFood [acho que sim].
 
+### 6.2 Cálculo reverso: que taxas a meta do briefing exige?
+
+Pergunta do Fernando (28/11, 19:56): "Pensando na meta: 2,5 → 5 mi meta de usuários ativos do Comer Fora até 2028. Qual seria o compartilhamento e conversão desejada?"
+
+**Premissas extras** [especulando]:
+- O prazo é de cerca de 2 anos (do fim de 2026 ao fim de 2028), então cada ano precisa entregar metade da contribuição.
+- **Ativação:** 30% de quem chega à explicação do Comer Fora vira usuário ativo. É a premissa mais frágil, porque o teste não mede isso, já que não há integração.
+- O resto vem do modelo do Brasil (18 a 24 anos, cenário base): público-alvo de 7,28 mi, K = 2 e M3 = 20%. Por simplicidade, M1 = M2.
+
+| Contribuição para os +2,5 mi | Usuários ativos por ano | Explicações por ano (÷ 30%) | **M1 = M2 necessário**, com 10% de sementes | **M1 = M2 necessário**, com 20% de sementes |
+|---|---|---|---|---|
+| 10% | 125 mil | 417 mil | **28%** (v = 0,57) | **17%** (v = 0,34) |
+| 25% | 313 mil | 1,04 mi | **38%** (v = 0,76) | **31%** (v = 0,62) |
+| 50% | 625 mil | 2,08 mi | **43%** (v = 0,86) | **38%** (v = 0,76) |
+
+**Leituras:**
+- **K não precisa passar de 1**, nem o fator viral v = M1 × K. Com K = 2, todas as linhas fecham com v < 1 [certeza, pela conta]. O que sobe é a exigência de M1 e de M2.
+- **Plausibilidade frente aos benchmarks:** o topo dos benchmarks fica perto de 20% (Extole 20,8% em compartilhamento, 17,1% em conversão; GrowSurf 19,2%) [certeza, nas fontes]. Então:
+  - **10% da meta com 20% de sementes (M1 = M2 ≈ 17%)** é **plausível**, perto da nossa meta de 15% [acho que sim].
+  - **10% com 10% de sementes (28%)** já está **acima do topo** dos benchmarks [acho que sim].
+  - **25% e 50% da meta (31% a 43%)** são **implausíveis** só com o compartilhamento [acho que sim].
+- **A alavanca que mais move é a de sementes, não as taxas.** Dobrar as sementes (de 10% para 20%) derruba a exigência de 28% para 17%. Em escala, quem semeia é o iFood, por push ou destaque no app.
+- **Mensagem para a banca:** o BoraComerFora é uma alavanca plausível para cerca de **10% do acréscimo da meta** entre os jovens, se o iFood semear o link. Ele não entrega a meta inteira sozinho [acho que sim].
+
 **Limite que vai para a banca:** a amostra é de conveniência, os dados são simulados e as premissas de penetração e de sementes são estimativas. O teste mostra sinais de comportamento, não impacto no negócio [certeza].
+
+## 7. Critério de escala: escalar, iterar ou matar
+
+Decidido **antes** do teste, para não mexer na régua depois de ver o resultado.
+
+| Resultado | Critério | Decisão |
+|---|---|---|
+| **Escalar** | M1 ≥ 15% **e** M2 ≥ 15% **e** "mandaria no grupo" em ≥ 3 de 5 | Levar para outra cidade |
+| **Iterar** | Qualquer métrica entre o piso e a meta | Mudar a tela ou a mensagem e testar de novo |
+| **Matar** | M1 < 4% **ou** M2 < 5% | O compartilhamento não é o caminho |
+| **Inconclusivo** | Menos de 30 sessões com feed | Ampliar a divulgação antes de decidir. Não é um fracasso |
+
+**Leitura do Fernando para "compartilhamento alto e conversão baixa"** (28/11, 19:56): "ai o problema ta sendo talvez nas ofertas, se a conversão for baixa". É a mesma barreira de oferta que o survey mostrou na H3 (90%).
+
+**Explicação alternativa** (sugestão do coordenador): a prévia do link no WhatsApp pode não despertar curiosidade. Para separar as duas causas, o Forms ganha uma quinta pergunta, opcional: "Se você recebeu um convite, abriu a explicação do Comer Fora? Se não, por quê?"
+
+**Veto qualitativo** (sugestão do coordenador): se as pessoas compartilham, mas acham que a oferta é real, isso conta como risco, e não como sucesso.
 
 ---
 
@@ -196,3 +237,4 @@ Aplicar as taxas de Campo Grande ao país é uma premissa [especulando]. Além d
 | 4 | 28/11/2026 | Fernando + Claude | Frente aberta vira a principal (moderada encolhe, restaurante opcional); sem botão para o iFood; metas embasadas em benchmarks públicos; métrica K; projeção para Campo Grande com dados do IBGE e desconto pela amostra engajada |
 | 5 | 28/11/2026 | Fernando + Claude | Extrapolação da projeção para o Brasil (18 a 24 anos e, à parte, 25 a 44), com dados do IBGE e penetração do iFood menor fora dos grandes centros |
 | 6 | 28/11/2026 | Fernando + Claude | Produto como "jet-ski": foco só em 18 a 24 anos; faixa de 25 a 44 removida; o Brasil fica como potencial teórico ao lado de Campo Grande, que é o número medido |
+| 7 | 28/11/2026 | Fernando + Claude | Cálculo reverso da meta do briefing (10%, 25% e 50% dos +2,5 mi); matriz escalar, iterar ou matar; leitura do Fernando de que conversão baixa aponta para a oferta; quinta pergunta opcional no Forms |

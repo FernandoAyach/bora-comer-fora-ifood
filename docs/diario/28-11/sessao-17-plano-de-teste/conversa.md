@@ -100,3 +100,38 @@ Justamente, esse produto é um "jet-ski", pra testar localmente antes de escalar
 ## 19:54 — Claude (coordenador)
 
 Fechado: o foco fica nos jovens, e o número do Brasil aparece só como potencial. A metáfora do jet-ski funciona bem para a banca, porque explica por que o escopo é pequeno. Para ela se sustentar, defina o critério de escala: [especulando] qual resultado do teste faria você dizer "vale levar para outras cidades"?
+
+## 19:54 — Fernando
+
+como posso definir isso?
+
+## 19:54 — Claude (coordenador)
+
+Você já tem quase tudo. Basta transformar as metas em três saídas possíveis, decididas **antes** do teste, para não ajustar a régua depois de ver o resultado.
+
+| Resultado | Critério | Decisão |
+|---|---|---|
+| **Escalar** | compartilhamento ≥ 15% **e** conversão ≥ 15% **e** "mandaria no grupo" em ≥ 3 de 5 | Levar para outra cidade |
+| **Iterar** | qualquer métrica entre o piso e a meta | Mudar a tela ou a mensagem e testar de novo |
+| **Matar** | compartilhamento < 4% **ou** conversão < 5% | O compartilhamento não é o caminho |
+
+Três cuidados: [especulando]
+1. **O compartilhamento é a métrica que manda.** Sem ela, as outras não existem, então ela decide sozinha se o produto morre.
+2. **Amostra mínima:** abaixo de 30 sessões, o resultado é inconclusivo, não um fracasso.
+3. **Qualitativo como veto:** se as pessoas compartilham, mas acham que a oferta é real, isso é risco, não sucesso.
+
+Leitura recomendada: *Lean Analytics* (Croll e Yoskovitz), o capítulo sobre "a linha na areia", que é exatamente isso.
+
+Me diga com as suas palavras: se o compartilhamento der 20% e a conversão 3%, o que você decide, e por quê?
+
+## 19:56 — Fernando
+
+Pensando na meta: 2,5 → 5 mi meta de usuários ativos do Comer Fora até 2028. Qual seria o compartilhamento e conversão desejada?
+
+Sobre sua pergunta, ai o problema ta sendo talvez nas ofertas, se a conversão for baixa
+
+## 19:56 — Claude (coordenador)
+
+Sobre a oferta, concordo em parte. Compartilhamento alto com conversão baixa sugere que quem envia gosta da ideia, mas quem recebe não se convence. [especulando] Ainda assim, há outra explicação: a prévia do link no WhatsApp pode não despertar curiosidade. A pergunta do Forms "por que você não abriu?" separa as duas causas.
+
+Sobre a meta, vou fazer o cálculo reverso: quanto de compartilhamento e de conversão seria preciso para o BoraComerFora responder por 10%, 25% ou 50% dos +2,5 mi. Antecipo uma coisa: [especulando] no cenário base, o produto leva cerca de 173 mil pessoas por ano à explicação do Comer Fora. Isso é intenção, não usuário ativo. Então ele provavelmente é *uma* alavanca da meta, não a meta inteira.
