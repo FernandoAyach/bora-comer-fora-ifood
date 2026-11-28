@@ -53,7 +53,7 @@
 
 ## H3. Barreiras (P11)
 
-A P11 foi respondida por todos os 133 usuários (a pergunta ficou obrigatória, e "Nada me impediria" voltou como opção: 7 pessoas).
+A P11 foi respondida por todos os 133 usuários. A pergunta é obrigatória e tem a opção "Nada me impediria" (7 pessoas), então quem não tem barreira tem como dizer isso e não existe resposta em branco.
 
 **Pelo grupo (% que marcou pelo menos uma opção):**
 
@@ -93,7 +93,7 @@ Conhece 13,8% (IC 8,9% a 20,8%), mediana 7, Oferta 90,8% vs Confiança 15,4%. Na
 
 - **Amostra de conveniência:** 69% de Campo Grande e **64% com 18 a 24 anos**. É o retrato da rede do Fernando, e não "dos usuários do iFood".
 - **Intenção hipotética:** a P9 e a P12 medem o que as pessoas dizem que fariam depois de ler um texto favorável.
-- **P11 obrigatória:** força uma barreira mesmo em quem não tem nenhuma, o que infla todos os grupos por igual.
+- **Tamanho dos grupos da P11:** Oferta tem 4 opções e Confiança tem 2, o que favorece a Oferta na comparação por grupo. Por isso a H3 também foi comparada pela opção mais marcada de cada grupo (56% contra 14%), e o resultado se mantém.
 
 ## Perguntas em aberto (para interpretar com o Fernando)
 
@@ -109,3 +109,4 @@ Conhece 13,8% (IC 8,9% a 20,8%), mediana 7, Oferta 90,8% vs Confiança 15,4%. Na
 |---|---|---|---|
 | 1 | 27/11/2026 | Fernando + Claude | Análise das 143 respostas: H1, H2 (com top-2-box e o recorte de quem não conhecia), H3 pelos dois critérios, segmentos e limitações |
 | 2 | 27/11/2026 | Fernando + Claude | Leitura do Fernando sobre "desconto pequeno" (barreira hipotética). Inclui o histórico de versão |
+| 3 | 27/11/2026 | Fernando + Claude | Corrigida a limitação da P11: a pergunta tem "Nada me impediria", então não força barreira. Fica a ressalva sobre o tamanho dos grupos |
