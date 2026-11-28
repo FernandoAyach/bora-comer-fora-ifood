@@ -61,23 +61,28 @@ R1 a R5 estão nas palavras do Fernando. As observações marcadas como **sugest
 
 **R6 → premissa externa.** O resgate falha no caixa. O Reclame Aqui já mostra cupom que não valida e atendente que não conhece o fluxo. Nesse caso, o kit leva o cliente direto para a frustração.
 - *Fernando:* "R6 não é controlável da minha parte, é coisa do iFood."
+- **Confirmado pelo Fernando:** "Ok, R6 entra como premissa externa."
 - Fica registrado como **premissa externa**: a solução supõe que o resgate no caixa funcione. O Reclame Aqui é a evidência de que isso nem sempre acontece.
 
 **R7 (proposto pelo coordenador, pendente do ok do Fernando).** A medição sem integração mostra quantos leram o QR, mas não quantos resgataram o cupom. É um limite a admitir na banca.
 
 **R8. Canibalização.** Nas palavras do Fernando: "se o kit ta no restaurante, tem a possibilidade das pessoas que estão ali já serem clientes fidelizados. Então a próxima visita pouco importa"
 - *Sugestão do coordenador:* o R8 piora o R1, porque o dono perde margem com cliente fiel, e explicaria em parte por que só 20% divulgam hoje. Um contraexemplo: o cliente fiel do restaurante A não é cliente de B, C e D. Se o QR apresenta o Comer Fora como um *programa*, e não só como o cupom de A, o salão de A vira porta de entrada para a rede.
-- **Em aberto:** qual é o incentivo para o dono de A divulgar algo que manda o cliente dele para B?
+- **Confirmado pelo Fernando:** "R8 entra também e acredito que faz muito sentido, qual o sentido do dono, certo?"
+- **Em aberto:** qual é o incentivo para o dono de A divulgar algo que manda o cliente dele para B? Opções propostas pelo coordenador, ainda sem escolha:
+  1. **Reciprocidade da rede:** A divulga a rede, e os salões de B, C e D mandam clientes novos para A. Só funciona se muitos restaurantes aderirem (problema do ovo e da galinha).
+  2. **Horário vazio:** o QR divulga o desconto só para os horários ociosos de A. O cliente fiel é levado para quando A tem mesa sobrando, e a margem perdida vira ocupação. O coordenador acha que é a única que o Fernando controla e que transforma a canibalização em benefício. O contato do Fernando pode validar se tem horário vazio.
+  3. **Incentivo do iFood:** o restaurante que divulga ganha destaque no app ou paga menos taxa. Depende do iFood, então entra como recomendação, não como MVP.
 
 ### Criticidade
 
 - **Críticos: R2 e R1.**
   - R2: "Pra mim o mais crítico é o 2, que inviabiliza a nossa solução sabe." (Fernando)
   - R1: "Agora o R1 é crítico mesmo, precisa de algum incentivo." (Fernando, depois de o coordenador argumentar que um dono que esquece o kit dá no mesmo que um kit nunca impresso)
-- **Premissa externa: R6.** Depende do iFood e não é controlável pelo Fernando.
+- **Premissa externa: R6** (confirmado). Depende do iFood e não é controlável pelo Fernando.
 - **R3, R4 e R5:** otimização, na leitura do Fernando ("O restante é otimização").
 - **R7:** ainda pendente do ok do Fernando.
-- **R8:** sem classificação ainda; está ligado ao R1 pelo incentivo do dono.
+- **R8:** confirmado como risco; a criticidade ainda não foi definida. Está ligado ao R1 pelo incentivo do dono.
 
 ## Mitigações
 
@@ -92,3 +97,4 @@ Pendente.
 | 1 | 28/11/2026 | Fernando + Claude | Decisão registrada: Kit + QR, porquê, MVP sem integração, alternativas descartadas, riscos R1 a R5 (Fernando) e R6 e R7 (propostos). Mitigações pendentes |
 | 2 | 28/11/2026 | Fernando + Claude | Criticidade dos riscos: R2 crítico para o Fernando; coordenador contesta R1 e R6 (em discussão) |
 | 3 | 28/11/2026 | Fernando + Claude | R1 passa a crítico (precisa de incentivo); R6 vira premissa externa; novo R8 (canibalização) com a pergunta do incentivo do dono em aberto |
+| 4 | 28/11/2026 | Fernando + Claude | Fernando confirma R6 como premissa externa e R8 como risco; três opções de incentivo ao dono (rede, horário vazio, iFood) registradas, em aberto |

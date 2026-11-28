@@ -93,3 +93,19 @@ O ponto novo que você trouxe é forte e merece virar o R8, **canibalização**.
 Um contraexemplo: o cliente fiel do restaurante A não é cliente de B, C e D. Se o QR apresenta o Comer Fora como um *programa*, e não só como o cupom de A, o salão de A vira porta de entrada para a rede.
 
 Pergunta: nesse caso, qual é o incentivo para o dono de A divulgar algo que manda o cliente dele para B?
+
+## 09:17 — Fernando
+
+Ok, R6 entra como premissa externa. R8 entra também e acredito que faz muito sentido, qual o sentido do dono, certo?
+
+## 09:17 — Claude (coordenador)
+
+Certo, essa é a pergunta. Para um restaurante sozinho, o incentivo é fraco. [especulando] Vejo três saídas, cada uma com um custo:
+
+1. **Reciprocidade da rede:** A divulga a rede, e os salões de B, C e D mandam clientes novos para A. Só funciona se muitos restaurantes aderirem, o que é o problema do ovo e da galinha.
+2. **Horário vazio:** o QR divulga o desconto só para os horários ociosos de A. Assim o cliente fiel é levado para quando A tem mesa sobrando, e a margem perdida vira ocupação.
+3. **Incentivo do iFood:** o restaurante que divulga ganha destaque no app ou paga menos taxa. Depende do iFood, então entra como recomendação, não como MVP.
+
+[acho que sim] A 2 é a única que você controla e que transforma a canibalização em benefício para o dono. O seu contato pode validar isso: ele tem horário vazio?
+
+Pergunta: qual das três você defenderia para a banca, e por quê?
