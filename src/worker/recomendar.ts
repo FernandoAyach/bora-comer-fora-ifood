@@ -1,7 +1,7 @@
 import { OpenRouter } from "@openrouter/sdk";
 import * as z from "zod";
 import { COMPATIBILIDADES, type Entendimento, type Experiencia, type OfertaExibida, type PedidoDeRecomendacao, type Recomendacao } from "../shared/contrato";
-import { BAIRROS, CENTRO, bairroPorNome, distanciaEmMetros, type Coordenadas } from "../shared/lugar";
+import { BAIRROS, bairroPorNome, distanciaEmMetros, type Coordenadas } from "../shared/lugar";
 import CATALOGO from "./catalogo.json";
 import { abertoEm, agoraEmCampoGrande, dataHoraValida, economia, momentoDe, tamanhoDoGrupo, type Momento } from "./regras";
 
@@ -73,10 +73,10 @@ ${JSON.stringify(CATALOGO, (campo, valor: unknown) => (CAMPOS_FORA_DO_PROMPT.has
 
 export class FalhaDoLlm extends Error {}
 
-export async function recomendar({ pedido, origem = CENTRO }: PedidoDeRecomendacao, env: Env): Promise<Recomendacao> {
+export async function recomendar({ pedido, origem }: PedidoDeRecomendacao, env: Env): Promise<Recomendacao> {
   const agora = agoraEmCampoGrande();
   const diaDeHoje = DIAS_DA_SEMANA[momentoDe(agora).dia];
-  const saida = await perguntarAoLlm(`Agora: ${diaDeHoje}, ${agora}. Origem: perto de ${bairroMaisProximo(origem).nome}.\nPedido: ${pedido}`, env);
+  const saida = await perguntarAoLlm(`Agora: ${diaDeHoje}, ${agora}. Origem: ${origem ? `perto de ${bairroMaisProximo(origem).nome}` : "desconhecida"}.\nPedido: ${pedido}`, env);
 
   const dataHora = dataHoraValida(saida.entendimento.dataHora);
   const entendimento: Entendimento = { ...saida.entendimento, dataHora, quando: saida.entendimento.quando ?? "agora" };
@@ -90,7 +90,7 @@ export async function recomendar({ pedido, origem = CENTRO }: PedidoDeRecomendac
 }
 
 interface Contexto {
-  origem: Coordenadas;
+  origem: Coordenadas | undefined;
   momento: Momento;
   grupo: number;
 }
@@ -138,7 +138,7 @@ function validarExperiencias(sugeridas: SaidaDoLlm["experiencias"], contexto: Co
       bairro: restaurante.bairro,
       foto: restaurante.foto,
       precoPorPessoa: restaurante.precoPorPessoa,
-      distanciaEmMetros: Math.round(distanciaEmMetros(contexto.origem, restaurante)),
+      distanciaEmMetros: contexto.origem ? Math.round(distanciaEmMetros(contexto.origem, restaurante)) : null,
       oferta: exibirOferta(restaurante, contexto),
     });
   }

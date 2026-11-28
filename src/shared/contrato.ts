@@ -47,7 +47,8 @@ export interface Experiencia {
   porQueCombina: string;
   compatibilidade: Compatibilidade;
   precoPorPessoa: number;
-  distanciaEmMetros: number;
+  /** null quando não se sabe de onde a pessoa sai. */
+  distanciaEmMetros: number | null;
   oferta: OfertaExibida;
 }
 

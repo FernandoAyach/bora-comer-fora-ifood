@@ -54,7 +54,8 @@ function TelaDaExperiencia({ experiencia, posicao, total }: TelaDaExperienciaPro
           <strong>Por que combina:</strong> {porQueCombina}
         </p>
         <p className="tela-preco">
-          {reais(precoPorPessoa)} por pessoa · {distancia(distanciaEmMetros)}
+          {reais(precoPorPessoa)} por pessoa
+          {distanciaEmMetros !== null && ` · ${distancia(distanciaEmMetros)}`}
         </p>
         <Beneficio oferta={oferta} />
         <a className="como-chegar" href={rotaAPe(experiencia)} target="_blank" rel="noopener noreferrer">

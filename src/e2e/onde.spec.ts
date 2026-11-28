@@ -24,21 +24,13 @@ test("perto da faculdade, o onde é a UFMS e a distância é medida de lá", asy
 test.describe("de fora de Campo Grande", () => {
   test.use({ geolocation: { latitude: -23.55, longitude: -46.63 } });
 
-  test("o seletor aparece e as distâncias mudam com o bairro", async ({ page }) => {
+  test("o feed mostra o bairro do lugar, sem distância", async ({ page }) => {
     await page.goto("/");
     await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera");
     await page.getByRole("button", { name: "Bora!" }).click();
 
-    await expect(page.getByText(/não achei você em campo grande/i)).toBeVisible();
-    await page.getByLabel("Saindo de").selectOption("UFMS");
-    await page.getByRole("button", { name: "Bora!" }).click();
-    await expect(page.getByRole("article").first()).toContainText("4,7 km");
-
-    await page.reload();
-    await expect(page.getByLabel("Saindo de")).toHaveValue("UFMS");
-    await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera");
-    await page.getByLabel("Saindo de").selectOption("Centro");
-    await page.getByRole("button", { name: "Bora!" }).click();
-    await expect(page.getByRole("article").first()).toContainText("790 m");
+    const primeira = page.getByRole("article").first();
+    await expect(primeira).toContainText("Pastel do Japonês · Centro");
+    await expect(primeira.getByText(/por pessoa/)).toHaveText("R$ 25 por pessoa");
   });
 });

@@ -1,22 +1,11 @@
-import { CENTRO, RAIO_DE_CAMPO_GRANDE_M, bairroPorNome, distanciaEmMetros, type Coordenadas } from "../shared/lugar";
+import { CENTRO, RAIO_DE_CAMPO_GRANDE_M, distanciaEmMetros, type Coordenadas } from "../shared/lugar";
 
-const CHAVE_DO_BAIRRO = "bora:bairro";
 const OPCOES_DO_GPS: PositionOptions = { timeout: 8_000, maximumAge: 5 * 60_000 };
 
-export const bairroSalvo = () => localStorage.getItem(CHAVE_DO_BAIRRO);
-
-export function salvarBairro(nome: string | null) {
-  if (nome) localStorage.setItem(CHAVE_DO_BAIRRO, nome);
-  else localStorage.removeItem(CHAVE_DO_BAIRRO);
-}
-
-/** O bairro escolhido, ou o GPS se a pessoa estiver em Campo Grande. null pede o seletor de bairro. */
-export async function descobrirOrigem(nomeDoBairro: string | null): Promise<Coordenadas | null> {
-  const bairro = bairroPorNome(nomeDoBairro);
-  if (bairro) return { lat: bairro.lat, lng: bairro.lng };
-
-  const posicao = await lerGps().catch(() => null);
-  return posicao && distanciaEmMetros(posicao, CENTRO) <= RAIO_DE_CAMPO_GRANDE_M ? posicao : null;
+/** O GPS, se a pessoa permitir e estiver em Campo Grande. Sem ele, o feed mostra só o bairro de cada lugar. */
+export async function descobrirOrigem(): Promise<Coordenadas | undefined> {
+  const posicao = await lerGps().catch(() => undefined);
+  return posicao && distanciaEmMetros(posicao, CENTRO) <= RAIO_DE_CAMPO_GRANDE_M ? posicao : undefined;
 }
 
 function lerGps(): Promise<Coordenadas> {

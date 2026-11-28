@@ -41,7 +41,7 @@ async function lerPedido(request: Request): Promise<PedidoDeRecomendacao | null>
   return { pedido: limpo, origem: lerOrigem(corpo.origem) };
 }
 
-/** Origem inválida vira undefined, e a recomendação parte do Centro. */
+/** Origem ausente ou inválida vira undefined, e a recomendação sai sem distâncias. */
 function lerOrigem(origem: unknown): Coordenadas | undefined {
   const { lat, lng } = (origem ?? {}) as Partial<Record<keyof Coordenadas, unknown>>;
   const valida = typeof lat === "number" && typeof lng === "number" && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;

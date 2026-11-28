@@ -11,9 +11,7 @@ export function MomentosEmLinha({ aoEscolher }: { aoEscolher: (pedido: string) =
           <li key={momento.rotulo}>
             <button type="button" className="momento" onClick={() => aoEscolher(momento.pedido)}>
               <img src={momento.foto} alt="" width={480} height={600} />
-              <span className="momento-rotulo">
-                <span aria-hidden="true">{momento.emoji}</span> {momento.rotulo}
-              </span>
+              <span className="momento-rotulo">{momento.rotulo}</span>
             </button>
           </li>
         ))}

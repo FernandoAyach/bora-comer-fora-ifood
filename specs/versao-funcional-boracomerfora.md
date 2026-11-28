@@ -9,7 +9,7 @@
 | Ferramenta | Claude Code |
 | Autor | Fernando Ayach |
 | Data | 28/11/2026 |
-| Versão | 4 |
+| Versão | 5 |
 
 ## Prompt original
 
@@ -33,7 +33,7 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 | P4 | Como o convite chega ao WhatsApp? | Compartilhamento nativo (Web Share API). No desktop, wa.me e "copiar link". Prévia do link (Open Graph) com título e foto |
 | P5 | As três métricas da visão são medidas? | Sim, com contadores próprios e anônimos e uma página /metricas |
 | P6 | O que "Seguir para o Comer Fora" faz? | Tela com a oferta, as regras e um passo a passo do resgate, e um botão que abre o iFood. O clique conta como métrica |
-| P7 | Como saber onde a pessoa está? | GPS do navegador. Se a pessoa negar ou estiver fora de Campo Grande, ela escolhe um bairro numa lista. O LLM também entende "perto da faculdade" |
+| P7 | Como saber onde a pessoa está? | GPS do navegador. Se a pessoa negar ou estiver fora de Campo Grande, ela escolhe um bairro numa lista. O LLM também entende "perto da faculdade". **Revista na v5:** sem seletor de bairro. Sem GPS, o feed só mostra o bairro de cada lugar, sem distância |
 | P8 | E o mapa? | Sem mapa embutido. Um botão "Como chegar" abre a rota a pé no app de mapas |
 | P9 | Oportunidades das jornadas (parte 1) | **Economia em reais** e **funcionamento e datas**. Entram. Custo total da saída e corrigir o "Entendi assim" ficam de fora |
 | P10 | Oportunidades das jornadas (parte 2) | **Guardar curtidas sem login** entra. "Já conheço", tags práticas e tempo a pé no topo ficam de fora |
@@ -118,7 +118,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 
 **Localização**
 12. Como qualquer pessoa, eu quero que o sistema use a minha localização, se eu permitir, para que a distância seja real.
-13. Como pessoa que negou o GPS ou está fora de Campo Grande, eu quero escolher um bairro numa lista, para que eu ainda receba distâncias que façam sentido.
+13. Como pessoa que negou o GPS ou está fora de Campo Grande, eu quero ver o bairro de cada lugar, para que eu ainda saiba onde ele fica.
 
 **Feed**
 14. Como qualquer pessoa, eu quero rolar as experiências uma por tela, em tela cheia, para que descobrir seja leve como no Instagram e no TikTok.
@@ -227,7 +227,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
   - foto e crédito.
 - **Dados simulados:** oferta, preço, horário e narrativas são simulados. Uma faixa fixa em todas as telas avisa: "Dados simulados: ofertas e preços não são reais". O mesmo aviso vai na descrição da prévia Open Graph (P19).
 - **Fotos:** uma por restaurante, com licença livre (Wikimedia Commons ou Unsplash), só comida e ambiente, sem pessoas identificáveis. Convertidas para WebP, servidas pelo Worker, com um arquivo de créditos ao lado. As 9 fotos do protótipo são reaproveitadas.
-- **Bairros de referência:** uma lista de bairros e pontos de Campo Grande com coordenadas, como Centro, UFMS, Afonso Pena, Chácara Cachoeira e Rui Barbosa. Ela é a única fonte para o seletor de bairro (P7) e para o "onde" do LLM (DRY).
+- **Bairros de referência:** uma lista de bairros e pontos de Campo Grande com coordenadas, como Centro, UFMS, Afonso Pena, Chácara Cachoeira e Rui Barbosa. Ela é a única fonte para o "onde" do LLM e para o bairro mais próximo da origem (DRY).
 
 ### Regras de negócio determinísticas
 
@@ -259,7 +259,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 
   Usar rotas permite que o link do convite e o botão voltar do navegador funcionem.
 - **Voz (P11):** Web Speech API em pt-BR. Quando a fala termina, o texto vai para o campo e a busca roda sozinha. Sem suporte, o botão não aparece.
-- **Localização (P7):** o GPS é pedido ao tocar em buscar, e não ao abrir a página. Se a pessoa negar, se der erro ou se a posição estiver a mais de 30 km do centro de Campo Grande, aparece o seletor de bairro. A escolha fica salva no navegador. Se o pedido citar um lugar ("perto da faculdade"), o "onde" do LLM vale mais que o GPS.
+- **Localização (P7, revista na v5):** o GPS é pedido ao tocar em buscar, e não ao abrir a página. Se a pessoa negar, se der erro ou se a posição estiver a mais de 30 km do centro de Campo Grande, a busca segue sem origem: o feed mostra o bairro de cada lugar e nenhuma distância. Se o pedido citar um lugar ("perto da faculdade"), o "onde" do LLM vale mais que o GPS e as distâncias são medidas de lá.
 - **Como chegar (P8):** um link universal do Google Maps com o destino e o modo a pé, que abre o app de mapas instalado.
 - **Compartilhar (P4):** a folha nativa de compartilhar quando existir. Caso contrário, um botão wa.me com o texto pronto e um botão "copiar link".
 - **Prévia Open Graph:** ao servir a página de um convite, o Worker injeta título, descrição (plano e aviso de dados simulados) e a foto da primeira opção no HTML, sem renderizar o React no servidor.
@@ -353,12 +353,12 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 - **Objetivo:** distâncias reais a partir da pessoa e rota a pé.
 - **Inclui:**
   - o GPS no momento da busca;
-  - o seletor de bairro (por negação, erro ou posição fora de Campo Grande), salvo no navegador;
+  - sem GPS (negação, erro ou posição fora de Campo Grande), o feed mostra só o bairro de cada lugar;
   - o "onde" interpretado ("perto da faculdade" vira UFMS) com prioridade sobre o GPS;
   - a distância por haversine em cada tela;
   - o botão "Como chegar".
 - **Aceite:**
-  - testando de fora de Campo Grande, o seletor aparece e as distâncias mudam com o bairro;
+  - testando de fora de Campo Grande, o feed aparece com o bairro de cada lugar e sem distância;
   - "perto da faculdade" mostra no "Entendi assim" o onde = UFMS e distâncias medidas de lá;
   - "Como chegar" abre a rota a pé.
 
@@ -496,3 +496,4 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 | 2 | 28/11/2026 | Fernando + Claude | P22 revista: o deploy passa do GitHub Actions para o Workers Builds, ligado pelo Fernando no painel da Cloudflare. O Actions só testa, e o check `verificar` vira obrigatório para o merge |
 | 3 | 28/11/2026 | Fernando + Claude | Sem PR por issue: cada issue vai direto para a main e o Fernando avalia na conversa. Saem o preview por PR e a proteção da main |
 | 4 | 28/11/2026 | Fernando + Claude | P12 revista: sai "Noite na cidade" e entra a identidade "Baralho", escolhida entre 5 variantes de protótipo (branch `prototipo/identidade-visual`) |
+| 5 | 28/11/2026 | Fernando + Claude | P7 revista: sai o seletor de bairro. Sem GPS, o feed mostra o bairro de cada lugar, sem distância |

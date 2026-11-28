@@ -108,9 +108,6 @@ function CartaDoTopo({ momento, convidarArrasto, aoTrocar, aoEscolher }: CartaDo
       whileTap={{ scale: 0.98 }}
     >
       <img src={momento.foto} alt="" width={480} height={600} draggable={false} />
-      <span className="carta-emoji" aria-hidden="true">
-        {momento.emoji}
-      </span>
       <strong className="carta-rotulo">{momento.rotulo}</strong>
       <small className="carta-pedido">{momento.pedido}</small>
     </motion.button>

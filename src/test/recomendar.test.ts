@@ -36,6 +36,7 @@ async function experienciaRecomendada(pedido: string, id: string) {
   return experiencias.find((experiencia) => experiencia.id === id)!;
 }
 
+const CENTRO = { lat: -20.4636, lng: -54.6155 };
 const TIJUCA = { lat: -20.498, lng: -54.645 };
 
 describe("recomendar", () => {
@@ -130,7 +131,7 @@ describe("economia", () => {
 
 describe("onde", () => {
   it("mede a distância a partir da origem enviada", async () => {
-    const doCentro = await experienciaRecomendada("galera", "pastel-do-japones");
+    const doCentro = (await recomendacao({ pedido: "galera", origem: CENTRO })).experiencias[0]!;
     const daTijuca = (await recomendacao({ pedido: "galera", origem: TIJUCA })).experiencias[0]!;
 
     expect(doCentro.distanciaEmMetros).toBeLessThan(1_000);
@@ -145,9 +146,9 @@ describe("onde", () => {
     expect(experiencias[0]!.distanciaEmMetros).toBeLessThan(5_000);
   });
 
-  it("ignora origem inválida e parte do Centro", async () => {
-    const { experiencias } = await recomendacao({ pedido: "galera", origem: { lat: "x", lng: 999 } });
+  it.each([undefined, { lat: "x", lng: 999 }])("sem origem válida (%j), não há distância", async (origem) => {
+    const { experiencias } = await recomendacao({ pedido: "galera", origem });
 
-    expect(experiencias[0]!.distanciaEmMetros).toBeLessThan(1_000);
+    expect(experiencias[0]!.distanciaEmMetros).toBeNull();
   });
 });

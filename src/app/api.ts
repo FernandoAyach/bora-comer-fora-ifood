@@ -7,7 +7,7 @@ export class FalhaNaBusca extends Error {
   }
 }
 
-export async function buscarRecomendacao(pedido: string, origem: Coordenadas): Promise<Recomendacao> {
+export async function buscarRecomendacao(pedido: string, origem: Coordenadas | undefined): Promise<Recomendacao> {
   const corpo: PedidoDeRecomendacao = { pedido, origem };
   const resposta = await fetch("/api/recomendar", {
     method: "POST",

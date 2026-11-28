@@ -1,4 +1,4 @@
-import { useRef, type FormEvent, type ReactNode } from "react";
+import { useRef, type FormEvent } from "react";
 import { TAMANHO_MAXIMO_PEDIDO } from "../shared/contrato";
 import { Baralho } from "./Baralho";
 import { MomentosEmLinha } from "./MomentosEmLinha";
@@ -10,13 +10,11 @@ interface EntradaProps {
   aoMudarPedido: (pedido: string) => void;
   aoBuscar: (pedido: string) => void;
   situacao: { buscando: boolean; erro?: string };
-  /** Logo abaixo do campo, como o seletor de bairro. */
-  children?: ReactNode;
 }
 
 const limitar = (texto: string) => texto.slice(0, TAMANHO_MAXIMO_PEDIDO);
 
-export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao, children }: EntradaProps) {
+export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaProps) {
   const formulario = useRef<HTMLFormElement>(null);
   const telaGrande = useTelaGrande();
   const voz = useVoz({
@@ -85,7 +83,6 @@ export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao, children }:
           {situacao.buscando ? "Buscando…" : "Bora!"}
         </button>
       </form>
-      {children}
 
       {telaGrande ? <MomentosEmLinha aoEscolher={escolherMomento} /> : <Baralho aoEscolher={escolherMomento} />}
     </section>

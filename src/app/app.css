@@ -76,7 +76,7 @@ button {
 
 .pedido {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: var(--espaco-3);
   padding: var(--espaco-4);
@@ -134,6 +134,11 @@ button {
   font-weight: 700;
 }
 
+/* No celular, o Bora! ocupa a última linha do campo, abaixo da nota e do microfone. */
+.pedido .botao-principal {
+  grid-column: 1 / -1;
+}
+
 .botao-principal:disabled {
   opacity: 0.35;
   cursor: not-allowed;
@@ -178,24 +183,6 @@ button {
   }
 }
 
-.seletor-bairro {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-3);
-  color: var(--cor-texto-suave);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.seletor-bairro select {
-  padding: var(--espaco-2) var(--espaco-3);
-  border: 1.5px solid var(--cor-borda);
-  border-radius: var(--raio-pilula);
-  background: var(--cor-superficie);
-  color: var(--cor-texto);
-  font: inherit;
-  font-size: max(16px, 1rem); /* abaixo de 16px o iOS dá zoom no foco */
-}
 
 .baralho-topo {
   display: flex;
@@ -265,10 +252,6 @@ button {
 .carta > :not(img) {
   position: relative;
   z-index: 1;
-}
-
-.carta-emoji {
-  font-size: 2.25rem;
 }
 
 .carta-rotulo {
