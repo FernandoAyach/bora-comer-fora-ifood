@@ -301,3 +301,61 @@ Os três funcionam melhor em papéis diferentes, e não como três soluções. [
 Um contraexemplo para o 2: sem integração, você não tem como saber se o amigo fez o check-in. O que a sua demo mostraria de verdade: o fluxo simulado, ou só os compartilhamentos medidos?
 
 Me explique com as suas palavras por que o BoraComerFora ataca a causa raiz, e não só um sintoma.
+
+## 10:41 — Fernando
+
+Crie uma planilha no google pra mim com esse formato, para eu mapear a jornada do usuário
+
+## 10:41 — Claude (coordenador)
+
+Vou montar a planilha de jornada nesse formato, como modelo para você preencher.
+
+## 10:42 — Claude (coordenador)
+
+A planilha de jornada está pronta no seu Drive. Ela já vem com as três fases de exemplo, a linha de experiência com emoji colorido e as abas de instruções e histórico. Antes de preencher, decida de quem é a jornada: do cliente que ainda não conhece o Comer Fora, ou do amigo indicado pelo BoraComerFora? A fase de descoberta muda bastante entre as duas.
+
+_(anexo: [Jornada do usuário – iFood Comer Fora](https://docs.google.com/spreadsheets/d/1PElAftjNkCfkxEwqXLAlU5oQhSK_WDZETuMnBzpDJAY/edit))_
+
+## 13:41 — Fernando
+
+gostei desta proposta do GPT:
+
+Produto 1 — BoraComerFora: seu próximo rolê
+
+Minha aposta principal
+Universitária · Casal · Caçador de 2 por 1
+
+[Brasilia em Dobro](https://images.openai.com/static-rsc-4/OwzXUyoomu6XZX37seQbHv8SffNHBvUnnlnEaEHylGDVloaflo978xtGdLTcxZhLm52zAT66aA0XHI3v7TLB7K8dz2MrIj6Xo5ecm_oZuvLxc9RJdom8l390QsqXjfhWVP4IL0Tjuz2NnjFOPH8wwiVXJzYIc7hFMt0o-nx0n-Y?purpose=inline)
+[brasiliaemdobro.com.br](https://www.brasiliaemdobro.com.br/lp-v4?utm_source=chatgpt.com)
+Proposta: uma página compartilhável para descobrir lugares para comer fora, com ofertas reais do Comer Fora.
+Em vez de começar pelo restaurante, começa pela intenção da pessoa.
+Exemplos de entradas:
+
+* Quero gastar até R$ 40.
+* Quero sair com meus amigos.
+* Quero um jantar romântico.
+* Quero conhecer um lugar novo.
+* Quero aproveitar uma promoção hoje.
+
+Como funcionaria:
+
+1. Pessoa acessa o link.
+2. Escolhe o tipo de experiência ou orçamento.
+3. Visualiza restaurantes próximos com fotos, preços e benefícios.
+4. Enxerga quanto economiza em reais.
+5. Clica para aproveitar e é direcionada ao fluxo do iFood.
+
+O diferencial: a página é compartilhável. Uma pessoa pode mandar no grupo: "Olha esses lugares que encontrei para hoje".
+O produto transforma o Comer Fora em algo que as pessoas recomendam umas às outras, em vez de uma funcionalidade que precisam lembrar de procurar.
+
+## 13:42 — Claude (coordenador)
+
+Tem força: ataca a H1 fora do app e conversa com a sua amostra, em que 64% têm de 18 a 24 anos. Mas antes de fechar, três furos:
+
+1. **O app já filtra por intenção.** [certeza, pelo post de 26/11] Ele tem filtros por ocasião, como "romântico", "ao ar livre" e "pra brindar". O seu diferencial é só a página ficar *fora* do app e ser compartilhável. Sustente isso, não a busca por intenção.
+2. **De onde vêm as "ofertas reais"?** Sem integração, alguém mantém a lista à mão. Para a demo, uma curadoria de 10 a 15 restaurantes de Campo Grande resolve. Para escalar, depende do iFood, e você precisa admitir isso para a banca. [acho que sim]
+3. **Isso ainda é o BoraComerFora?** A ideia original premiava quem convida quando o amigo fazia check-in. Essa versão não tem incentivo para compartilhar. Por que alguém mandaria esse link no grupo, e não o do iFood?
+
+[especulando] Juntar as duas resolve o item 3: a página compartilhável mais selos extras para quem traz o amigo.
+
+Me explique com as suas palavras: o que essa página faz que o CG em Dobro já não faz?
