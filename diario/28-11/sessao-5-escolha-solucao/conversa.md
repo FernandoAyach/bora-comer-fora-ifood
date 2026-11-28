@@ -397,3 +397,24 @@ A decisão pelo BoraComerFora está documentada e commitada, e o diário de hoje
 ## 13:46 — Fernando
 
 ok
+
+## 13:54 — Fernando
+
+faça uma visão do produto provisoria do BoraComerFora, seguindo o template da visão de produto da Lean Inception
+
+## 13:54 — Claude (coordenador)
+
+**Visão de produto (provisória), no template da Lean Inception:**
+
+> **Para** jovens de 18 a 24 anos que usam o iFood e gostam de sair com amigos,
+> **cujo problema é** não saber que o Comer Fora existe nem onde há oferta boa para o rolê de hoje,
+> **o BoraComerFora é uma** página compartilhável de descoberta de restaurantes
+> **que** parte da intenção (orçamento, ocasião, turma), mostra quanto se economiza em reais e leva direto ao iFood.
+> **Diferentemente do** app do iFood, onde o Comer Fora fica escondido em "Ver mais", e do CG em Dobro, que é pago,
+> **o nosso produto** circula nos grupos de amigos e dá selo na cartela do restaurante a quem leva um amigo novo.
+
+Dois pontos fracos para você revisar:
+- **O público-alvo vem da sua amostra**, que tem 64% de pessoas de 18 a 24 anos. [certeza, pelo survey] Isso é conveniência ou é escolha? A banca vai perguntar.
+- **"Circula nos grupos" ainda é hipótese.** [especulando] Ninguém testou se as pessoas compartilham esse link.
+
+Em uma frase: qual linha você mudaria, e por quê? Depois disso, eu salvo a versão no projeto.
