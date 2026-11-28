@@ -1,0 +1,53 @@
+import { useEffect, useState } from "react";
+import type { Metricas } from "../shared/contrato";
+import { lerMetricas } from "./api";
+
+const porcentagem = (taxa: number | null) => (taxa === null ? "—" : taxa.toLocaleString("pt-BR", { style: "percent", maximumFractionDigits: 0 }));
+
+export function PaginaDeMetricas() {
+  const [metricas, setMetricas] = useState<Metricas | null>(null);
+  const [falhou, setFalhou] = useState(false);
+
+  useEffect(() => {
+    lerMetricas()
+      .then(setMetricas)
+      .catch(() => setFalhou(true));
+  }, []);
+
+  return (
+    <main className="app pagina-metricas" aria-busy={!metricas && !falhou}>
+      <h1 className="titulo">Métricas</h1>
+      {falhou && <p className="nota">Não consegui carregar as métricas.</p>}
+      {metricas && (
+        <dl className="metricas">
+          <Metrica
+            nome="Taxa de compartilhamento"
+            valor={porcentagem(metricas.compartilhamento.taxa)}
+            detalhe={`${metricas.compartilhamento.sessoesQueCompartilharam} de ${metricas.compartilhamento.sessoesComFeed} sessões que receberam um feed compartilharam um convite`}
+          />
+          <Metrica
+            nome="Conversão do link compartilhado"
+            valor={porcentagem(metricas.conversao.taxa)}
+            detalhe={`${metricas.conversao.convidadosQueSeguiram} de ${metricas.conversao.convidadosQueAbriram} convidados que abriram um convite seguiram para o Comer Fora`}
+          />
+          <Metrica
+            nome="Aberturas do Comer Fora"
+            valor={String(metricas.comerFora.total)}
+            detalhe={`${metricas.comerFora.doFeed} vindas do feed · ${metricas.comerFora.doConvite} vindas de convites`}
+          />
+        </dl>
+      )}
+      <p className="metricas-nota">Contagens anônimas, sem IP nem texto do pedido. Os testes no link de desenvolvimento também contam.</p>
+    </main>
+  );
+}
+
+function Metrica({ nome, valor, detalhe }: { nome: string; valor: string; detalhe: string }) {
+  return (
+    <div className="metrica">
+      <dt>{nome}</dt>
+      <dd className="metrica-valor">{valor}</dd>
+      <dd className="metrica-detalhe">{detalhe}</dd>
+    </div>
+  );
+}

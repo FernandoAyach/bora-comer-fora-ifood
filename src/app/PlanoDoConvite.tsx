@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { Entendimento, Experiencia, Plano } from "../shared/contrato";
 import { descreverPlano, tamanhoDoGrupo } from "../shared/plano";
 import { criarConvite } from "./api";
+import { lembrarConviteCriado, registrar } from "./eventos";
 import { Modal } from "./Modal";
 
 const MEIA_HORA = 30;
@@ -21,7 +22,7 @@ export function planoSugerido(entendimento: Entendimento, agora = new Date()): P
 
 const textosDoLlm = ({ id, titulo, narrativa, porQueCombina, compatibilidade }: Experiencia) => ({ id, titulo, narrativa, porQueCombina, compatibilidade });
 
-type Situacao = { fase: "editando" | "criando" | "erro" } | { fase: "pronto"; link: string };
+type Situacao = { fase: "editando" | "criando" | "erro" } | { fase: "pronto"; id: string };
 
 interface PlanoDoConviteProps {
   escolhidas: Experiencia[];
@@ -39,7 +40,8 @@ export function PlanoDoConvite({ escolhidas, entendimento, aoFechar }: PlanoDoCo
     setSituacao({ fase: "criando" });
     try {
       const { id } = await criarConvite({ plano, opcoes: escolhidas.map(textosDoLlm) });
-      setSituacao({ fase: "pronto", link: `${location.origin}/c/${id}` });
+      lembrarConviteCriado(id);
+      setSituacao({ fase: "pronto", id });
     } catch {
       setSituacao({ fase: "erro" });
     }
@@ -48,7 +50,7 @@ export function PlanoDoConvite({ escolhidas, entendimento, aoFechar }: PlanoDoCo
   if (situacao.fase === "pronto") {
     return (
       <Modal titulo="Convite pronto" aoFechar={aoFechar}>
-        <EnviarConvite link={situacao.link} plano={plano} />
+        <EnviarConvite id={situacao.id} plano={plano} />
       </Modal>
     );
   }
@@ -88,12 +90,20 @@ export function PlanoDoConvite({ escolhidas, entendimento, aoFechar }: PlanoDoCo
   );
 }
 
-function EnviarConvite({ link, plano }: { link: string; plano: Plano }) {
+function EnviarConvite({ id, plano }: { id: string; plano: Plano }) {
   const [copiado, setCopiado] = useState(false);
+  const link = `${location.origin}/c/${id}`;
   const texto = `Bora comer fora? ${descreverPlano(plano)}. Vê as opções e decide comigo:`;
+  const compartilhou = () => registrar("convite_compartilhado", { convite: id });
+
+  async function compartilhar() {
+    await navigator.share({ title: "Bora comer fora?", text: texto, url: link });
+    compartilhou();
+  }
 
   async function copiar() {
     await navigator.clipboard.writeText(link);
+    compartilhou();
     setCopiado(true);
   }
 
@@ -102,11 +112,11 @@ function EnviarConvite({ link, plano }: { link: string; plano: Plano }) {
       <p className="enviar-texto">Manda para o grupo. Quem abrir vê o plano e as opções, sem login.</p>
       <output className="enviar-link">{link}</output>
       {"share" in navigator ? (
-        <button type="button" className="botao-principal" onClick={() => navigator.share({ title: "Bora comer fora?", text: texto, url: link }).catch(() => {})}>
+        <button type="button" className="botao-principal" onClick={() => compartilhar().catch(() => {})}>
           Enviar convite
         </button>
       ) : (
-        <a className="botao-principal" href={`https://wa.me/?text=${encodeURIComponent(`${texto} ${link}`)}`} target="_blank" rel="noopener noreferrer">
+        <a className="botao-principal" href={`https://wa.me/?text=${encodeURIComponent(`${texto} ${link}`)}`} target="_blank" rel="noopener noreferrer" onClick={compartilhou}>
           Mandar no WhatsApp
         </a>
       )}

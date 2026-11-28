@@ -1,6 +1,7 @@
 import { TAMANHO_MAXIMO_PEDIDO, type CodigoDeErro, type PedidoDeRecomendacao } from "../shared/contrato";
 import type { Coordenadas } from "../shared/lugar";
 import { criarConvite, lerConvite, paginaDoConvite } from "./convites";
+import { lerMetricas, registrarEvento } from "./metricas";
 import { FalhaDoLlm, recomendar } from "./recomendar";
 
 const erro = (codigo: CodigoDeErro, status: number) => Response.json({ erro: codigo }, { status });
@@ -13,6 +14,8 @@ export default {
     if (pathname === "/api/saude") return Response.json({ status: "ok" });
     if (pathname === "/api/recomendar" && request.method === "POST") return rotaRecomendar(request, env);
     if (pathname === "/api/convites" && request.method === "POST") return rotaCriarConvite(request, env);
+    if (pathname === "/api/eventos" && request.method === "POST") return rotaRegistrarEvento(request, env);
+    if (pathname === "/api/metricas") return Response.json(await lerMetricas(env));
     if (idDoConvite && pathname.startsWith("/api/")) return rotaLerConvite(idDoConvite, env);
     if (idDoConvite) return paginaDoConvite(idDoConvite, request, env);
 
@@ -40,6 +43,11 @@ async function rotaRecomendar(request: Request, env: Env): Promise<Response> {
 async function rotaCriarConvite(request: Request, env: Env): Promise<Response> {
   const id = await criarConvite(await request.json().catch(() => null), env);
   return id ? Response.json({ id }, { status: 201 }) : erro("convite_invalido", 400);
+}
+
+async function rotaRegistrarEvento(request: Request, env: Env): Promise<Response> {
+  const valido = await registrarEvento(await request.json().catch(() => null), env);
+  return valido ? new Response(null, { status: 204 }) : erro("evento_invalido", 400);
 }
 
 async function rotaLerConvite(id: string, env: Env): Promise<Response> {

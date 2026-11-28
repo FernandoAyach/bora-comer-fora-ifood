@@ -11,6 +11,8 @@
   },
   // Sem id: o wrangler cria o namespace no primeiro deploy (provisionamento automático).
   "kv_namespaces": [{ "binding": "CONVITES" }],
+  // Eventos das métricas. Sem id: criado no primeiro deploy, como o KV.
+  "d1_databases": [{ "binding": "EVENTOS", "database_name": "bora-comer-fora-eventos" }],
   "vars": {
     "OPENROUTER_MODEL": "anthropic/claude-haiku-5.5",
     "OPENROUTER_BASE_URL": "https://openrouter.ai/api/v1"
@@ -25,6 +27,7 @@
     "e2e": {
       "vars": { "OPENROUTER_MODEL": "fake", "OPENROUTER_BASE_URL": "http://localhost:4174/api/v1" },
       "kv_namespaces": [{ "binding": "CONVITES" }],
+      "d1_databases": [{ "binding": "EVENTOS", "database_name": "bora-comer-fora-eventos" }],
       "ratelimits": [{ "name": "LIMITE_BUSCA", "namespace_id": "1001", "simple": { "limit": 1000, "period": 60 } }]
     }
   }

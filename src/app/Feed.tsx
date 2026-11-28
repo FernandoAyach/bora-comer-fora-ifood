@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CURTIDAS_PARA_CONVIDAR, type Experiencia, type Recomendacao } from "../shared/contrato";
 import { ComerFora } from "./ComerFora";
 import { EntendiAssim } from "./EntendiAssim";
+import { registrar } from "./eventos";
 import { PlanoDoConvite } from "./PlanoDoConvite";
 import { TelaDaExperiencia } from "./TelaDaExperiencia";
 
@@ -23,6 +24,11 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
   const [planejando, setPlanejando] = useState(false);
   const lotado = curtidas.length >= CURTIDAS_PARA_CONVIDAR.maximo;
 
+  function abrirComerFora(experiencia: Experiencia) {
+    registrar("comer_fora_clicado");
+    setComerFora(experiencia);
+  }
+
   const alternarCurtida = (id: string) =>
     setCurtidas((atuais) => (atuais.includes(id) ? atuais.filter((curtida) => curtida !== id) : [...atuais, id].slice(0, CURTIDAS_PARA_CONVIDAR.maximo)));
 
@@ -40,7 +46,7 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
               acoes={
                 <>
                   <BotaoCurtir curtida={curtida} bloqueado={lotado && !curtida} aoAlternar={() => alternarCurtida(experiencia.id)} />
-                  <button type="button" className="acao" onClick={() => setComerFora(experiencia)}>
+                  <button type="button" className="acao" onClick={() => abrirComerFora(experiencia)}>
                     Comer Fora
                   </button>
                 </>
@@ -51,9 +57,9 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
         <TelaFinal mais={mais} aoRecomecar={aoRecomecar} />
       </main>
 
-      {curtidas.length > 0 && (
-        <button type="button" className="convidar" disabled={curtidas.length < CURTIDAS_PARA_CONVIDAR.minimo} onClick={() => setPlanejando(true)}>
-          {curtidas.length < CURTIDAS_PARA_CONVIDAR.minimo ? "Curta mais 1 para convidar" : `Convidar para o rolê (${curtidas.length})`}
+      {curtidas.length >= CURTIDAS_PARA_CONVIDAR.minimo && (
+        <button type="button" className="convidar" onClick={() => setPlanejando(true)}>
+          Convidar para o rolê ({curtidas.length})
         </button>
       )}
       {planejando && (

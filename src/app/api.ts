@@ -1,4 +1,4 @@
-import type { CodigoDeErro, Convite, ConviteCriado, ErroDaApi, PedidoDeConvite, PedidoDeRecomendacao, Recomendacao } from "../shared/contrato";
+import type { CodigoDeErro, Convite, ConviteCriado, ErroDaApi, Metricas, PedidoDeConvite, PedidoDeRecomendacao, Recomendacao } from "../shared/contrato";
 
 export class FalhaNaBusca extends Error {
   constructor(readonly codigo: CodigoDeErro | "rede") {
@@ -21,4 +21,5 @@ async function chamarApi<T>(caminho: string, corpo?: unknown): Promise<T> {
 
 export const buscarRecomendacao = (pedido: PedidoDeRecomendacao) => chamarApi<Recomendacao>("/api/recomendar", pedido);
 export const criarConvite = (pedido: PedidoDeConvite) => chamarApi<ConviteCriado>("/api/convites", pedido);
+export const lerMetricas = () => chamarApi<Metricas>("/api/metricas");
 export const lerConvite = (id: string) => chamarApi<Convite>(`/api/convites/${encodeURIComponent(id)}`);

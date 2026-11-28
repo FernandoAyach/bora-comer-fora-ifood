@@ -3,6 +3,7 @@ import type { Convite, Experiencia } from "../shared/contrato";
 import { descreverPlano } from "../shared/plano";
 import { FalhaNaBusca, lerConvite } from "./api";
 import { ComerFora } from "./ComerFora";
+import { criouOConvite, registrar } from "./eventos";
 import { TelaDaExperiencia } from "./TelaDaExperiencia";
 
 type Estado = { fase: "carregando" | "inexistente" | "erro" } | { fase: "pronto"; convite: Convite };
@@ -13,7 +14,10 @@ export function ConviteAberto({ id }: { id: string }) {
 
   useEffect(() => {
     lerConvite(id)
-      .then((convite) => setEstado({ fase: "pronto", convite }))
+      .then((convite) => {
+        setEstado({ fase: "pronto", convite });
+        registrar("convite_aberto", { convite: id, criador: criouOConvite(id) });
+      })
       .catch((falha) => setEstado({ fase: falha instanceof FalhaNaBusca && falha.codigo === "convite_inexistente" ? "inexistente" : "erro" }));
   }, [id]);
 
@@ -28,7 +32,9 @@ export function ConviteAberto({ id }: { id: string }) {
           <h1 className="capa-titulo">Bora comer fora?</h1>
           <p className="capa-plano">{descreverPlano(plano)}</p>
           <p className="capa-texto">
-            {experiencias.length} opções para escolher juntos. Role para ver e combinem na conversa do grupo.
+            {experiencias.length === 1
+              ? "Uma opção para conferir. Role para ver e combinem na conversa."
+              : `${experiencias.length} opções para escolher juntos. Role para ver e combinem na conversa do grupo.`}
           </p>
         </section>
         {experiencias.map((experiencia, atual) => (
@@ -37,7 +43,10 @@ export function ConviteAberto({ id }: { id: string }) {
             experiencia={experiencia}
             posicao={{ atual, total: experiencias.length }}
             acoes={
-              <button type="button" className="acao" onClick={() => setComerFora(experiencia)}>
+              <button type="button" className="acao" onClick={() => {
+                  registrar("comer_fora_clicado", { convite: id, criador: criouOConvite(id) });
+                  setComerFora(experiencia);
+                }}>
                 Comer Fora
               </button>
             }

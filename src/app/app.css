@@ -597,11 +597,6 @@ button {
   padding-bottom: calc(var(--espaco-8) + 56px + env(safe-area-inset-bottom));
 }
 
-.convidar:disabled {
-  background: var(--cor-superficie);
-  cursor: not-allowed;
-}
-
 /* Telas sem foto do feed: capa do convite e fim do feed. */
 .tela-fim,
 .tela-capa {
@@ -729,6 +724,54 @@ button {
 .aviso-convite {
   display: grid;
   gap: var(--espaco-4);
+}
+
+/* /metricas: três números grandes com os totais por trás. */
+.pagina-metricas {
+  display: grid;
+  gap: var(--espaco-6);
+}
+
+.metricas {
+  display: grid;
+  gap: var(--espaco-4);
+  margin: 0;
+}
+
+.metrica {
+  display: grid;
+  gap: var(--espaco-1);
+  padding: var(--espaco-5);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+}
+
+.metrica dt {
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.metrica dd {
+  margin: 0;
+}
+
+.metrica-valor {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metrica-detalhe,
+.metricas-nota {
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.metricas-nota {
+  margin: 0;
 }
 
 /* Computador: entrada como capa e feed como revista (variante B do protótipo). */

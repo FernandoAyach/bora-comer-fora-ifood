@@ -9,7 +9,7 @@
 | Ferramenta | Claude Code |
 | Autor | Fernando Ayach |
 | Data | 28/11/2026 |
-| Versão | 7 |
+| Versão | 8 |
 
 ## Prompt original
 
@@ -94,7 +94,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
    - a **economia em reais** para a pessoa e para o grupo.
 
    No fim do feed, "mostrar mais 8".
-4. **Curtir e convidar:** a pessoa curte de 2 a 3 lugares e define o plano (quando, horário, quantas pessoas). O link real vai pela folha de compartilhar do sistema. O amigo abre o link sem login, vê o plano e as opções e pode seguir para o Comer Fora.
+4. **Curtir e convidar:** a pessoa curte de 1 a 3 lugares e define o plano (quando, horário, quantas pessoas). O link real vai pela folha de compartilhar do sistema. O amigo abre o link sem login, vê o plano e as opções e pode seguir para o Comer Fora.
 5. **Seguir para o Comer Fora:** uma tela que explica como usar o Comer Fora, com a oferta, as regras, o passo a passo do resgate e o aviso de que os dados são fictícios.
 6. **Medir:** eventos anônimos alimentam uma página /metricas com as três métricas da visão.
 
@@ -133,7 +133,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 25. Como qualquer pessoa, eu quero saber em todas as telas que os dados são simulados, para que eu não chegue a um restaurante esperando uma oferta que não existe.
 
 **Convite**
-26. Como quem organiza o rolê, eu quero curtir (❤️) de 2 a 3 lugares enquanto rolo, para que eu leve opções ao grupo em vez de decidir sozinho.
+26. Como quem organiza o rolê, eu quero curtir (❤️) de 1 a 3 lugares enquanto rolo, para que eu leve opções ao grupo em vez de decidir sozinho.
 27. Como quem organiza, eu quero definir quando, que horas e quantas pessoas, com valores sugeridos a partir do meu pedido, para que o convite já traga o plano.
 28. Como quem organiza, eu quero mandar o convite pela folha de compartilhar do celular, para que ele chegue ao WhatsApp, ao Instagram ou ao Slack, onde o grupo já conversa.
 29. Como quem organiza no computador, eu quero abrir o WhatsApp com o texto pronto ou copiar o link, para que eu compartilhe mesmo sem a folha nativa.
@@ -259,7 +259,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 
 ### Convite (P3)
 
-- **Regras:** de 2 a 3 opções, e o botão de convidar só libera com pelo menos 2. O plano tem data, horário e número de pessoas. O ID é curto e aleatório.
+- **Regras (revista na v8):** de 1 a 3 opções; o botão de convidar aparece com a primeira curtida. O plano tem data, horário e número de pessoas. O ID é curto e aleatório.
 - **Armazenamento:** o convite é salvo no KV com expiração de 30 dias e guarda os IDs dos restaurantes e os textos que o LLM gerou para eles. Assim o convidado vê exatamente o que o criador viu, sem chamar o LLM de novo.
 - **Convite expirado ou inexistente:** a tela diz isso e oferece "contar a minha vontade".
 - **Sem votação:** a decisão acontece na conversa do grupo (visão v3 e jornada da Universitária).
@@ -275,7 +275,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
   | `convite_aberto` | Alguém abre um convite |
   | `comer_fora_clicado` | Alguém abre a explicação do Comer Fora |
 
-  Cada evento leva o ID anônimo de sessão, gerado no navegador e sem cookie, e o ID do convite quando houver. Não há IP, texto do pedido nem dado pessoal.
+  Cada evento leva o ID anônimo de sessão, gerado no navegador por aba (sessionStorage) e sem cookie, e o ID do convite quando houver. Não há IP, texto do pedido nem dado pessoal.
 - **Separar o criador do convidado:** o navegador lembra os IDs dos convites que ele mesmo criou. A abertura feita pelo criador vai marcada e não entra na conversão.
 - **Fórmulas:**
   - **Taxa de compartilhamento:** sessões com `convite_compartilhado` ÷ sessões com `feed_exibido`;
@@ -384,7 +384,7 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 - **Objetivo:** montar um convite real e mandá-lo para alguém que o abre sem login.
 - **Inclui:**
   - o ❤️ na barra lateral, sem perder a rolagem;
-  - o botão flutuante "Convidar para o rolê (n)", liberado de 2 a 3 curtidas;
+  - o botão flutuante "Convidar para o rolê (n)", liberado de 1 a 3 curtidas;
   - a tela do plano, pré-preenchida;
   - a rota de criar e ler convite no KV, com 30 dias;
   - a folha de compartilhar, com wa.me e "copiar link" como alternativa;
@@ -437,7 +437,7 @@ Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
 - **Seam principal: a API HTTP do Worker.** Usa o Vitest com o pool de Workers da Cloudflare, que roda o Worker com KV, D1 e rate limit locais. Cobre:
   - **recomendar:** schema; descarte de IDs inválidos, repetidos, já vistos e fechados; erro tipado; 429 do rate limit; limite de tamanho do pedido;
   - **valores calculados:** economia em reais nos dois tipos de oferta e nos tamanhos de grupo de borda (1, 2, 3 e 4 pessoas); "benefício não vale neste horário"; abertura em horários que passam da meia-noite; distância;
-  - **convite:** criação, leitura, expiração, ID inexistente, opções fora do catálogo e menos de 2 ou mais de 3 opções;
+  - **convite:** criação, leitura, expiração, ID inexistente, opções fora do catálogo e nenhuma ou mais de 3 opções;
   - **prévia Open Graph:** as metatags no HTML da página de convite;
   - **métricas:** as fórmulas com eventos de criador e de convidado.
 - **E2E fino (Playwright):** um teste por issue, com o caminho feliz que o Fernando veria. Roda contra o Worker local com o fake e em largura de celular. A voz (issue 5) e o GPS real ficam no roteiro manual. O GPS é simulado no Playwright pela permissão de geolocalização.
@@ -483,3 +483,4 @@ Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
 | 5 | 28/11/2026 | Fernando + Claude | P7 revista: sai o seletor de bairro. Sem GPS, o feed mostra o bairro de cada lugar, sem distância |
 | 6 | 28/11/2026 | Fernando + Claude | P8 revista: sai o "Como chegar", redundante com o mapa do Comer Fora no iFood |
 | 7 | 28/11/2026 | Fernando + Claude | P6 revista: a issue 8 vira só uma tela que explica o Comer Fora, com aviso de dados fictícios e sem botão para o iFood. P10 revista: a issue 9 (lembrar sem login) sai do MVP. A métrica de cliques passa a contar aberturas dessa tela |
+| 8 | 28/11/2026 | Fernando + Claude | O convite libera com 1 curtida (antes, 2). Métricas: a tabela de eventos do D1 é criada pelo próprio Worker na primeira gravação, porque o Workers Builds não roda migrations |

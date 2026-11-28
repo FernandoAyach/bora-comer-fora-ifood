@@ -31,6 +31,10 @@ describe("convite", () => {
     expect(convite.experiencias[1]!.oferta).toMatchObject({ valeNoHorario: false, economia: null });
   });
 
+  it("aceita convite com uma opção só", async () => {
+    expect((await criar({ ...PEDIDO, opcoes: PEDIDO.opcoes.slice(0, 1) })).status).toBe(201);
+  });
+
   it("devolve 404 para um convite que não existe", async () => {
     const resposta = await chamar("/api/convites/naoexiste");
 
@@ -39,7 +43,7 @@ describe("convite", () => {
   });
 
   it.each([
-    ["só uma opção", { ...PEDIDO, opcoes: PEDIDO.opcoes.slice(0, 1) }],
+    ["nenhuma opção", { ...PEDIDO, opcoes: [] }],
     ["quatro opções", { ...PEDIDO, opcoes: ["pastel-do-japones", "divino-botequim", "kyoodai", "choppao"].map(opcao) }],
     ["opção fora do catálogo", { ...PEDIDO, opcoes: [opcao("pastel-do-japones"), opcao("restaurante-fantasma")] }],
     ["opção repetida", { ...PEDIDO, opcoes: [opcao("pastel-do-japones"), opcao("pastel-do-japones")] }],

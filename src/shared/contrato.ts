@@ -6,7 +6,7 @@ export const TAMANHO_MAXIMO_PEDIDO = 280;
 export const COMPATIBILIDADES = ["Combina muito", "Combina bem", "Alternativa"] as const;
 export type Compatibilidade = (typeof COMPATIBILIDADES)[number];
 
-export const CURTIDAS_PARA_CONVIDAR = { minimo: 2, maximo: 3 } as const;
+export const CURTIDAS_PARA_CONVIDAR = { minimo: 1, maximo: 3 } as const;
 
 export interface PedidoDeRecomendacao {
   pedido: string;
@@ -88,7 +88,33 @@ export interface Convite {
   experiencias: Experiencia[];
 }
 
-export type CodigoDeErro = "pedido_invalido" | "limite" | "llm_indisponivel" | "convite_invalido" | "convite_inexistente" | "rota_inexistente";
+export const EVENTOS = ["feed_exibido", "convite_compartilhado", "convite_aberto", "comer_fora_clicado"] as const;
+export type NomeDoEvento = (typeof EVENTOS)[number];
+
+/** Anônimo: sem IP, sem texto do pedido. */
+export interface Evento {
+  evento: NomeDoEvento;
+  /** ID gerado no navegador, por aba, sem cookie. */
+  sessao: string;
+  convite?: string;
+  /** true quando quem abre o convite é o navegador que o criou: não conta como conversão. */
+  criador?: boolean;
+}
+
+export interface Metricas {
+  compartilhamento: { taxa: number | null; sessoesComFeed: number; sessoesQueCompartilharam: number };
+  conversao: { taxa: number | null; convidadosQueAbriram: number; convidadosQueSeguiram: number };
+  comerFora: { total: number; doFeed: number; doConvite: number };
+}
+
+export type CodigoDeErro =
+  | "pedido_invalido"
+  | "limite"
+  | "llm_indisponivel"
+  | "convite_invalido"
+  | "convite_inexistente"
+  | "evento_invalido"
+  | "rota_inexistente";
 
 export interface ErroDaApi {
   erro: CodigoDeErro;

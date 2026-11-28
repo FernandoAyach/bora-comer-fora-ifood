@@ -4,8 +4,10 @@ import type { Coordenadas } from "../shared/lugar";
 import { FalhaNaBusca, buscarRecomendacao } from "./api";
 import { ConviteAberto } from "./ConviteAberto";
 import { Entrada } from "./Entrada";
+import { registrar } from "./eventos";
 import { Feed, type MaisOpcoes } from "./Feed";
 import { descobrirOrigem } from "./origem";
+import { PaginaDeMetricas } from "./PaginaDeMetricas";
 
 type Estado =
   | { fase: "pedido"; erro?: string }
@@ -18,7 +20,9 @@ const MENSAGEM_FALHA = "Não consegui entender agora.";
 const ID_DO_CONVITE = /^\/c\/([\w-]+)$/.exec(location.pathname)?.[1];
 
 export function App() {
-  return ID_DO_CONVITE ? <ConviteAberto id={ID_DO_CONVITE} /> : <Descobrir />;
+  if (ID_DO_CONVITE) return <ConviteAberto id={ID_DO_CONVITE} />;
+  if (location.pathname === "/metricas") return <PaginaDeMetricas />;
+  return <Descobrir />;
 }
 
 function Descobrir() {
@@ -30,6 +34,7 @@ function Descobrir() {
     try {
       const origem = await descobrirOrigem();
       setEstado({ fase: "feed", recomendacao: await buscarRecomendacao({ pedido: texto, origem }), origem, mais: "pronto" });
+      registrar("feed_exibido");
     } catch (falha) {
       const limite = falha instanceof FalhaNaBusca && falha.codigo === "limite";
       setEstado({ fase: "pedido", erro: limite ? MENSAGEM_LIMITE : MENSAGEM_FALHA });
