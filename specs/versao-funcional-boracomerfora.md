@@ -288,7 +288,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 
 - **Rate limit:** só na rota de recomendar, com 10 buscas por minuto por IP. Ao estourar, a API responde 429 e a tela diz "muitas buscas seguidas, tenta de novo em um minuto".
 - **Chave do OpenRouter:** é um secret do Worker e nunca sai do servidor. O Fernando define um teto de gasto na própria chave do OpenRouter.
-- **Validação de entrada:** o tamanho do pedido é limitado (500 caracteres), os IDs dos convites são conferidos contra o catálogo e o plano é validado na fronteira da API.
+- **Validação de entrada:** o tamanho do pedido é limitado (280 caracteres, com aviso quando faltam 40), os IDs dos convites são conferidos contra o catálogo e o plano é validado na fronteira da API.
 
 ### Repositório e CI (P20, P21, P22)
 

@@ -103,6 +103,7 @@ button {
 
 .campo {
   width: 100%;
+  min-height: 2.8em; /* duas linhas no celular; cresce com o texto */
   padding: 0;
   border: 0;
   background: transparent;
@@ -416,7 +417,8 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 30%, #000000e6 75%);
+  /* Escurece toda a metade de baixo: o texto branco precisa de contraste AA sobre qualquer foto. */
+  background: linear-gradient(#0000 0%, #0006 22%, #000c 42%, #000000f2 60%);
 }
 
 .tela-info {
@@ -433,6 +435,12 @@ button {
 
 .tela-info p {
   margin: 0;
+}
+
+/* Só o texto solto sobre a foto; caixas com fundo próprio não precisam. */
+.tela-titulo,
+.tela-info > p {
+  text-shadow: 0 1px 3px #000c;
 }
 
 .selo {
@@ -455,7 +463,6 @@ button {
 
 .tela-lugar {
   font-weight: 600;
-  opacity: 0.9;
 }
 
 .tela-narrativa,
@@ -767,9 +774,12 @@ button {
   .pedido .campo {
     grid-column: 1;
     grid-row: 1;
-    height: 1.4em;
+    min-height: 0;
     font-size: 1.125rem;
-    white-space: nowrap;
+  }
+
+  .pedido:has(.campo[data-varias-linhas]) {
+    border-radius: var(--raio-campo);
   }
 
   .pedido .nota {
@@ -903,6 +913,11 @@ button {
 
   .tela-lugar {
     color: var(--cor-texto-suave);
+  }
+
+  .tela-titulo,
+  .tela-info > p {
+    text-shadow: none;
   }
 
   .tela-narrativa {

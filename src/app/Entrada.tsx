@@ -1,4 +1,4 @@
-import { useRef, type FormEvent } from "react";
+import { useLayoutEffect, useRef, type FormEvent } from "react";
 import { TAMANHO_MAXIMO_PEDIDO } from "../shared/contrato";
 import { Baralho } from "./Baralho";
 import { MomentosEmLinha } from "./MomentosEmLinha";
@@ -13,14 +13,25 @@ interface EntradaProps {
 }
 
 const limitar = (texto: string) => texto.slice(0, TAMANHO_MAXIMO_PEDIDO);
+const AVISAR_QUANDO_FALTAREM = 40;
 
 export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaProps) {
   const formulario = useRef<HTMLFormElement>(null);
+  const campo = useRef<HTMLTextAreaElement>(null);
+  const faltam = TAMANHO_MAXIMO_PEDIDO - pedido.length;
   const telaGrande = useTelaGrande();
   const voz = useVoz({
     aoTranscrever: (texto) => aoMudarPedido(limitar(texto)),
     aoTerminar: (texto) => aoBuscar(limitar(texto)),
   });
+
+  // O campo cresce com o texto, inclusive o que chega pelo microfone.
+  useLayoutEffect(() => {
+    const elemento = campo.current!;
+    elemento.style.height = "auto";
+    elemento.style.height = `${elemento.scrollHeight}px`;
+    elemento.toggleAttribute("data-varias-linhas", elemento.scrollHeight > parseFloat(getComputedStyle(elemento).lineHeight) * 1.5);
+  }, [pedido]);
 
   function enviar(evento: FormEvent) {
     evento.preventDefault();
@@ -42,10 +53,11 @@ export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaPr
           Sua vontade
         </label>
         <textarea
+          ref={campo}
           id="pedido"
           name="pedido"
           className="campo"
-          rows={2}
+          rows={1}
           maxLength={TAMANHO_MAXIMO_PEDIDO}
           autoComplete="off"
           placeholder="Ex.: massa e vinho com minha namorada…"
@@ -54,6 +66,7 @@ export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaPr
         />
         <div className="nota" role="status">
           {voz.ouvindo && "Ouvindo… fale a sua vontade."}
+          {faltam <= AVISAR_QUANDO_FALTAREM && !situacao.buscando && `Faltam ${faltam} de ${TAMANHO_MAXIMO_PEDIDO} caracteres. `}
           {situacao.buscando && "Procurando experiências…"}
           {situacao.erro && (
             <>

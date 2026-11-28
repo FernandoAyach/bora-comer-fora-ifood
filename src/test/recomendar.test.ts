@@ -1,6 +1,6 @@
 import { exports } from "cloudflare:workers";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Recomendacao } from "../shared/contrato";
+import { TAMANHO_MAXIMO_PEDIDO, type Recomendacao } from "../shared/contrato";
 import { responderFake } from "./fake-openrouter";
 
 const fetchOriginal = globalThis.fetch;
@@ -69,7 +69,7 @@ describe("recomendar", () => {
     expect(await resposta.json()).toEqual({ erro: "llm_indisponivel" });
   });
 
-  it.each([{}, { pedido: "   " }, { pedido: "a".repeat(501) }])("recusa pedido inválido: %j", async (corpo) => {
+  it.each([{}, { pedido: "   " }, { pedido: "a".repeat(TAMANHO_MAXIMO_PEDIDO + 1) }])("recusa pedido inválido: %j", async (corpo) => {
     const resposta = await recomendar(corpo);
 
     expect(resposta.status).toBe(400);

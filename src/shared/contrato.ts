@@ -1,7 +1,7 @@
 // Contrato da API, usado pelo Worker e pela interface.
 import type { Coordenadas } from "./lugar";
 
-export const TAMANHO_MAXIMO_PEDIDO = 500;
+export const TAMANHO_MAXIMO_PEDIDO = 280;
 
 export const COMPATIBILIDADES = ["Combina muito", "Combina bem", "Alternativa"] as const;
 export type Compatibilidade = (typeof COMPATIBILIDADES)[number];
