@@ -1,0 +1,11 @@
+[
+  {"nome": "Centro", "lat": -20.4636, "lng": -54.6155},
+  {"nome": "UFMS", "lat": -20.503, "lng": -54.6136},
+  {"nome": "Afonso Pena", "lat": -20.4553, "lng": -54.5878},
+  {"nome": "Chácara Cachoeira", "lat": -20.442, "lng": -54.59},
+  {"nome": "Jardim dos Estados", "lat": -20.454, "lng": -54.6},
+  {"nome": "Rui Barbosa", "lat": -20.4655, "lng": -54.6205},
+  {"nome": "Amambai", "lat": -20.475, "lng": -54.623},
+  {"nome": "Tijuca", "lat": -20.498, "lng": -54.645},
+  {"nome": "Vilas Boas", "lat": -20.438, "lng": -54.575}
+]

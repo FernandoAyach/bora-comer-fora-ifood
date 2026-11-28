@@ -22,11 +22,21 @@ function recomendar(corpo: unknown) {
   });
 }
 
+async function recomendacao(corpo: unknown) {
+  return (await (await recomendar(corpo)).json()) as Recomendacao;
+}
+
 async function idsRecomendados(pedido: string) {
-  const resposta = await recomendar({ pedido });
-  const { experiencias } = (await resposta.json()) as Recomendacao;
+  const { experiencias } = await recomendacao({ pedido });
   return experiencias.map((experiencia) => experiencia.id);
 }
+
+async function experienciaRecomendada(pedido: string, id: string) {
+  const { experiencias } = await recomendacao({ pedido });
+  return experiencias.find((experiencia) => experiencia.id === id)!;
+}
+
+const TIJUCA = { lat: -20.498, lng: -54.645 };
 
 describe("recomendar", () => {
   it("devolve o entendimento e as experiências com preço e oferta do catálogo", async () => {
@@ -71,5 +81,73 @@ describe("recomendar", () => {
 
     expect(respostas.map((resposta) => resposta.status)).toEqual([...Array(10).fill(200), 429]);
     expect(await respostas[10]!.json()).toEqual({ erro: "limite" });
+  });
+});
+
+describe("quando", () => {
+  it("só traz lugares abertos no sábado à noite pedido", async () => {
+    const { entendimento, experiencias } = await recomendacao({ pedido: "sábado, lugar bonito e tranquilo, que aceite criança" });
+
+    expect(entendimento.quando).toBe("sábado à noite");
+    expect(experiencias.map((experiencia) => experiencia.id)).toEqual(["cantina-romana", "ryori-sushi-bar", "fogo-caipira"]);
+  });
+
+  it("vale o horário que passa da meia-noite e descarta quem fecha na hora pedida", async () => {
+    expect(await idsRecomendados("na madrugada")).toEqual(["divino-botequim"]);
+  });
+});
+
+describe("economia", () => {
+  it.each([
+    [1, 0, 0],
+    [2, 12.5, 25],
+    [3, 8.33, 25],
+    [4, 12.5, 50],
+  ])("no 2 por 1 de R$ 25 com grupo de %i: R$ %d por pessoa e R$ %d na mesa", async (grupo, porPessoa, mesa) => {
+    const { oferta } = await experienciaRecomendada(`galera grupo de ${grupo}`, "pastel-do-japones");
+
+    expect(oferta.economia).toEqual({ grupo, porPessoa, mesa });
+  });
+
+  it.each([1, 2, 3, 4])("nos 10%% de R$ 40 com grupo de %i: R$ 4 por pessoa", async (grupo) => {
+    const { oferta } = await experienciaRecomendada(`galera grupo de ${grupo}`, "feira-central");
+
+    expect(oferta.economia).toEqual({ grupo, porPessoa: 4, mesa: 4 * grupo });
+  });
+
+  it("usa o grupo da companhia quando o pedido não diz quantos", async () => {
+    const { oferta } = await experienciaRecomendada("sábado a dois", "ryori-sushi-bar");
+
+    expect(oferta.economia?.grupo).toBe(2);
+  });
+
+  it("não mostra economia quando o benefício não vale no horário", async () => {
+    const { oferta } = await experienciaRecomendada("galera", "divino-botequim");
+
+    expect(oferta).toMatchObject({ valeNoHorario: false, economia: null });
+  });
+});
+
+describe("onde", () => {
+  it("mede a distância a partir da origem enviada", async () => {
+    const doCentro = await experienciaRecomendada("galera", "pastel-do-japones");
+    const daTijuca = (await recomendacao({ pedido: "galera", origem: TIJUCA })).experiencias[0]!;
+
+    expect(doCentro.distanciaEmMetros).toBeLessThan(1_000);
+    expect(daTijuca.distanciaEmMetros).toBeGreaterThan(4_000);
+  });
+
+  it("o lugar citado no pedido vale mais que a origem", async () => {
+    const { entendimento, experiencias } = await recomendacao({ pedido: "perto da faculdade", origem: TIJUCA });
+
+    expect(entendimento.onde).toBe("UFMS");
+    expect(experiencias[0]!.distanciaEmMetros).toBeGreaterThan(4_000);
+    expect(experiencias[0]!.distanciaEmMetros).toBeLessThan(5_000);
+  });
+
+  it("ignora origem inválida e parte do Centro", async () => {
+    const { experiencias } = await recomendacao({ pedido: "galera", origem: { lat: "x", lng: 999 } });
+
+    expect(experiencias[0]!.distanciaEmMetros).toBeLessThan(1_000);
   });
 });

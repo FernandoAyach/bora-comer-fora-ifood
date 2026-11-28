@@ -1,4 +1,5 @@
 // Contrato da API, usado pelo Worker e pela interface.
+import type { Coordenadas } from "./lugar";
 
 export const TAMANHO_MAXIMO_PEDIDO = 500;
 
@@ -7,6 +8,7 @@ export type Compatibilidade = (typeof COMPATIBILIDADES)[number];
 
 export interface PedidoDeRecomendacao {
   pedido: string;
+  origem?: Coordenadas;
 }
 
 export interface Entendimento {
@@ -16,12 +18,23 @@ export interface Entendimento {
   companhia: string | null;
   grupo: number | null;
   quando: string | null;
+  /** O "quando" resolvido, em AAAA-MM-DDTHH:MM no fuso de Campo Grande; null é agora. */
+  dataHora: string | null;
   onde: string | null;
+}
+
+export interface Economia {
+  grupo: number;
+  porPessoa: number;
+  mesa: number;
 }
 
 export interface OfertaExibida {
   destaque: string;
   regras: string;
+  valeNoHorario: boolean;
+  /** null quando a oferta não vale no horário pedido. */
+  economia: Economia | null;
 }
 
 export interface Experiencia {
@@ -34,6 +47,7 @@ export interface Experiencia {
   porQueCombina: string;
   compatibilidade: Compatibilidade;
   precoPorPessoa: number;
+  distanciaEmMetros: number;
   oferta: OfertaExibida;
 }
 

@@ -1,4 +1,5 @@
 import type { CodigoDeErro, ErroDaApi, PedidoDeRecomendacao, Recomendacao } from "../shared/contrato";
+import type { Coordenadas } from "../shared/lugar";
 
 export class FalhaNaBusca extends Error {
   constructor(readonly codigo: CodigoDeErro | "rede") {
@@ -6,8 +7,8 @@ export class FalhaNaBusca extends Error {
   }
 }
 
-export async function buscarRecomendacao(pedido: string): Promise<Recomendacao> {
-  const corpo: PedidoDeRecomendacao = { pedido };
+export async function buscarRecomendacao(pedido: string, origem: Coordenadas): Promise<Recomendacao> {
+  const corpo: PedidoDeRecomendacao = { pedido, origem };
   const resposta = await fetch("/api/recomendar", {
     method: "POST",
     headers: { "content-type": "application/json" },

@@ -1,4 +1,5 @@
-import { TAMANHO_MAXIMO_PEDIDO, type CodigoDeErro } from "../shared/contrato";
+import { TAMANHO_MAXIMO_PEDIDO, type CodigoDeErro, type PedidoDeRecomendacao } from "../shared/contrato";
+import type { Coordenadas } from "../shared/lugar";
 import { FalhaDoLlm, recomendar } from "./recomendar";
 
 const erro = (codigo: CodigoDeErro, status: number) => Response.json({ erro: codigo }, { status });
@@ -31,11 +32,18 @@ async function rotaRecomendar(request: Request, env: Env): Promise<Response> {
   }
 }
 
-async function lerPedido(request: Request): Promise<string | null> {
-  const corpo: unknown = await request.json().catch(() => null);
-  const pedido = (corpo as { pedido?: unknown } | null)?.pedido;
-  if (typeof pedido !== "string") return null;
+async function lerPedido(request: Request): Promise<PedidoDeRecomendacao | null> {
+  const corpo = (await request.json().catch(() => null)) as { pedido?: unknown; origem?: unknown } | null;
+  if (typeof corpo?.pedido !== "string") return null;
 
-  const limpo = pedido.trim();
-  return limpo && limpo.length <= TAMANHO_MAXIMO_PEDIDO ? limpo : null;
+  const limpo = corpo.pedido.trim();
+  if (!limpo || limpo.length > TAMANHO_MAXIMO_PEDIDO) return null;
+  return { pedido: limpo, origem: lerOrigem(corpo.origem) };
+}
+
+/** Origem inválida vira undefined, e a recomendação parte do Centro. */
+function lerOrigem(origem: unknown): Coordenadas | undefined {
+  const { lat, lng } = (origem ?? {}) as Partial<Record<keyof Coordenadas, unknown>>;
+  const valida = typeof lat === "number" && typeof lng === "number" && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+  return valida ? { lat, lng } : undefined;
 }

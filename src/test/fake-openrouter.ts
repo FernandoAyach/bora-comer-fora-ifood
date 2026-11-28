@@ -1,7 +1,16 @@
 // Fake do OpenRouter: respostas gravadas, escolhidas por uma palavra do pedido.
 // Usado pelos testes de API (no lugar do fetch) e pelo E2E (como servidor).
+// Toda resposta traz um dataHora fixo, para o filtro de abertos não depender do relógio.
 
-const ENTENDIMENTO_VAZIO = { comida: null, experiencia: null, orcamentoPorPessoa: null, companhia: null, grupo: null, quando: null, onde: null };
+import type { Entendimento } from "../shared/contrato";
+
+interface Cenario {
+  entendimento: Entendimento;
+  experiencias: object[];
+}
+
+const SEXTA_20H = "2026-12-04T20:00";
+const ENTENDIMENTO_VAZIO: Entendimento = { comida: null, experiencia: null, orcamentoPorPessoa: null, companhia: null, grupo: null, quando: "sexta 20h", dataHora: SEXTA_20H, onde: null };
 
 const experiencia = (id: string, compatibilidade = "Combina muito") => ({
   id,
@@ -11,7 +20,7 @@ const experiencia = (id: string, compatibilidade = "Combina muito") => ({
   compatibilidade,
 });
 
-const UNIVERSITARIA = {
+const UNIVERSITARIA: Cenario = {
   entendimento: { ...ENTENDIMENTO_VAZIO, comida: "bar ou lanche", experiencia: "descontraído", orcamentoPorPessoa: 40, companhia: "amigos", grupo: 4 },
   experiencias: [
     experiencia("pastel-do-japones"),
@@ -22,7 +31,10 @@ const UNIVERSITARIA = {
   ],
 };
 
-const CENARIOS: Record<string, object> = {
+const FECHADO_NO_SABADO = "almoco-e-tal";
+
+
+const CENARIOS: Record<string, Cenario> = {
   galera: UNIVERSITARIA,
   "hambúrguer": {
     entendimento: { ...ENTENDIMENTO_VAZIO, comida: "hambúrguer", experiencia: "lugar novo" },
@@ -31,6 +43,18 @@ const CENARIOS: Record<string, object> = {
   inventado: {
     entendimento: ENTENDIMENTO_VAZIO,
     experiencias: [experiencia("restaurante-fantasma"), experiencia("safari-burger"), experiencia("safari-burger")],
+  },
+  "sábado": {
+    entendimento: { ...ENTENDIMENTO_VAZIO, experiencia: "bonito e tranquilo, aceita criança", companhia: "a dois", quando: "sábado à noite", dataHora: "2026-12-05T20:00" },
+    experiencias: [experiencia("cantina-romana"), experiencia(FECHADO_NO_SABADO), experiencia("ryori-sushi-bar", "Combina bem"), experiencia("fogo-caipira", "Alternativa")],
+  },
+  madrugada: {
+    entendimento: { ...ENTENDIMENTO_VAZIO, quando: "sábado 1h", dataHora: "2026-12-05T01:00" },
+    experiencias: [experiencia("divino-botequim"), experiencia("choppao"), experiencia(FECHADO_NO_SABADO)],
+  },
+  faculdade: {
+    entendimento: { ...ENTENDIMENTO_VAZIO, onde: "UFMS" },
+    experiencias: [experiencia("pastel-do-japones")],
   },
   "só fantasma": { entendimento: ENTENDIMENTO_VAZIO, experiencias: [experiencia("restaurante-fantasma")] },
   demais: {
@@ -41,12 +65,12 @@ const CENARIOS: Record<string, object> = {
 
 export async function responderFake(request: Request): Promise<Response> {
   const corpo = (await request.json()) as { messages: { content: string }[] };
-  const pedido = corpo.messages.at(-1)!.content;
+  const pedido = corpo.messages.at(-1)!.content.split("Pedido: ")[1]!;
 
   if (pedido.includes("falha")) return Response.json({ error: { message: "fora do ar", code: 500 } }, { status: 500 });
 
   const cenario = Object.entries(CENARIOS).find(([palavra]) => pedido.includes(palavra))?.[1] ?? UNIVERSITARIA;
-  const conteudo = pedido.includes("json quebrado") ? "{ isto não é json" : JSON.stringify(cenario);
+  const conteudo = pedido.includes("json quebrado") ? "{ isto não é json" : JSON.stringify(comGrupoDoPedido(cenario, pedido));
 
   return Response.json({
     id: "fake-1",
@@ -56,4 +80,10 @@ export async function responderFake(request: Request): Promise<Response> {
     system_fingerprint: "fake",
     choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: conteudo } }],
   });
+}
+
+/** "grupo de 3" no pedido troca o tamanho do grupo do cenário. */
+function comGrupoDoPedido(cenario: Cenario, pedido: string): Cenario {
+  const grupo = /grupo de (\d+)/.exec(pedido)?.[1];
+  return grupo ? { ...cenario, entendimento: { ...cenario.entendimento, grupo: Number(grupo) } } : cenario;
 }

@@ -1,6 +1,6 @@
-import type { Experiencia, Recomendacao } from "../shared/contrato";
+import type { Experiencia, OfertaExibida, Recomendacao } from "../shared/contrato";
 import { EntendiAssim } from "./EntendiAssim";
-import { reais } from "./formatar";
+import { distancia, reais } from "./formatar";
 
 interface FeedProps {
   recomendacao: Recomendacao;
@@ -30,8 +30,12 @@ interface TelaDaExperienciaProps {
 
 const doisDigitos = (numero: number) => String(numero).padStart(2, "0");
 
+/** Link universal do Google Maps: abre o app de mapas instalado, com a rota a pé. */
+const rotaAPe = ({ nome, bairro }: Experiencia) =>
+  `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(`${nome}, ${bairro}, Campo Grande - MS`)}`;
+
 function TelaDaExperiencia({ experiencia, posicao, total }: TelaDaExperienciaProps) {
-  const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, oferta } = experiencia;
+  const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, distanciaEmMetros, oferta } = experiencia;
 
   return (
     <article className="tela tela-experiencia" aria-label={`${titulo}, ${nome}`}>
@@ -49,13 +53,33 @@ function TelaDaExperiencia({ experiencia, posicao, total }: TelaDaExperienciaPro
         <p className="tela-combina">
           <strong>Por que combina:</strong> {porQueCombina}
         </p>
-        <p className="tela-preco">{reais(precoPorPessoa)} por pessoa</p>
-        <div className="beneficio">
-          <span className="beneficio-rotulo">Benefício Comer Fora</span>
-          <strong className="beneficio-destaque">{oferta.destaque}</strong>
-          <span className="beneficio-regras">{oferta.regras}</span>
-        </div>
+        <p className="tela-preco">
+          {reais(precoPorPessoa)} por pessoa · {distancia(distanciaEmMetros)}
+        </p>
+        <Beneficio oferta={oferta} />
+        <a className="como-chegar" href={rotaAPe(experiencia)} target="_blank" rel="noopener noreferrer">
+          Como chegar
+        </a>
       </div>
     </article>
+  );
+}
+
+function Beneficio({ oferta }: { oferta: OfertaExibida }) {
+  const { destaque, regras, valeNoHorario, economia } = oferta;
+
+  return (
+    <div className={valeNoHorario ? "beneficio" : "beneficio beneficio-fora"}>
+      <span className="beneficio-rotulo">Benefício Comer Fora</span>
+      <strong className="beneficio-destaque">{destaque}</strong>
+      <span className="beneficio-regras">{regras}</span>
+      {!valeNoHorario && <span className="beneficio-economia">Benefício não vale neste horário</span>}
+      {economia && economia.mesa > 0 && (
+        <span className="beneficio-economia">
+          Você economiza {reais(economia.porPessoa)}
+          {economia.grupo > 1 && ` · a mesa de ${economia.grupo}, ${reais(economia.mesa)}`}
+        </span>
+      )}
+    </div>
   );
 }

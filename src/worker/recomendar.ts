@@ -1,12 +1,13 @@
 import { OpenRouter } from "@openrouter/sdk";
 import * as z from "zod";
-import { COMPATIBILIDADES, type Experiencia, type OfertaExibida, type Recomendacao } from "../shared/contrato";
-import BAIRROS from "./bairros.json";
+import { COMPATIBILIDADES, type Entendimento, type Experiencia, type OfertaExibida, type PedidoDeRecomendacao, type Recomendacao } from "../shared/contrato";
+import { BAIRROS, CENTRO, bairroPorNome, distanciaEmMetros, type Coordenadas } from "../shared/lugar";
 import CATALOGO from "./catalogo.json";
+import { abertoEm, agoraEmCampoGrande, dataHoraValida, economia, momentoDe, tamanhoDoGrupo, type Momento } from "./regras";
 
 const MAXIMO_DE_EXPERIENCIAS = 8;
 const TEMPO_LIMITE_MS = 25_000;
-const ORIGEM = "Centro";
+const DIAS_DA_SEMANA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 
 type Restaurante = (typeof CATALOGO)[number];
 const POR_ID = new Map<string, Restaurante>(CATALOGO.map((restaurante) => [restaurante.id, restaurante]));
@@ -20,6 +21,7 @@ const SaidaDoLlm = z.strictObject({
     companhia: texto,
     grupo: z.number().nullable(),
     quando: texto,
+    dataHora: texto,
     onde: texto,
   }),
   experiencias: z.array(
@@ -34,6 +36,9 @@ const SaidaDoLlm = z.strictObject({
 });
 type SaidaDoLlm = z.infer<typeof SaidaDoLlm>;
 
+// Coordenadas e foto não ajudam o LLM a escolher; a distância é calculada no código.
+const CAMPOS_FORA_DO_PROMPT = new Set(["lat", "lng", "foto"]);
+
 const ESQUEMA_DE_SAIDA = z.toJSONSchema(SaidaDoLlm);
 delete ESQUEMA_DE_SAIDA.$schema;
 
@@ -46,10 +51,13 @@ Responda só com JSON no esquema pedido.
 - orcamentoPorPessoa: em reais, por pessoa.
 - companhia: "sozinho", "a dois", "amigos" ou "família". grupo: número de pessoas, se der para saber.
 - quando: como a pessoa disse ou resolvido, como "hoje à noite" ou "sábado 20h".
+- dataHora: o quando resolvido em AAAA-MM-DDTHH:MM, horário de Campo Grande, a partir de "Agora". null se for agora ou se a pessoa não disse. Sem hora: almoço é 12:00 e o resto é 20:00 ("sábado" é o próximo sábado às 20:00).
 - onde: um dos bairros de referência, quando o pedido citar um lugar ("perto da faculdade" é UFMS).
 
 "experiencias": até ${MAXIMO_DE_EXPERIENCIAS} restaurantes do catálogo, do que mais combina para o que menos combina.
 - Use só IDs do catálogo, sem repetir.
+- Só restaurantes abertos no dataHora (ou agora). horarios tem 7 textos, de domingo a sábado; vazio é fechado e uma faixa que fecha antes de abrir passa da meia-noite.
+- Prefira os mais perto da origem, ou do onde, quando a pessoa citar um lugar.
 - Respeite o orçamento: nada acima do orçamento por pessoa nas primeiras posições.
 - Ranqueie pela vontade da pessoa, nunca pelo tamanho do desconto.
 - titulo: o programa, não o nome do restaurante ("Pastel e caldo de cana depois da aula").
@@ -58,22 +66,39 @@ Responda só com JSON no esquema pedido.
 - compatibilidade: "Combina muito", "Combina bem" ou "Alternativa".
 - Não escreva preços, descontos nem distâncias nos textos: a tela mostra esses números.
 
-Bairros de referência: ${BAIRROS.join(", ")}.
+Bairros de referência: ${BAIRROS.map((bairro) => bairro.nome).join(", ")}.
 
 Catálogo:
-${JSON.stringify(CATALOGO)}`;
+${JSON.stringify(CATALOGO, (campo, valor: unknown) => (CAMPOS_FORA_DO_PROMPT.has(campo) ? undefined : valor))}`;
 
 export class FalhaDoLlm extends Error {}
 
-export async function recomendar(pedido: string, env: Env): Promise<Recomendacao> {
-  const saida = await perguntarAoLlm(pedido, env);
-  const experiencias = validarExperiencias(saida.experiencias);
+export async function recomendar({ pedido, origem = CENTRO }: PedidoDeRecomendacao, env: Env): Promise<Recomendacao> {
+  const agora = agoraEmCampoGrande();
+  const diaDeHoje = DIAS_DA_SEMANA[momentoDe(agora).dia];
+  const saida = await perguntarAoLlm(`Agora: ${diaDeHoje}, ${agora}. Origem: perto de ${bairroMaisProximo(origem).nome}.\nPedido: ${pedido}`, env);
+
+  const dataHora = dataHoraValida(saida.entendimento.dataHora);
+  const entendimento: Entendimento = { ...saida.entendimento, dataHora, quando: saida.entendimento.quando ?? "agora" };
+  // O "onde" do pedido ("perto da faculdade") vale mais que o GPS.
+  const contexto: Contexto = { origem: bairroPorNome(entendimento.onde) ?? origem, momento: momentoDe(dataHora ?? agora), grupo: tamanhoDoGrupo(entendimento) };
+
+  const experiencias = validarExperiencias(saida.experiencias, contexto);
   if (experiencias.length === 0) throw new FalhaDoLlm("nenhuma experiência válida");
 
-  return { entendimento: saida.entendimento, experiencias };
+  return { entendimento, experiencias };
 }
 
-async function perguntarAoLlm(pedido: string, env: Env): Promise<SaidaDoLlm> {
+interface Contexto {
+  origem: Coordenadas;
+  momento: Momento;
+  grupo: number;
+}
+
+const bairroMaisProximo = (origem: Coordenadas) =>
+  BAIRROS.reduce((perto, bairro) => (distanciaEmMetros(origem, bairro) < distanciaEmMetros(origem, perto) ? bairro : perto));
+
+async function perguntarAoLlm(mensagem: string, env: Env): Promise<SaidaDoLlm> {
   const cliente = new OpenRouter({ apiKey: env.OPENROUTER_API_KEY, serverURL: env.OPENROUTER_BASE_URL, timeoutMs: TEMPO_LIMITE_MS, retryConfig: { strategy: "none" } });
 
   try {
@@ -85,7 +110,7 @@ async function perguntarAoLlm(pedido: string, env: Env): Promise<SaidaDoLlm> {
         reasoning: { effort: "none" },
         messages: [
           { role: "system", content: [{ type: "text", text: INSTRUCOES, cacheControl: { type: "ephemeral" } }] },
-          { role: "user", content: `Agora: ${agoraEmCampoGrande()}. Origem: ${ORIGEM}.\nPedido: ${pedido}` },
+          { role: "user", content: mensagem },
         ],
         responseFormat: { type: "json_schema", jsonSchema: { name: "recomendacao", strict: true, schema: ESQUEMA_DE_SAIDA } },
       },
@@ -99,13 +124,13 @@ async function perguntarAoLlm(pedido: string, env: Env): Promise<SaidaDoLlm> {
   }
 }
 
-function validarExperiencias(sugeridas: SaidaDoLlm["experiencias"]): Experiencia[] {
+function validarExperiencias(sugeridas: SaidaDoLlm["experiencias"], contexto: Contexto): Experiencia[] {
   const vistos = new Set<string>();
   const validas: Experiencia[] = [];
 
   for (const sugerida of sugeridas) {
     const restaurante = POR_ID.get(sugerida.id);
-    if (!restaurante || vistos.has(sugerida.id)) continue;
+    if (!restaurante || vistos.has(sugerida.id) || !abertoEm(restaurante.horarios, contexto.momento)) continue;
     vistos.add(sugerida.id);
     validas.push({
       ...sugerida,
@@ -113,17 +138,20 @@ function validarExperiencias(sugeridas: SaidaDoLlm["experiencias"]): Experiencia
       bairro: restaurante.bairro,
       foto: restaurante.foto,
       precoPorPessoa: restaurante.precoPorPessoa,
-      oferta: exibirOferta(restaurante.oferta),
+      distanciaEmMetros: Math.round(distanciaEmMetros(contexto.origem, restaurante)),
+      oferta: exibirOferta(restaurante, contexto),
     });
   }
 
   return validas.slice(0, MAXIMO_DE_EXPERIENCIAS);
 }
 
-function exibirOferta(oferta: Restaurante["oferta"]): OfertaExibida {
-  return { destaque: oferta.tipo === "2por1" ? "2 por 1" : `${oferta.percentual}% off`, regras: oferta.regras };
-}
-
-function agoraEmCampoGrande(): string {
-  return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Campo_Grande", dateStyle: "full", timeStyle: "short" }).format(new Date());
+function exibirOferta({ oferta, precoPorPessoa }: Restaurante, { momento, grupo }: Contexto): OfertaExibida {
+  const valeNoHorario = abertoEm(oferta.horarios, momento);
+  return {
+    destaque: oferta.tipo === "2por1" ? "2 por 1" : `${oferta.percentual}% off`,
+    regras: oferta.regras,
+    valeNoHorario,
+    economia: valeNoHorario ? economia(oferta, precoPorPessoa, grupo) : null,
+  };
 }

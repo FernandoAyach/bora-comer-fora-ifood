@@ -1,0 +1,24 @@
+import { expect, test } from "@playwright/test";
+
+test("o Casal pede sábado e só vê lugares abertos no sábado à noite", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel(/sua vontade/i).fill("sábado, lugar bonito e tranquilo, que aceite criança");
+  await page.getByRole("button", { name: "Bora!" }).click();
+
+  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.getByRole("main")).not.toContainText("Almoço e Tal");
+
+  await page.getByRole("button", { name: /entendi assim/i }).click();
+  await expect(page.getByRole("dialog", { name: "Entendi assim" })).toContainText("sábado à noite");
+});
+
+test("a Universitária vê a economia em reais e o aviso quando o benefício não vale", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera, uns 40 reais cada");
+  await page.getByRole("button", { name: "Bora!" }).click();
+
+  await expect(page.getByRole("article").first()).toContainText("Você economiza R$ 12,50 · a mesa de 4, R$ 50");
+  const botequim = page.getByRole("article").filter({ hasText: "Divino Botequim" });
+  await expect(botequim).toContainText("Benefício não vale neste horário");
+  await expect(botequim).not.toContainText("Você economiza");
+});
