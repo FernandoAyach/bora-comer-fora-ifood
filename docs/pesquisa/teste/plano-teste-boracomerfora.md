@@ -42,9 +42,9 @@ As três estão explícitas na visão v5 e implementadas em `/metricas` [certeza
 - **O criador já sai da conversão.** O navegador dele lembra os convites que criou, e a abertura feita por ele é marcada e excluída da M2.
 - **O que ainda não fica marcado** é se o criador abrir o próprio link em *outro* aparelho: nesse caso, conta como amigo.
 
-**Lacuna em aberto:** desde a spec v7, não existe clique que leve ao iFood. O evento `comer_fora_clicado` é a **abertura da explicação** do Comer Fora, não o acesso ao app. Hoje, "o amigo acessou o iFood" é medido por essa abertura, que funciona como proxy. Para medir o acesso ao iFood de verdade, é preciso devolver um botão "abrir no iFood" com evento próprio, o que é uma issue pequena no app. O Fernando decide se o proxy basta para o teste.
-
-**Limite para a banca:** nem a abertura nem um clique para o iFood provam que o amigo usou o Comer Fora depois. Sem integração, o teste vê a intenção, não o resgate [certeza].
+**Limitações assumidas pelo Fernando (28/11, 19:44):** "Essa conversão já acontece por meio do link de convite. O viés é que pode ser eu mesmo quem clicou no convite, mas fica de viés assumido. O limite de não conectar com o ifood é assumido e é limitação do desafio"
+- **Viés de autoclique:** quem compartilhou pode abrir o próprio convite e inflar a M2. O código já tira esse clique quando ele acontece no mesmo navegador que criou o convite, pelo localStorage [certeza]. Sobra o caso de outro aparelho ou de uma aba anônima, que fica como viés assumido.
+- **Sem integração com o iFood:** é uma limitação do desafio. O evento medido é a abertura da explicação do Comer Fora (`comer_fora_clicado`), não o acesso ao app nem o resgate. O teste vê a intenção, não o uso [certeza].
 
 ## 3. Plano de teste
 
@@ -138,3 +138,4 @@ Propostos aqui para serem fechados **antes** do teste, como foi feito no survey.
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Revisão dos riscos para o produto publicado, plano de teste (moderado, não moderado e restaurante), medição na Cloudflare com janela de tempo e critérios de sucesso propostos |
 | 2 | 28/11/2026 | Fernando + Claude | Definição de conversão do Fernando (amigo que chegou pelo link e seguiu para o Comer Fora), como o ID do convite cumpre o papel de ref e a lacuna da saída para o iFood |
+| 3 | 28/11/2026 | Fernando + Claude | Viés de autoclique e falta de integração com o iFood registrados como limitações assumidas pelo Fernando |
