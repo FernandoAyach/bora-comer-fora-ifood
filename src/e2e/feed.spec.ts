@@ -16,7 +16,9 @@ test("o pedido da Universitária leva ao Entendi assim e ao feed", async ({ page
   await primeira.scrollIntoViewIfNeeded();
   await expect(primeira).toContainText("Pastel do Japonês");
   await expect(primeira).toContainText("R$ 25 por pessoa");
-  await expect(primeira).toContainText("2 por 1 na 1ª visita");
+  await expect(primeira).toContainText("Comer Fora");
+  await expect(primeira).toContainText("2 por 1");
+  await expect(primeira).toContainText("dois pastéis pelo preço de um");
   await expect(page.getByText("dados simulados", { exact: false })).toBeVisible();
 });
 

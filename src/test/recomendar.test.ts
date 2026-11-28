@@ -39,7 +39,7 @@ describe("recomendar", () => {
       nome: "Pastel do Japonês",
       foto: "/fotos/pastel.webp",
       precoPorPessoa: 25,
-      oferta: "2 por 1 na 1ª visita",
+      oferta: { destaque: "2 por 1", regras: "Na primeira visita, dois pastéis pelo preço de um." },
     });
   });
 

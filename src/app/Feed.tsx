@@ -80,10 +80,12 @@ function TelaDaExperiencia({ experiencia, prioritaria }: { experiencia: Experien
         <p className="tela-combina">
           <strong>Por que combina:</strong> {porQueCombina}
         </p>
-        <p className="tela-numeros">
-          <span>{reais(precoPorPessoa)} por pessoa</span>
-          <span className="oferta">{oferta}</span>
-        </p>
+        <p className="tela-preco">{reais(precoPorPessoa)} por pessoa</p>
+        <div className="beneficio">
+          <span className="beneficio-rotulo">Benefício Comer Fora</span>
+          <strong className="beneficio-destaque">{oferta.destaque}</strong>
+          <span className="beneficio-regras">{oferta.regras}</span>
+        </div>
       </div>
     </article>
   );

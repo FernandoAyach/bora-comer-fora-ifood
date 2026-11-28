@@ -19,6 +19,11 @@ export interface Entendimento {
   onde: string | null;
 }
 
+export interface OfertaExibida {
+  destaque: string;
+  regras: string;
+}
+
 export interface Experiencia {
   id: string;
   nome: string;
@@ -29,7 +34,7 @@ export interface Experiencia {
   porQueCombina: string;
   compatibilidade: Compatibilidade;
   precoPorPessoa: number;
-  oferta: string;
+  oferta: OfertaExibida;
 }
 
 export interface Recomendacao {

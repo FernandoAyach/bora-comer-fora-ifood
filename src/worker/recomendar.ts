@@ -1,6 +1,6 @@
 import { OpenRouter } from "@openrouter/sdk";
 import * as z from "zod";
-import { COMPATIBILIDADES, type Experiencia, type Recomendacao } from "../shared/contrato";
+import { COMPATIBILIDADES, type Experiencia, type OfertaExibida, type Recomendacao } from "../shared/contrato";
 import BAIRROS from "./bairros.json";
 import CATALOGO from "./catalogo.json";
 
@@ -110,15 +110,15 @@ function validarExperiencias(sugeridas: SaidaDoLlm["experiencias"]): Experiencia
       bairro: restaurante.bairro,
       foto: restaurante.foto,
       precoPorPessoa: restaurante.precoPorPessoa,
-      oferta: rotuloDaOferta(restaurante.oferta),
+      oferta: exibirOferta(restaurante.oferta),
     });
   }
 
   return validas.slice(0, MAXIMO_DE_EXPERIENCIAS);
 }
 
-function rotuloDaOferta(oferta: Restaurante["oferta"]): string {
-  return oferta.tipo === "2por1" ? "2 por 1 na 1ª visita" : `${oferta.percentual}% off no salão`;
+function exibirOferta(oferta: Restaurante["oferta"]): OfertaExibida {
+  return { destaque: oferta.tipo === "2por1" ? "2 por 1" : `${oferta.percentual}% off`, regras: oferta.regras };
 }
 
 function agoraEmCampoGrande(): string {

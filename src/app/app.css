@@ -335,8 +335,7 @@ button {
   margin: 0;
 }
 
-.selo,
-.oferta {
+.selo {
   justify-self: start;
   padding: var(--espaco-1) var(--espaco-3);
   border-radius: var(--raio-pilula);
@@ -365,10 +364,38 @@ button {
   line-height: 1.4;
 }
 
-.tela-numeros {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espaco-3);
+.tela-preco {
   font-weight: 700;
+}
+
+.beneficio {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--espaco-3);
+  margin-top: var(--espaco-2);
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-acao);
+  color: var(--cor-texto-na-acao);
+}
+
+.beneficio-rotulo {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.beneficio-destaque {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.beneficio-regras {
+  font-size: 0.875rem;
+  line-height: 1.3;
 }
