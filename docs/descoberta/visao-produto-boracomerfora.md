@@ -33,7 +33,7 @@
 
 - **Taxa de compartilhamento:** quem recebe recomendações e manda o link para alguém.
 - **Conversão do link compartilhado:** de quem recebe o link, quantos chegam ao fluxo do Comer Fora.
-- **Cliques em "ir para o iFood":** saída para o fluxo real.
+- **Aberturas da explicação do Comer Fora:** quantas vezes alguém abre a tela que explica como usar o benefício, vinda do feed ou do convite. Sem integração, não há botão que leve ao iFood.
 
 ## 3. Riscos e hipóteses a validar
 
@@ -55,3 +55,4 @@
 | 2 | 28/11/2026 | Fernando + Claude | Novo posicionamento: da descoberta de descontos para a descoberta de experiências por intenção (texto/voz), com recomendações explicadas, convite e votação em grupo, arquitetura híbrida (LLM + motor de recomendação), MVP sem login, quatro pilares e três hipóteses de negócio. O selo por indicação fica em aberto |
 | 3 | 28/11/2026 | Fernando + Claude | Recomendações em feed vertical em tela cheia (estilo TikTok) com curtir para montar o convite; identidade visual própria, separada da do iFood; votação confirmada fora do MVP, porque há personas que saem em casal ou sozinhas; o protótipo adianta a votação |
 | 4 | 28/11/2026 | Fernando | Simplificação do documento para ser apenas a visão do produto e as métricas |
+| 5 | 28/11/2026 | Fernando + Claude | A terceira métrica passa de cliques em "ir para o iFood" para aberturas da explicação do Comer Fora (spec da versão funcional, v7) |

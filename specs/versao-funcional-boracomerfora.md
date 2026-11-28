@@ -9,7 +9,7 @@
 | Ferramenta | Claude Code |
 | Autor | Fernando Ayach |
 | Data | 28/11/2026 |
-| Versão | 8 |
+| Versão | 9 |
 
 ## Prompt original
 
@@ -86,7 +86,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
    - onde.
 
    O que não foi dito aparece como "sem preferência".
-3. **Feed vertical em tela cheia:** até 8 experiências abertas no horário pedido, na ordem do ranking do LLM. Cada uma traz:
+3. **Feed vertical em tela cheia:** o "Entendi assim" fica num botão no topo do feed, e o feed traz até 8 experiências abertas no horário pedido, na ordem do ranking do LLM. Cada uma traz:
    - título de experiência, narrativa e "Por que combina";
    - nível de compatibilidade;
    - preço por pessoa e distância;
@@ -219,7 +219,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
   - oferta do Comer Fora: tipo (2 por 1 ou % no salão), valor, dias e horários em que vale, e regras em texto;
   - foto e crédito.
 - **Dados simulados:** oferta, preço, horário e narrativas são simulados. Uma faixa fixa em todas as telas avisa: "Dados simulados: ofertas e preços não são reais". O mesmo aviso vai na descrição da prévia Open Graph (P19).
-- **Fotos:** uma por restaurante, com licença livre (Wikimedia Commons ou Unsplash), só comida e ambiente, sem pessoas identificáveis. Convertidas para WebP, servidas pelo Worker, com um arquivo de créditos ao lado. As 9 fotos do protótipo são reaproveitadas.
+- **Fotos:** uma por restaurante (lugares parecidos podem repetir a mesma foto), com licença livre (Wikimedia Commons ou Unsplash), só comida e ambiente, sem pessoas identificáveis. Convertidas para WebP, servidas pelo Worker, com um arquivo de créditos ao lado. As 9 fotos do protótipo são reaproveitadas.
 - **Bairros de referência:** uma lista de bairros e pontos de Campo Grande com coordenadas, como Centro, UFMS, Afonso Pena, Chácara Cachoeira e Rui Barbosa. Ela é a única fonte para o "onde" do LLM e para o bairro mais próximo da origem (DRY).
 
 ### Regras de negócio determinísticas
@@ -240,22 +240,22 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 - **Entrada:** o título e o campo "Sua vontade" ficam no topo. Embaixo, os 4 momentos são um baralho de cartas com foto (Motion). Tocar na carta escolhe o momento e preenche o campo. Arrastar para o lado, ou usar as setas do teclado, mostra outra carta. Na primeira carta, uma mexidinha lateral sinaliza que dá para arrastar, e ela não aparece com `prefers-reduced-motion`.
 - **Tokens:** as cores, os espaçamentos e os raios vivem como variáveis CSS num único lugar, e os componentes só usam os tokens. Sem biblioteca de componentes. O contraste mínimo é AA.
 - **O que fica de fora:** o vermelho do iFood. A marca iFood só aparece onde o produto leva ao iFood.
-- **Formato:** mobile-first. No desktop, a aplicação fica centralizada numa coluna com largura de celular.
+- **Formato:** mobile-first. No computador (a partir de 900 px), layout de revista: a entrada vira capa, com título grande, campo em pílula e os 4 momentos lado a lado no lugar do baralho; o feed mostra a foto à esquerda e o texto à direita, com a posição (01 / 05).
 - **Feed:** rolagem vertical com encaixe (CSS scroll-snap) e foto em tela cheia com degradê. As informações ficam embaixo à esquerda e as ações (curtir e "Comer Fora") numa linha logo abaixo do benefício. Curtir não redesenha o feed nem perde a posição da rolagem.
 - **Telas, por rota:**
   - Entrada;
-  - Feed, em que o "Entendi assim" é a primeira tela;
-  - Plano do convite;
-  - Convite aberto, por ID;
-  - Seguir para o Comer Fora;
-  - Métricas.
+  - Feed;
+  - Convite aberto, por ID (`/c/:id`);
+  - Métricas (`/metricas`).
 
-  Usar rotas permite que o link do convite e o botão voltar do navegador funcionem.
+  O link do convite e /metricas têm rota própria. O "Entendi assim" e o Comer Fora abrem em gaveta (`<dialog>`, fecha com Esc ou tocando fora), por cima do feed.
+- **"Entendi assim":** um botão flutuante no canto superior direito do feed, com quantas dimensões foram entendidas, abre a gaveta com as dimensões e o "sem preferência".
 - **Voz (P11):** Web Speech API em pt-BR. Quando a fala termina, o texto vai para o campo e a busca roda sozinha. Sem suporte, o botão não aparece.
 - **Localização (P7, revista na v5):** o GPS é pedido ao tocar em buscar, e não ao abrir a página. Se a pessoa negar, se der erro ou se a posição estiver a mais de 30 km do centro de Campo Grande, a busca segue sem origem: o feed mostra o bairro de cada lugar e nenhuma distância. Se o pedido citar um lugar ("perto da faculdade"), o "onde" do LLM vale mais que o GPS e as distâncias são medidas de lá.
 - **Compartilhar (P4):** a folha nativa de compartilhar quando existir. Caso contrário, um botão wa.me com o texto pronto e um botão "copiar link".
 - **Prévia Open Graph:** ao servir a página de um convite, o Worker injeta título, descrição (plano e aviso de dados simulados) e a foto da primeira opção no HTML, sem renderizar o React no servidor.
-- **Seguir para o Comer Fora (P6, revista na v7):** o botão "Comer Fora" abre uma tela com o restaurante, a oferta, as regras, a validade no horário e um passo a passo do resgate em 3 itens, tirado do blog de parceiros do iFood. No topo, um aviso diz que a oferta, as regras e os preços são fictícios. Não há botão que abra o iFood.
+- **Capa do convite:** um mosaico com as fotos das opções, um painel branco com o plano e os lugares, e o botão "Ver as N opções", que rola até a primeira.
+- **Seguir para o Comer Fora (P6, revista na v7):** o botão "Comer Fora" abre uma gaveta com o restaurante, a oferta, as regras, a validade no horário e um passo a passo do resgate em 3 itens, tirado do blog de parceiros do iFood. No topo, um aviso diz que a oferta, as regras e os preços são fictícios. Não há botão que abra o iFood.
 
 ### Convite (P3)
 
@@ -340,7 +340,7 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
   - com o fake falhando, aparece "tentar de novo" com o texto preservado;
   - a 11ª busca no mesmo minuto mostra a mensagem de limite.
 
-#### Issue 3. Onde estou e como chegar
+#### Issue 3. Onde estou
 - **Objetivo:** distâncias reais a partir da pessoa.
 - **Inclui:**
   - o GPS no momento da busca;
@@ -383,12 +383,12 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 #### Issue 7. Curtir e convidar
 - **Objetivo:** montar um convite real e mandá-lo para alguém que o abre sem login.
 - **Inclui:**
-  - o ❤️ na barra lateral, sem perder a rolagem;
-  - o botão flutuante "Convidar para o rolê (n)", liberado de 1 a 3 curtidas;
+  - o botão de curtir na linha de ações de cada tela, sem perder a rolagem;
+  - o botão flutuante "Convidar para o rolê (n)", liberado de 1 a 3 curtidas (v8);
   - a tela do plano, pré-preenchida;
   - a rota de criar e ler convite no KV, com 30 dias;
   - a folha de compartilhar, com wa.me e "copiar link" como alternativa;
-  - a página do convite com o plano e as opções em feed;
+  - a página do convite com a capa (plano e mosaico) e as opções em feed;
   - a prévia Open Graph com o aviso;
   - a tela de convite expirado ou inexistente.
 - **Aceite:**
@@ -443,7 +443,7 @@ Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
 - **E2E fino (Playwright):** um teste por issue, com o caminho feliz que o Fernando veria. Roda contra o Worker local com o fake e em largura de celular. A voz (issue 5) e o GPS real ficam no roteiro manual. O GPS é simulado no Playwright pela permissão de geolocalização.
 - **Smoke manual com o LLM real:** a cada entrega que mexe na recomendação, no link de desenvolvimento, o Fernando roda os pedidos das 4 jornadas e confere o "Entendi assim" e o feed. Esse é o único lugar onde a qualidade do LLM é avaliada.
 - **CI:** o lint, o typecheck, a API e o E2E rodam localmente antes de cada commit e no Actions a cada push na main. Não há PR nem bloqueio de deploy (v3).
-- **Precedentes:** não há testes automatizados no repositório. O roteiro manual da spec do protótipo serve de base para os cenários de E2E.
+- **Precedentes:** quando a spec foi escrita, não havia testes automatizados no repositório. O roteiro manual da spec do protótipo serve de base para os cenários de E2E.
 
 ## Fora de escopo
 
@@ -484,3 +484,4 @@ Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
 | 6 | 28/11/2026 | Fernando + Claude | P8 revista: sai o "Como chegar", redundante com o mapa do Comer Fora no iFood |
 | 7 | 28/11/2026 | Fernando + Claude | P6 revista: a issue 8 vira só uma tela que explica o Comer Fora, com aviso de dados fictícios e sem botão para o iFood. P10 revista: a issue 9 (lembrar sem login) sai do MVP. A métrica de cliques passa a contar aberturas dessa tela |
 | 8 | 28/11/2026 | Fernando + Claude | O convite libera com 1 curtida (antes, 2). Métricas: a tabela de eventos do D1 é criada pelo próprio Worker na primeira gravação, porque o Workers Builds não roda migrations |
+| 9 | 28/11/2026 | Fernando + Claude | Alinhada ao que foi entregue: "Entendi assim" em gaveta, e não como primeira tela; layout de revista no computador (900 px); Comer Fora em gaveta, sem rota própria; curtir na linha de ações; capa do convite com mosaico; fotos podem se repetir entre lugares; issue 3 sem "como chegar" |
