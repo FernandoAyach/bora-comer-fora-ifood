@@ -9,7 +9,7 @@
 | Ferramenta | Claude Code |
 | Autor | Fernando Ayach |
 | Data | 28/11/2026 |
-| Versão | 3 |
+| Versão | 4 |
 
 ## Prompt original
 
@@ -38,7 +38,7 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 | P9 | Oportunidades das jornadas (parte 1) | **Economia em reais** e **funcionamento e datas**. Entram. Custo total da saída e corrigir o "Entendi assim" ficam de fora |
 | P10 | Oportunidades das jornadas (parte 2) | **Guardar curtidas sem login** entra. "Já conheço", tags práticas e tempo a pé no topo ficam de fora |
 | P11 | Como funciona a voz? | Reconhecimento de fala do navegador (Web Speech API) em pt-BR. Sem suporte, o botão some |
-| P12 | Direção visual | **Noite na cidade**: grafite #141318, limão #C6F432 para a ação, lilás #B49CFF de apoio, off-white #F4F1EA para o texto, tipografia Bricolage Grotesque |
+| P12 | Direção visual | **Noite na cidade**: grafite #141318, limão #C6F432 para a ação, lilás #B49CFF de apoio, off-white #F4F1EA para o texto, tipografia Bricolage Grotesque. **Revista na v4:** o Fernando não gostou e escolheu, entre 5 variantes de um protótipo, a identidade **Baralho**: fundo branco, texto #0B0B0C, ação em âmbar #FFB200, tipografia Space Grotesk, e os momentos como cartas com foto que se arrastam |
 | P13 | Stack e hospedagem | Vite + React + TypeScript, servidos como assets de um Cloudflare Worker, que também expõe a API e a prévia do link |
 | P14 | Qual modelo? | "Deixe configurável, usando o api client do openrouter" |
 | P15 | Como proteger o link público? | Rate limit por IP no Worker e teto de gasto na chave do OpenRouter. Sem login |
@@ -74,7 +74,7 @@ As jornadas pedem coisas que o protótipo não faz:
 
 ## Solução
 
-Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimento da Cloudflare, com identidade própria "Noite na cidade". O fluxo segue a visão e as jornadas:
+Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimento da Cloudflare, com identidade própria "Baralho". O fluxo segue a visão e as jornadas:
 
 1. **Contar a vontade:** texto livre, voz ou um dos 4 atalhos de momento (Com os amigos, Encontro a dois, Matar uma vontade, Sair da rotina).
 2. **"Entendi assim":** o LLM devolve as dimensões que entendeu:
@@ -243,7 +243,8 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 
 ### Interface e identidade (P12)
 
-- **Paleta "Noite na cidade":** fundo grafite #141318, ação em limão #C6F432, apoio em lilás #B49CFF e texto em off-white #F4F1EA. A tipografia é Bricolage Grotesque, grande e condensada nos títulos.
+- **Paleta "Baralho":** fundo branco #FFFFFF, superfície #F4F4F5, texto #0B0B0C, texto suave #52525B e ação em âmbar #FFB200, sempre com texto escuro por cima. Texto branco só sobre foto com degradê. A tipografia é Space Grotesk.
+- **Entrada:** o título e o campo "Sua vontade" ficam no topo. Embaixo, os 4 momentos são um baralho de cartas com foto (Motion). Tocar na carta escolhe o momento e preenche o campo. Arrastar para o lado, ou usar as setas do teclado, mostra outra carta. Na primeira carta, uma mexidinha lateral sinaliza que dá para arrastar, e ela não aparece com `prefers-reduced-motion`.
 - **Tokens:** as cores, os espaçamentos e os raios vivem como variáveis CSS num único lugar, e os componentes só usam os tokens. Sem biblioteca de componentes. O contraste mínimo é AA.
 - **O que fica de fora:** o vermelho do iFood. A marca iFood só aparece onde o produto leva ao iFood.
 - **Formato:** mobile-first. No desktop, a aplicação fica centralizada numa coluna com largura de celular.
@@ -494,3 +495,4 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 | 1 | 28/11/2026 | Fernando + Claude | Spec gerada a partir do grilling (P1 a P22 e o seam), com o plano em 10 issues verticais |
 | 2 | 28/11/2026 | Fernando + Claude | P22 revista: o deploy passa do GitHub Actions para o Workers Builds, ligado pelo Fernando no painel da Cloudflare. O Actions só testa, e o check `verificar` vira obrigatório para o merge |
 | 3 | 28/11/2026 | Fernando + Claude | Sem PR por issue: cada issue vai direto para a main e o Fernando avalia na conversa. Saem o preview por PR e a proteção da main |
+| 4 | 28/11/2026 | Fernando + Claude | P12 revista: sai "Noite na cidade" e entra a identidade "Baralho", escolhida entre 5 variantes de protótipo (branch `prototipo/identidade-visual`) |

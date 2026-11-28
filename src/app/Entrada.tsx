@@ -1,57 +1,50 @@
-import { useState, type FormEvent } from "react";
-import { MOMENTOS } from "./momentos";
+import { useRef, useState, type FormEvent } from "react";
+import { Baralho } from "./Baralho";
 
 export function Entrada() {
   const [pedido, setPedido] = useState("");
   const [enviado, setEnviado] = useState(false);
+  const formulario = useRef<HTMLFormElement>(null);
 
   function enviar(evento: FormEvent) {
     evento.preventDefault();
     setEnviado(true);
   }
 
+  function escolherMomento(pedidoDoMomento: string) {
+    setPedido(pedidoDoMomento);
+    const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    formulario.current?.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "center" });
+  }
+
   return (
     <section className="entrada">
-      <header className="entrada-topo">
-        <p className="marca">
-          <span className="marca-bora">bora</span>comerfora
-        </p>
-        <h1 className="titulo">qual é a vontade de hoje?</h1>
-        <p className="subtitulo">Você diz o que está a fim de viver. A gente encontra onde.</p>
-      </header>
+      <h1 className="titulo">qual é a vontade de hoje?</h1>
 
-      <form className="pedido" onSubmit={enviar}>
+      <form ref={formulario} className="pedido" onSubmit={enviar}>
         <label className="rotulo" htmlFor="pedido">
           Sua vontade
         </label>
         <textarea
           id="pedido"
+          name="pedido"
           className="campo"
-          rows={4}
+          rows={2}
           maxLength={500}
-          placeholder="Ex.: quero comer uma massa e tomar um vinho com minha namorada"
+          autoComplete="off"
+          placeholder="Ex.: massa e vinho com minha namorada…"
           value={pedido}
           onChange={(evento) => setPedido(evento.target.value)}
         />
-        <button className="botao-principal" type="submit" disabled={!pedido.trim()}>
-          Bora!
-        </button>
         <p className="nota" aria-live="polite">
           {enviado && "A busca chega na próxima versão."}
         </p>
+        <button className="botao-principal" type="submit" disabled={!pedido.trim()}>
+          Bora!
+        </button>
       </form>
 
-      <h2 className="rotulo">Ou escolha um momento</h2>
-      <ul className="momentos">
-        {MOMENTOS.map((momento) => (
-          <li key={momento.rotulo}>
-            <button className="momento" type="button" onClick={() => setPedido(momento.pedido)}>
-              <span aria-hidden="true">{momento.emoji}</span>
-              {momento.rotulo}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <Baralho aoEscolher={escolherMomento} />
     </section>
   );
 }

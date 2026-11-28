@@ -10,3 +10,13 @@ test("a entrada convida a contar a vontade e avisa que os dados são simulados",
 
   await expect(page.getByLabel(/sua vontade/i)).toHaveValue(/sair com meus amigos/i);
 });
+
+test("o baralho troca de momento pelas setas do teclado", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("button", { name: /com os amigos/i }).focus();
+  await page.keyboard.press("ArrowRight");
+
+  await expect(page.getByRole("button", { name: /encontro a dois/i })).toBeVisible();
+  await expect(page.getByText("2/4")).toBeVisible();
+});
