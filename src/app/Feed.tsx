@@ -30,10 +30,6 @@ interface TelaDaExperienciaProps {
 
 const doisDigitos = (numero: number) => String(numero).padStart(2, "0");
 
-/** Link universal do Google Maps: abre o app de mapas instalado, com a rota a pé. */
-const rotaAPe = ({ nome, bairro }: Experiencia) =>
-  `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(`${nome}, ${bairro}, Campo Grande - MS`)}`;
-
 function TelaDaExperiencia({ experiencia, posicao, total }: TelaDaExperienciaProps) {
   const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, distanciaEmMetros, oferta } = experiencia;
 
@@ -58,9 +54,6 @@ function TelaDaExperiencia({ experiencia, posicao, total }: TelaDaExperienciaPro
           {distanciaEmMetros !== null && ` · ${distancia(distanciaEmMetros)}`}
         </p>
         <Beneficio oferta={oferta} />
-        <a className="como-chegar" href={rotaAPe(experiencia)} target="_blank" rel="noopener noreferrer">
-          Como chegar
-        </a>
       </div>
     </article>
   );

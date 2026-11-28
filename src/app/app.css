@@ -510,15 +510,6 @@ button {
   font-weight: 700;
 }
 
-.como-chegar {
-  justify-self: start;
-  padding: var(--espaco-2) var(--espaco-4);
-  border: 1.5px solid currentColor;
-  border-radius: var(--raio-pilula);
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
-}
 
 /* Computador: entrada como capa e feed como revista (variante B do protótipo). */
 @media (min-width: 900px) {

@@ -1,14 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("do Centro, a distância é medida do GPS e Como chegar abre a rota a pé", async ({ page }) => {
+test("do Centro, a distância é medida do GPS", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera");
   await page.getByRole("button", { name: "Bora!" }).click();
 
-  const primeira = page.getByRole("article").first();
-  await expect(primeira).toContainText("R$ 25 por pessoa · 790 m");
-  const rota = primeira.getByRole("link", { name: "Como chegar" });
-  await expect(rota).toHaveAttribute("href", /google\.com\/maps\/dir\/.*travelmode=walking.*Pastel/);
+  await expect(page.getByRole("article").first()).toContainText("R$ 25 por pessoa · 790 m");
 });
 
 test("perto da faculdade, o onde é a UFMS e a distância é medida de lá", async ({ page }) => {

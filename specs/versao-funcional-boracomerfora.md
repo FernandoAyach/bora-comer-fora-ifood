@@ -9,7 +9,7 @@
 | Ferramenta | Claude Code |
 | Autor | Fernando Ayach |
 | Data | 28/11/2026 |
-| Versão | 5 |
+| Versão | 6 |
 
 ## Prompt original
 
@@ -34,7 +34,7 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 | P5 | As três métricas da visão são medidas? | Sim, com contadores próprios e anônimos e uma página /metricas |
 | P6 | O que "Seguir para o Comer Fora" faz? | Tela com a oferta, as regras e um passo a passo do resgate, e um botão que abre o iFood. O clique conta como métrica |
 | P7 | Como saber onde a pessoa está? | GPS do navegador. Se a pessoa negar ou estiver fora de Campo Grande, ela escolhe um bairro numa lista. O LLM também entende "perto da faculdade". **Revista na v5:** sem seletor de bairro. Sem GPS, o feed só mostra o bairro de cada lugar, sem distância |
-| P8 | E o mapa? | Sem mapa embutido. Um botão "Como chegar" abre a rota a pé no app de mapas |
+| P8 | E o mapa? | Sem mapa embutido. Um botão "Como chegar" abre a rota a pé no app de mapas. **Revista na v6:** sai o "Como chegar", porque o Comer Fora já tem o mapa no iFood |
 | P9 | Oportunidades das jornadas (parte 1) | **Economia em reais** e **funcionamento e datas**. Entram. Custo total da saída e corrigir o "Entendi assim" ficam de fora |
 | P10 | Oportunidades das jornadas (parte 2) | **Guardar curtidas sem login** entra. "Já conheço", tags práticas e tempo a pé no topo ficam de fora |
 | P11 | Como funciona a voz? | Reconhecimento de fala do navegador (Web Speech API) em pt-BR. Sem suporte, o botão some |
@@ -130,7 +130,6 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 20. Como Home Office, eu quero ver se o benefício vale no horário que pedi, para que eu não descubra a regra só no caixa.
 21. Como qualquer pessoa, eu quero ver o preço por pessoa e a distância em cada tela, para que eu saiba se o lugar cabe no meu bolso e no meu tempo.
 22. Como pessoa que não se convenceu com as 8 primeiras, eu quero tocar em "mostrar mais 8" no fim do feed, para que eu explore sem refazer o pedido.
-23. Como Home Office, eu quero tocar em "Como chegar" e abrir a rota a pé no app de mapas, para que eu saia direto.
 24. Como qualquer pessoa, eu quero que, se o sistema falhar, o meu pedido continue escrito e haja um botão de tentar de novo, para que eu não tenha que digitar tudo outra vez.
 25. Como qualquer pessoa, eu quero saber em todas as telas que os dados são simulados, para que eu não chegue a um restaurante esperando uma oferta que não existe.
 
@@ -248,7 +247,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 - **Tokens:** as cores, os espaçamentos e os raios vivem como variáveis CSS num único lugar, e os componentes só usam os tokens. Sem biblioteca de componentes. O contraste mínimo é AA.
 - **O que fica de fora:** o vermelho do iFood. A marca iFood só aparece onde o produto leva ao iFood.
 - **Formato:** mobile-first. No desktop, a aplicação fica centralizada numa coluna com largura de celular.
-- **Feed:** rolagem vertical com encaixe (CSS scroll-snap) e foto em tela cheia com degradê. As informações ficam embaixo à esquerda e as ações (❤️ curtir, "Como chegar", "Comer Fora") numa barra lateral direita. Curtir não redesenha o feed nem perde a posição da rolagem.
+- **Feed:** rolagem vertical com encaixe (CSS scroll-snap) e foto em tela cheia com degradê. As informações ficam embaixo à esquerda e as ações (❤️ curtir e "Comer Fora") numa barra lateral direita. Curtir não redesenha o feed nem perde a posição da rolagem.
 - **Telas, por rota:**
   - Entrada;
   - Feed, em que o "Entendi assim" é a primeira tela;
@@ -260,7 +259,6 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
   Usar rotas permite que o link do convite e o botão voltar do navegador funcionem.
 - **Voz (P11):** Web Speech API em pt-BR. Quando a fala termina, o texto vai para o campo e a busca roda sozinha. Sem suporte, o botão não aparece.
 - **Localização (P7, revista na v5):** o GPS é pedido ao tocar em buscar, e não ao abrir a página. Se a pessoa negar, se der erro ou se a posição estiver a mais de 30 km do centro de Campo Grande, a busca segue sem origem: o feed mostra o bairro de cada lugar e nenhuma distância. Se o pedido citar um lugar ("perto da faculdade"), o "onde" do LLM vale mais que o GPS e as distâncias são medidas de lá.
-- **Como chegar (P8):** um link universal do Google Maps com o destino e o modo a pé, que abre o app de mapas instalado.
 - **Compartilhar (P4):** a folha nativa de compartilhar quando existir. Caso contrário, um botão wa.me com o texto pronto e um botão "copiar link".
 - **Prévia Open Graph:** ao servir a página de um convite, o Worker injeta título, descrição (plano e aviso de dados simulados) e a foto da primeira opção no HTML, sem renderizar o React no servidor.
 - **Seguir para o Comer Fora (P6):** a tela mostra o restaurante, o plano (se veio de um convite), a oferta e as regras, e um passo a passo do resgate em 3 itens. O botão "Abrir no iFood" abre o site ou o app do iFood. O produto não promete cair na página do restaurante, porque não há deep link público.
@@ -350,17 +348,15 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
   - a 11ª busca no mesmo minuto mostra a mensagem de limite.
 
 #### Issue 3. Onde estou e como chegar
-- **Objetivo:** distâncias reais a partir da pessoa e rota a pé.
+- **Objetivo:** distâncias reais a partir da pessoa.
 - **Inclui:**
   - o GPS no momento da busca;
   - sem GPS (negação, erro ou posição fora de Campo Grande), o feed mostra só o bairro de cada lugar;
   - o "onde" interpretado ("perto da faculdade" vira UFMS) com prioridade sobre o GPS;
-  - a distância por haversine em cada tela;
-  - o botão "Como chegar".
+  - a distância por haversine em cada tela.
 - **Aceite:**
   - testando de fora de Campo Grande, o feed aparece com o bairro de cada lugar e sem distância;
-  - "perto da faculdade" mostra no "Entendi assim" o onde = UFMS e distâncias medidas de lá;
-  - "Como chegar" abre a rota a pé.
+  - "perto da faculdade" mostra no "Entendi assim" o onde = UFMS e distâncias medidas de lá.
 
 #### Issue 4. Quando e quanto
 - **Objetivo:** recomendar só o que está aberto no momento pedido e mostrar a economia em reais.
@@ -468,7 +464,7 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 - **Selo por indicação, check-in e cartela:** não fazem parte da visão v4.
 - **Estimativa do custo total da saída** (10%, estacionamento, orçamento "com tudo") e **correção do "Entendi assim" com um toque**: o P9 deixou as duas de fora.
 - **Outras oportunidades das jornadas:** "já conheço", tags práticas, "com criança" como restrição e tempo a pé no topo, que o P10 deixou de fora. O LLM ainda pode usar "com criança" na interpretação e no ranking, mas não há tag nem filtro dedicado.
-- **Mapas:** mapa embutido e mapa ilustrativo.
+- **Mapas:** mapa embutido, mapa ilustrativo e rota a pé (o Comer Fora já tem o mapa no iFood).
 - **Voz no servidor:** transcrição por Whisper.
 - **Dados e integrações reais:** integração com o iFood (restaurantes, ofertas, deep link para o Comer Fora), Google Places e reserva de mesa.
 - **Contas:** login, conta e sincronização entre aparelhos.
@@ -497,3 +493,4 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 | 3 | 28/11/2026 | Fernando + Claude | Sem PR por issue: cada issue vai direto para a main e o Fernando avalia na conversa. Saem o preview por PR e a proteção da main |
 | 4 | 28/11/2026 | Fernando + Claude | P12 revista: sai "Noite na cidade" e entra a identidade "Baralho", escolhida entre 5 variantes de protótipo (branch `prototipo/identidade-visual`) |
 | 5 | 28/11/2026 | Fernando + Claude | P7 revista: sai o seletor de bairro. Sem GPS, o feed mostra o bairro de cada lugar, sem distância |
+| 6 | 28/11/2026 | Fernando + Claude | P8 revista: sai o "Como chegar", redundante com o mapa do Comer Fora no iFood |
