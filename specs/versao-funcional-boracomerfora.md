@@ -9,7 +9,7 @@
 | Ferramenta | Claude Code |
 | Autor | Fernando Ayach |
 | Data | 28/11/2026 |
-| Versão | 1 |
+| Versão | 2 |
 
 ## Prompt original
 
@@ -48,7 +48,7 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 | P19 | Nomes reais num link público? | Restaurantes **reais com aviso** de dados simulados em todas as telas e na prévia do link |
 | P20 | Deploy | Criar GitHub com CI (muda a decisão de 26/11 de não usar GitHub) |
 | P21 | Onde ficam as issues? | Na spec e no GitHub. As issues são criadas com `gh` depois da aprovação |
-| P22 | Como o CI publica? | GitHub Actions, repositório privado. Preview por PR e deploy no link fixo de desenvolvimento quando o código entra na main |
+| P22 | Como o CI publica? | GitHub Actions, repositório privado. Preview por PR e deploy no link fixo de desenvolvimento quando o código entra na main. **Revista na v2:** o Fernando ligou o repositório ao Workers Builds pelo painel da Cloudflare e escolheu que ele publique. O Actions só testa |
 | Seam | Onde os testes tocam o sistema | A API HTTP do Worker como seam principal, mais um E2E fino por issue com o caminho feliz. O OpenRouter é trocado por um fake com respostas gravadas |
 
 **Padrões do Claude, aceitos junto com o entendimento compartilhado:**
@@ -301,11 +301,12 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 ### Repositório e CI (P20, P21, P22)
 
 - **GitHub:** repositório privado no GitHub, com o histórico atual (documentos e diário juntos).
-- **Workflow do GitHub Actions:**
-  - **Em todo PR:** instala, roda lint, typecheck, testes de API e E2E e publica uma versão de preview (`wrangler versions upload`). A URL do preview vai num comentário no PR;
-  - **Na main:** faz o mesmo e publica no link fixo de desenvolvimento (`<nome>.workers.dev`).
-- **Segredos do GitHub:** o token e o account ID da Cloudflare. A chave do OpenRouter fica como secret do Worker, configurada uma vez com wrangler.
-- **Passos que só o Fernando pode fazer:** criar a conta e o token da Cloudflare, criar a chave do OpenRouter com teto e autorizar o `gh`. Eles entram como checklist na issue 1.
+- **Testes no GitHub Actions:** em todo PR e na main, instala e roda lint, typecheck, testes de API e E2E. O check `verificar` é obrigatório para o merge (proteção da main), e é isso que garante que só código testado chega ao link fixo.
+- **Deploy no Workers Builds** (P22 revista): o repositório está ligado ao Worker `bora-comer-fora-ifood` pelo painel da Cloudflare, com diretório raiz `src`.
+  - **Em todo PR:** a Cloudflare publica uma versão de preview e comenta a URL no PR;
+  - **Na main:** publica no link fixo de desenvolvimento (`bora-comer-fora-ifood.<conta>.workers.dev`).
+- **Segredos:** nenhum no GitHub. A chave do OpenRouter fica como secret do Worker, configurada uma vez pelo painel ou com wrangler.
+- **Passos que só o Fernando pode fazer:** ajustar o diretório raiz no Workers Builds, proteger a main exigindo o `verificar`, criar a chave do OpenRouter com teto e autorizar o `gh`. Eles entram como checklist na issue 1.
 - **Issues:** cada issue abaixo vira uma issue no GitHub, criada com `gh` depois da aprovação desta spec, e é entregue num PR com preview.
 
 ### Plano de implementação: issues verticais
@@ -321,7 +322,7 @@ Cada issue termina com uma versão publicada que o Fernando testa pelo preview d
   - a tela de entrada (campo, os 4 atalhos e o botão "Bora!", ainda sem buscar);
   - a faixa de dados simulados;
   - uma rota de saúde na API;
-  - o workflow do Actions com lint, typecheck, testes, preview por PR e deploy na main;
+  - o workflow do Actions com lint, typecheck e testes, e o Workers Builds com preview por PR e deploy na main;
   - a infraestrutura de testes (pool de Workers no Vitest e Playwright);
   - o checklist dos passos manuais do Fernando.
 - **Aceite:**
@@ -458,7 +459,7 @@ Cada issue termina com uma versão publicada que o Fernando testa pelo preview d
   - **métricas:** as fórmulas com eventos de criador e de convidado.
 - **E2E fino (Playwright):** um teste por issue, com o caminho feliz que o Fernando veria. Roda contra o Worker local com o fake e em largura de celular. A voz (issue 5) e o GPS real ficam no roteiro manual. O GPS é simulado no Playwright pela permissão de geolocalização.
 - **Smoke manual com o LLM real:** em cada preview de PR que mexe na recomendação, o Fernando roda os pedidos das 4 jornadas e confere o "Entendi assim" e o feed. Esse é o único lugar onde a qualidade do LLM é avaliada.
-- **CI:** o lint, o typecheck, a API e o E2E rodam em todo PR e bloqueiam o deploy se falharem.
+- **CI:** o lint, o typecheck, a API e o E2E rodam em todo PR e bloqueiam o merge se falharem. O preview de um PR com teste quebrado ainda é publicado pelo Workers Builds, mas não chega à main.
 - **Precedentes:** não há testes automatizados no repositório. O roteiro manual da spec do protótipo serve de base para os cenários de E2E.
 
 ## Fora de escopo
@@ -492,3 +493,4 @@ Cada issue termina com uma versão publicada que o Fernando testa pelo preview d
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Spec gerada a partir do grilling (P1 a P22 e o seam), com o plano em 10 issues verticais |
+| 2 | 28/11/2026 | Fernando + Claude | P22 revista: o deploy passa do GitHub Actions para o Workers Builds, ligado pelo Fernando no painel da Cloudflare. O Actions só testa, e o check `verificar` vira obrigatório para o merge |

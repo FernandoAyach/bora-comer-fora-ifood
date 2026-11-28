@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "boracomerfora",
+  "name": "bora-comer-fora-ifood",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-20",
   "assets": {
