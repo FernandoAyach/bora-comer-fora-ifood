@@ -1,8 +1,9 @@
 // Regras determinísticas: o LLM escolhe e escreve, o código calcula.
-import type { Economia, Entendimento } from "../shared/contrato";
+import type { Economia } from "../shared/contrato";
+import { diaDaSemana } from "../shared/plano";
 
 const FUSO = "America/Campo_Grande";
-const DATA_HORA = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/;
+const DATA_HORA = /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/;
 const FORMATO_DATA_HORA = new Intl.DateTimeFormat("sv-SE", { timeZone: FUSO, dateStyle: "short", timeStyle: "short" });
 
 /** Dia da semana (0 é domingo) e minuto do dia, no fuso de Campo Grande. */
@@ -16,15 +17,15 @@ export const agoraEmCampoGrande = (agora = new Date()) => FORMATO_DATA_HORA.form
 
 export const dataHoraValida = (dataHora: string | null) => (dataHora && DATA_HORA.test(dataHora) ? dataHora : null);
 
-export function momentoDe(dataHora: string): Momento {
-  const [, ano, mes, dia, hora, minuto] = DATA_HORA.exec(dataHora)!.map(Number);
-  return { dia: new Date(Date.UTC(ano!, mes! - 1, dia)).getUTCDay(), minuto: hora! * 60 + minuto! };
-}
-
 const minutos = (hora: string) => {
   const [h, m] = hora.split(":").map(Number);
   return h! * 60 + m!;
 };
+
+export function momentoDe(dataHora: string): Momento {
+  const [data, hora] = dataHora.split("T");
+  return { dia: diaDaSemana(data!), minuto: minutos(hora!) };
+}
 
 /** "11:00-15:00 18:00-23:00" vira [[660, 900], [1080, 1380]]. */
 const intervalos = (dia: string | undefined) =>
@@ -39,14 +40,6 @@ export function abertoEm(horarios: string[], { dia, minuto }: Momento): boolean 
   const hoje = intervalos(horarios[dia]).some(([abre, fecha]) => minuto >= abre && (passaDaMeiaNoite(abre, fecha) || minuto < fecha));
   const restoDeOntem = intervalos(horarios[(dia + 6) % 7]).some(([abre, fecha]) => passaDaMeiaNoite(abre, fecha) && minuto < fecha);
   return hoje || restoDeOntem;
-}
-
-const GRUPO_POR_COMPANHIA: Record<string, number> = { sozinho: 1, "a dois": 2 };
-const GRUPO_PADRAO = 4;
-
-export function tamanhoDoGrupo({ grupo, companhia }: Entendimento): number {
-  if (grupo) return Math.max(1, Math.round(grupo));
-  return GRUPO_POR_COMPANHIA[companhia ?? ""] ?? GRUPO_PADRAO;
 }
 
 interface Oferta {

@@ -152,3 +152,21 @@ describe("onde", () => {
     expect(experiencias[0]!.distanciaEmMetros).toBeNull();
   });
 });
+
+describe("mostrar mais", () => {
+  it("não repete os já vistos e traz os que faltam", async () => {
+    const primeiras = await idsRecomendados("opções demais");
+    const { experiencias } = await recomendacao({ pedido: "opções demais", vistos: primeiras });
+    const novas = experiencias.map((experiencia) => experiencia.id);
+
+    expect(novas).toEqual(["burger-rocks", "mercearia-bar", "choppao", "imakay"]);
+    expect(novas.filter((id) => primeiras.includes(id))).toEqual([]);
+  });
+
+  it("devolve lista vazia, e não erro, quando acabaram as opções", async () => {
+    const resposta = await recomendar({ pedido: "só fantasma", vistos: ["safari-burger"] });
+
+    expect(resposta.status).toBe(200);
+    expect(((await resposta.json()) as Recomendacao).experiencias).toEqual([]);
+  });
+});

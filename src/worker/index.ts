@@ -1,5 +1,6 @@
 import { TAMANHO_MAXIMO_PEDIDO, type CodigoDeErro, type PedidoDeRecomendacao } from "../shared/contrato";
 import type { Coordenadas } from "../shared/lugar";
+import { criarConvite, lerConvite, paginaDoConvite } from "./convites";
 import { FalhaDoLlm, recomendar } from "./recomendar";
 
 const erro = (codigo: CodigoDeErro, status: number) => Response.json({ erro: codigo }, { status });
@@ -7,9 +8,13 @@ const erro = (codigo: CodigoDeErro, status: number) => Response.json({ erro: cod
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    const idDoConvite = /^\/(?:api\/convites|c)\/([\w-]{1,16})$/.exec(pathname)?.[1];
 
     if (pathname === "/api/saude") return Response.json({ status: "ok" });
     if (pathname === "/api/recomendar" && request.method === "POST") return rotaRecomendar(request, env);
+    if (pathname === "/api/convites" && request.method === "POST") return rotaCriarConvite(request, env);
+    if (idDoConvite && pathname.startsWith("/api/")) return rotaLerConvite(idDoConvite, env);
+    if (idDoConvite) return paginaDoConvite(idDoConvite, request, env);
 
     return erro("rota_inexistente", 404);
   },
@@ -32,13 +37,29 @@ async function rotaRecomendar(request: Request, env: Env): Promise<Response> {
   }
 }
 
+async function rotaCriarConvite(request: Request, env: Env): Promise<Response> {
+  const id = await criarConvite(await request.json().catch(() => null), env);
+  return id ? Response.json({ id }, { status: 201 }) : erro("convite_invalido", 400);
+}
+
+async function rotaLerConvite(id: string, env: Env): Promise<Response> {
+  const convite = await lerConvite(id, env);
+  return convite ? Response.json(convite) : erro("convite_inexistente", 404);
+}
+
 async function lerPedido(request: Request): Promise<PedidoDeRecomendacao | null> {
-  const corpo = (await request.json().catch(() => null)) as { pedido?: unknown; origem?: unknown } | null;
+  const corpo = (await request.json().catch(() => null)) as { pedido?: unknown; origem?: unknown; vistos?: unknown } | null;
   if (typeof corpo?.pedido !== "string") return null;
 
   const limpo = corpo.pedido.trim();
   if (!limpo || limpo.length > TAMANHO_MAXIMO_PEDIDO) return null;
-  return { pedido: limpo, origem: lerOrigem(corpo.origem) };
+  return { pedido: limpo, origem: lerOrigem(corpo.origem), vistos: lerVistos(corpo.vistos) };
+}
+
+const MAXIMO_DE_VISTOS = 100;
+
+function lerVistos(vistos: unknown): string[] {
+  return Array.isArray(vistos) ? vistos.filter((id): id is string => typeof id === "string").slice(0, MAXIMO_DE_VISTOS) : [];
 }
 
 /** Origem ausente ou inválida vira undefined, e a recomendação sai sem distâncias. */

@@ -9,7 +9,7 @@
 | Ferramenta | Claude Code |
 | Autor | Fernando Ayach |
 | Data | 28/11/2026 |
-| Versão | 6 |
+| Versão | 7 |
 
 ## Prompt original
 
@@ -32,11 +32,11 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 | P3 | O que acontece quando o amigo abre o link do convite? | Link real, salvo no servidor (KV), **sem votação**. Quem abre, sem login, vê o plano e as opções. A decisão acontece na conversa do grupo |
 | P4 | Como o convite chega ao WhatsApp? | Compartilhamento nativo (Web Share API). No desktop, wa.me e "copiar link". Prévia do link (Open Graph) com título e foto |
 | P5 | As três métricas da visão são medidas? | Sim, com contadores próprios e anônimos e uma página /metricas |
-| P6 | O que "Seguir para o Comer Fora" faz? | Tela com a oferta, as regras e um passo a passo do resgate, e um botão que abre o iFood. O clique conta como métrica |
+| P6 | O que "Seguir para o Comer Fora" faz? | Tela com a oferta, as regras e um passo a passo do resgate, e um botão que abre o iFood. O clique conta como métrica. **Revista na v7:** só uma tela que explica como usar o Comer Fora, com o aviso claro de dados fictícios. Sem o botão que abre o iFood; abrir a tela conta como métrica |
 | P7 | Como saber onde a pessoa está? | GPS do navegador. Se a pessoa negar ou estiver fora de Campo Grande, ela escolhe um bairro numa lista. O LLM também entende "perto da faculdade". **Revista na v5:** sem seletor de bairro. Sem GPS, o feed só mostra o bairro de cada lugar, sem distância |
 | P8 | E o mapa? | Sem mapa embutido. Um botão "Como chegar" abre a rota a pé no app de mapas. **Revista na v6:** sai o "Como chegar", porque o Comer Fora já tem o mapa no iFood |
 | P9 | Oportunidades das jornadas (parte 1) | **Economia em reais** e **funcionamento e datas**. Entram. Custo total da saída e corrigir o "Entendi assim" ficam de fora |
-| P10 | Oportunidades das jornadas (parte 2) | **Guardar curtidas sem login** entra. "Já conheço", tags práticas e tempo a pé no topo ficam de fora |
+| P10 | Oportunidades das jornadas (parte 2) | **Guardar curtidas sem login** entra. "Já conheço", tags práticas e tempo a pé no topo ficam de fora. **Revista na v7:** "Lembrar sem login" sai do MVP |
 | P11 | Como funciona a voz? | Reconhecimento de fala do navegador (Web Speech API) em pt-BR. Sem suporte, o botão some |
 | P12 | Direção visual | **Noite na cidade**: grafite #141318, limão #C6F432 para a ação, lilás #B49CFF de apoio, off-white #F4F1EA para o texto, tipografia Bricolage Grotesque. **Revista na v4:** o Fernando não gostou e escolheu, entre 5 variantes de um protótipo, a identidade **Baralho**: fundo branco, texto #0B0B0C, ação em âmbar #FFB200, tipografia Space Grotesk, e os momentos como cartas com foto que se arrastam |
 | P13 | Stack e hospedagem | Vite + React + TypeScript, servidos como assets de um Cloudflare Worker, que também expõe a API e a prévia do link |
@@ -64,7 +64,7 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 O BoraComerFora existe hoje como protótipo HTML local, com interpretação por palavras-chave, convite e WhatsApp simulados e nenhuma medição. Assim não dá para testar a proposta de verdade. Ninguém de fora consegue abrir o link, frases fora do vocabulário viram "sem preferência" e nenhuma das três métricas da visão pode ser observada:
 - taxa de compartilhamento;
 - conversão do link compartilhado;
-- cliques em "ir para o iFood".
+- aberturas da explicação do Comer Fora.
 
 As jornadas pedem coisas que o protótipo não faz:
 - a Universitária quer saber em reais quanto economiza;
@@ -95,9 +95,8 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 
    No fim do feed, "mostrar mais 8".
 4. **Curtir e convidar:** a pessoa curte de 2 a 3 lugares e define o plano (quando, horário, quantas pessoas). O link real vai pela folha de compartilhar do sistema. O amigo abre o link sem login, vê o plano e as opções e pode seguir para o Comer Fora.
-5. **Seguir para o Comer Fora:** uma tela com a oferta, as regras, o passo a passo do resgate e um botão que abre o iFood.
-6. **Lembrar sem login:** as curtidas e o último pedido ficam no navegador.
-7. **Medir:** eventos anônimos alimentam uma página /metricas com as três métricas da visão.
+5. **Seguir para o Comer Fora:** uma tela que explica como usar o Comer Fora, com a oferta, as regras, o passo a passo do resgate e o aviso de que os dados são fictícios.
+6. **Medir:** eventos anônimos alimentam uma página /metricas com as três métricas da visão.
 
 ## Histórias de usuário
 
@@ -145,17 +144,12 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 
 **Seguir para o Comer Fora**
 34. Como Escaldada do Caixa, eu quero ver a oferta, as regras e um passo a passo curto do resgate antes de sair de casa, para que eu tenha certeza de que o desconto vai funcionar.
-35. Como qualquer pessoa, eu quero um botão que abra o iFood a partir do restaurante escolhido, para que eu use o benefício no fluxo real.
 36. Como amigo convidado, eu quero seguir para o Comer Fora direto da página do convite, para que o grupo use o benefício depois de decidir na conversa.
-
-**Lembrar sem login**
-37. Como Universitária, eu quero que as minhas curtidas e o meu último pedido fiquem salvos no navegador, para que eu não refaça tudo no próximo rolê.
-38. Como qualquer pessoa, eu quero poder limpar o que ficou salvo, para que o navegador não guarde o que eu não quero.
 
 **Medição (Fernando como dono do produto)**
 39. Como Fernando, eu quero ver a taxa de compartilhamento (sessões que compartilharam um convite ÷ sessões que receberam um feed), para que eu valide a hipótese de que as pessoas mandam o link.
 40. Como Fernando, eu quero ver a conversão do link compartilhado (aberturas de convite por convidados que chegaram ao Comer Fora ÷ aberturas por convidados), para que eu saiba se o link traz gente ao fluxo.
-41. Como Fernando, eu quero ver os cliques em "ir para o iFood", para que eu meça a saída para o fluxo real.
+41. Como Fernando, eu quero ver quantas vezes a explicação do Comer Fora foi aberta, para que eu meça o interesse em seguir para o fluxo real.
 42. Como Fernando, eu quero que as aberturas do convite pelo próprio criador não contem como conversão, para que a métrica não se infle sozinha.
 
 **Operação (Fernando como desenvolvedor)**
@@ -247,7 +241,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 - **Tokens:** as cores, os espaçamentos e os raios vivem como variáveis CSS num único lugar, e os componentes só usam os tokens. Sem biblioteca de componentes. O contraste mínimo é AA.
 - **O que fica de fora:** o vermelho do iFood. A marca iFood só aparece onde o produto leva ao iFood.
 - **Formato:** mobile-first. No desktop, a aplicação fica centralizada numa coluna com largura de celular.
-- **Feed:** rolagem vertical com encaixe (CSS scroll-snap) e foto em tela cheia com degradê. As informações ficam embaixo à esquerda e as ações (❤️ curtir e "Comer Fora") numa barra lateral direita. Curtir não redesenha o feed nem perde a posição da rolagem.
+- **Feed:** rolagem vertical com encaixe (CSS scroll-snap) e foto em tela cheia com degradê. As informações ficam embaixo à esquerda e as ações (curtir e "Comer Fora") numa linha logo abaixo do benefício. Curtir não redesenha o feed nem perde a posição da rolagem.
 - **Telas, por rota:**
   - Entrada;
   - Feed, em que o "Entendi assim" é a primeira tela;
@@ -261,8 +255,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 - **Localização (P7, revista na v5):** o GPS é pedido ao tocar em buscar, e não ao abrir a página. Se a pessoa negar, se der erro ou se a posição estiver a mais de 30 km do centro de Campo Grande, a busca segue sem origem: o feed mostra o bairro de cada lugar e nenhuma distância. Se o pedido citar um lugar ("perto da faculdade"), o "onde" do LLM vale mais que o GPS e as distâncias são medidas de lá.
 - **Compartilhar (P4):** a folha nativa de compartilhar quando existir. Caso contrário, um botão wa.me com o texto pronto e um botão "copiar link".
 - **Prévia Open Graph:** ao servir a página de um convite, o Worker injeta título, descrição (plano e aviso de dados simulados) e a foto da primeira opção no HTML, sem renderizar o React no servidor.
-- **Seguir para o Comer Fora (P6):** a tela mostra o restaurante, o plano (se veio de um convite), a oferta e as regras, e um passo a passo do resgate em 3 itens. O botão "Abrir no iFood" abre o site ou o app do iFood. O produto não promete cair na página do restaurante, porque não há deep link público.
-- **Lembrar sem login (P10):** as curtidas e o último pedido ficam no localStorage. Ao voltar, a entrada oferece "continuar de onde parei" e há um "limpar meus dados". Isso fica num único módulo de armazenamento local, também usado pela localização e pelo ID anônimo de sessão.
+- **Seguir para o Comer Fora (P6, revista na v7):** o botão "Comer Fora" abre uma tela com o restaurante, a oferta, as regras, a validade no horário e um passo a passo do resgate em 3 itens, tirado do blog de parceiros do iFood. No topo, um aviso diz que a oferta, as regras e os preços são fictícios. Não há botão que abra o iFood.
 
 ### Convite (P3)
 
@@ -280,14 +273,14 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
   | `feed_exibido` | A pessoa recebe um feed |
   | `convite_compartilhado` | Ela compartilha um convite |
   | `convite_aberto` | Alguém abre um convite |
-  | `comer_fora_clicado` | Alguém clica em "Abrir no iFood" |
+  | `comer_fora_clicado` | Alguém abre a explicação do Comer Fora |
 
   Cada evento leva o ID anônimo de sessão, gerado no navegador e sem cookie, e o ID do convite quando houver. Não há IP, texto do pedido nem dado pessoal.
 - **Separar o criador do convidado:** o navegador lembra os IDs dos convites que ele mesmo criou. A abertura feita pelo criador vai marcada e não entra na conversão.
 - **Fórmulas:**
   - **Taxa de compartilhamento:** sessões com `convite_compartilhado` ÷ sessões com `feed_exibido`;
   - **Conversão do link compartilhado:** sessões de convidados com `convite_aberto` seguido de `comer_fora_clicado` ÷ sessões de convidados com `convite_aberto`;
-  - **Cliques em "ir para o iFood":** total, separando os que vieram do feed dos que vieram do convite.
+  - **Aberturas do Comer Fora:** total, separando as que vieram do feed das que vieram do convite.
 - **A página /metricas:** mostra os três números e os totais por trás deles. É pública como o resto, porque só tem contagens.
 - **Limite:** os testes do Fernando no link de desenvolvimento entram na contagem. Isso é aceito nesta versão.
 
@@ -405,23 +398,18 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
   - uma 4ª curtida não entra;
   - um ID inexistente mostra a tela de convite não encontrado.
 
-#### Issue 8. Seguir para o Comer Fora
-- **Objetivo:** levar ao fluxo real com o resgate explicado.
+#### Issue 8. Seguir para o Comer Fora (revista na v7)
+- **Objetivo:** explicar como usar o Comer Fora, deixando claro que os dados são fictícios.
 - **Inclui:**
   - o botão "Comer Fora" em cada tela do feed e em cada opção do convite;
-  - a tela com o restaurante, o plano (quando vem do convite), a oferta, as regras, a validade no horário e o passo a passo do resgate em 3 itens;
-  - o botão "Abrir no iFood".
+  - a tela com o aviso de dados fictícios, o restaurante, a oferta, as regras, a validade no horário e o passo a passo do resgate em 3 itens.
 - **Aceite:**
-  - do feed e do convite, a tela mostra o restaurante certo e o plano certo;
-  - "Abrir no iFood" abre o iFood;
+  - do feed e do convite, a tela mostra o restaurante certo;
+  - o aviso de dados fictícios aparece no topo da tela;
   - a marca iFood só aparece aqui e nas menções ao benefício.
 
-#### Issue 9. Lembrar sem login
-- **Objetivo:** não perder as curtidas e o pedido entre visitas.
-- **Inclui:** o módulo de armazenamento local, com as curtidas, o último pedido, o "Entendi assim" e a localização escolhida; o "continuar de onde parei" na entrada; e o "limpar meus dados".
-- **Aceite:**
-  - ao fechar e reabrir o link, as curtidas e o último pedido estão lá;
-  - "limpar meus dados" zera tudo, inclusive o bairro salvo.
+#### Issue 9. Lembrar sem login (fora do MVP na v7)
+Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
 
 #### Issue 10. Métricas
 - **Objetivo:** observar as três métricas da visão.
@@ -432,12 +420,11 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
   - a marcação de abertura pelo criador;
   - a rota e a página /metricas com as três métricas e os totais.
 - **Aceite:**
-  - depois de o Fernando fazer uma busca, compartilhar, abrir o convite em outro aparelho e clicar em "Abrir no iFood", /metricas mostra a taxa de compartilhamento em 100%, a conversão em 100% e 1 clique vindo do convite;
+  - depois de o Fernando fazer uma busca, compartilhar, abrir o convite em outro aparelho e tocar em "Comer Fora", /metricas mostra a taxa de compartilhamento em 100%, a conversão em 100% e 1 abertura vinda do convite;
   - abrir o próprio convite no mesmo navegador não muda a conversão.
 
 **Ordem e dependências:**
-- 1 → 2 → (3, 4, 5, 6, em qualquer ordem) → 7 → 8 → 9 → 10.
-- A issue 9 depende da 7, porque guarda as curtidas.
+- 1 → 2 → (3, 4, 5, 6, em qualquer ordem) → 7 → 8 → 10. A 9 saiu do MVP.
 - A issue 10 depende da 7 e da 8, porque mede o compartilhamento e o clique.
 
 ## Decisões de teste
@@ -468,6 +455,7 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 - **Voz no servidor:** transcrição por Whisper.
 - **Dados e integrações reais:** integração com o iFood (restaurantes, ofertas, deep link para o Comer Fora), Google Places e reserva de mesa.
 - **Contas:** login, conta e sincronização entre aparelhos.
+- **Lembrar sem login** (issue 9, fora do MVP na v7): curtidas e último pedido salvos no navegador, "continuar de onde parei" e "limpar meus dados".
 - **Comunicação proativa:** lembretes, notificações e avisos de benefício novo.
 - **Separar as métricas por ambiente:** os testes do Fernando e o uso real contam juntos.
 - **Domínio próprio:** o link fica no `workers.dev`.
@@ -494,3 +482,4 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
 | 4 | 28/11/2026 | Fernando + Claude | P12 revista: sai "Noite na cidade" e entra a identidade "Baralho", escolhida entre 5 variantes de protótipo (branch `prototipo/identidade-visual`) |
 | 5 | 28/11/2026 | Fernando + Claude | P7 revista: sai o seletor de bairro. Sem GPS, o feed mostra o bairro de cada lugar, sem distância |
 | 6 | 28/11/2026 | Fernando + Claude | P8 revista: sai o "Como chegar", redundante com o mapa do Comer Fora no iFood |
+| 7 | 28/11/2026 | Fernando + Claude | P6 revista: a issue 8 vira só uma tela que explica o Comer Fora, com aviso de dados fictícios e sem botão para o iFood. P10 revista: a issue 9 (lembrar sem login) sai do MVP. A métrica de cliques passa a contar aberturas dessa tela |

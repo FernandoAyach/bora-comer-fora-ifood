@@ -23,7 +23,7 @@ test("falar a vontade preenche o campo e busca sozinho", async ({ page }) => {
 
   await expect(page.getByRole("article").first()).toBeVisible();
   await page.getByRole("button", { name: /entendi assim/i }).click();
-  await page.getByRole("button", { name: "Mudar o pedido" }).click();
+  await page.getByRole("dialog", { name: "Entendi assim" }).getByRole("button", { name: "Mudar o pedido" }).click();
   await expect(page.getByLabel(/sua vontade/i)).toHaveValue(FALA_DO_HOME_OFFICE);
 });
 

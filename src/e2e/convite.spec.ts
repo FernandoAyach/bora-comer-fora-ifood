@@ -1,0 +1,47 @@
+import { expect, test } from "@playwright/test";
+
+test("curtir 3 lugares, criar o convite e abrir o link sem login", async ({ page, browser }) => {
+  await page.goto("/");
+  await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera, uns 40 reais cada");
+  await page.getByRole("button", { name: "Bora!" }).click();
+
+  const telas = page.getByRole("article");
+  await expect(telas).toHaveCount(5);
+  for (const posicao of [0, 1, 2]) await telas.nth(posicao).getByRole("button", { name: "Curtir" }).click();
+  await expect(telas.nth(3).getByRole("button", { name: "Curtir" })).toBeDisabled();
+
+  await page.getByRole("button", { name: "Convidar para o rolê (3)" }).click();
+  const plano = page.getByRole("dialog", { name: "Plano do rolê" });
+  await expect(plano.getByLabel("Quantas pessoas")).toHaveValue("4");
+  await expect(plano.getByLabel("Quando")).toHaveValue("2026-12-04");
+  await plano.getByRole("button", { name: "Criar convite" }).click();
+
+  const link = await page.getByRole("dialog", { name: "Convite pronto" }).getByRole("status").textContent();
+  expect(link).toMatch(/\/c\/[\w-]+$/);
+
+  // Outro "aparelho": um contexto novo, sem nada do criador.
+  const convidado = await (await browser.newContext()).newPage();
+  await convidado.goto(link!);
+  await expect(convidado.getByText("sexta, 04/12 às 20:00 · 4 pessoas")).toBeVisible();
+  await expect(convidado.getByRole("article")).toHaveCount(3);
+  await expect(convidado.getByRole("article").first()).toContainText("Rolê no pastel-do-japones");
+});
+
+test("um convite inexistente mostra a tela de não encontrado", async ({ page }) => {
+  await page.goto("/c/naoexiste");
+
+  await expect(page.getByRole("heading", { name: "Convite não encontrado" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Contar a minha vontade" })).toHaveAttribute("href", "/");
+});
+
+test("Comer Fora abre a explicação com o aviso de dados fictícios", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera");
+  await page.getByRole("button", { name: "Bora!" }).click();
+
+  await page.getByRole("article").first().getByRole("button", { name: "Comer Fora" }).click();
+  const tela = page.getByRole("dialog", { name: "Como usar o Comer Fora" });
+  await expect(tela).toContainText("Dados fictícios");
+  await expect(tela).toContainText("Pastel do Japonês");
+  await expect(tela).toContainText("check-in");
+});

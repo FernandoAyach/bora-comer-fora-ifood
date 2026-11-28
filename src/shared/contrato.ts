@@ -6,9 +6,13 @@ export const TAMANHO_MAXIMO_PEDIDO = 500;
 export const COMPATIBILIDADES = ["Combina muito", "Combina bem", "Alternativa"] as const;
 export type Compatibilidade = (typeof COMPATIBILIDADES)[number];
 
+export const CURTIDAS_PARA_CONVIDAR = { minimo: 2, maximo: 3 } as const;
+
 export interface PedidoDeRecomendacao {
   pedido: string;
   origem?: Coordenadas;
+  /** IDs já mostrados no feed, para o "mostrar mais 8" não repetir. */
+  vistos?: string[];
 }
 
 export interface Entendimento {
@@ -54,10 +58,37 @@ export interface Experiencia {
 
 export interface Recomendacao {
   entendimento: Entendimento;
+  /** Vazio só no "mostrar mais", quando acabaram as opções abertas. */
   experiencias: Experiencia[];
 }
 
-export type CodigoDeErro = "pedido_invalido" | "limite" | "llm_indisponivel" | "rota_inexistente";
+/** O que o LLM escreveu para cada lugar: o convite guarda isto e recalcula o resto do catálogo. */
+export type TextosDaExperiencia = Pick<Experiencia, "id" | "titulo" | "narrativa" | "porQueCombina" | "compatibilidade">;
+
+export interface Plano {
+  /** AAAA-MM-DD */
+  data: string;
+  /** HH:MM */
+  horario: string;
+  pessoas: number;
+}
+
+export interface PedidoDeConvite {
+  plano: Plano;
+  opcoes: TextosDaExperiencia[];
+}
+
+export interface ConviteCriado {
+  id: string;
+}
+
+export interface Convite {
+  id: string;
+  plano: Plano;
+  experiencias: Experiencia[];
+}
+
+export type CodigoDeErro = "pedido_invalido" | "limite" | "llm_indisponivel" | "convite_invalido" | "convite_inexistente" | "rota_inexistente";
 
 export interface ErroDaApi {
   erro: CodigoDeErro;

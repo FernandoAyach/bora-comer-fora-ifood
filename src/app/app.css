@@ -282,6 +282,7 @@ button {
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-snap-type: y mandatory;
+  overflow-anchor: none; /* o "mostrar mais" acrescenta telas sem pular para o fim */
 }
 
 .tela {
@@ -318,8 +319,9 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-.entendi-gaveta[open] {
+.gaveta[open] {
   display: grid;
+  overflow-y: auto;
   align-content: start;
   gap: var(--espaco-5);
   width: min(400px, 88vw);
@@ -334,23 +336,23 @@ button {
   box-shadow: -16px 0 40px #0b0b0c40;
 }
 
-.entendi-gaveta::backdrop {
+.gaveta::backdrop {
   background: #0b0b0c66;
 }
 
-.entendi-topo {
+.gaveta-topo {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.entendi-topo h2 {
+.gaveta-topo h2 {
   margin: 0;
   font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
 
-.entendi-fechar {
+.gaveta-fechar {
   width: 36px;
   height: 36px;
   border: 0;
@@ -510,6 +512,217 @@ button {
   font-weight: 700;
 }
 
+
+.botao-principal,
+.botao-secundario {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.botao-secundario {
+  padding: var(--espaco-3) 22px;
+  border: 1.5px solid var(--cor-texto);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  font-weight: 700;
+}
+
+/* Ações de cada tela: curtir e Comer Fora. */
+.tela-acoes {
+  display: flex;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-2);
+}
+
+.acao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-4);
+  border: 1.5px solid currentColor;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  font-weight: 700;
+}
+
+.acao-curtir svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.acao-curtir[aria-pressed="true"] {
+  border-color: var(--cor-acao);
+  background: var(--cor-acao);
+  color: var(--cor-texto-na-acao);
+}
+
+.acao-curtir[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.acao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.convidar {
+  position: fixed;
+  bottom: calc(var(--espaco-4) + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 20;
+  translate: -50% 0;
+  padding: var(--espaco-3) var(--espaco-6);
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-acao);
+  color: var(--cor-texto-na-acao);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px #0b0b0c4d;
+}
+
+/* Com o botão flutuante na tela, as ações do card não ficam embaixo dele. */
+.feed:has(+ .convidar) .tela-info {
+  padding-bottom: calc(var(--espaco-8) + 56px + env(safe-area-inset-bottom));
+}
+
+.convidar:disabled {
+  background: var(--cor-superficie);
+  cursor: not-allowed;
+}
+
+/* Telas sem foto do feed: capa do convite e fim do feed. */
+.tela-fim,
+.tela-capa {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--espaco-4);
+  padding: var(--espaco-8) var(--espaco-5);
+}
+
+.tela-fim h2,
+.capa-titulo {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tela-fim p,
+.tela-capa p {
+  margin: 0;
+}
+
+.tela-capa {
+  background: var(--cor-acao);
+  color: var(--cor-texto-na-acao);
+}
+
+.capa-titulo {
+  font-size: 3rem;
+}
+
+.capa-rotulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.capa-plano {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Gavetas do plano do convite e do Comer Fora. */
+.plano {
+  display: grid;
+  gap: var(--espaco-4);
+}
+
+.plano label {
+  display: grid;
+  gap: var(--espaco-1);
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.plano input {
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: max(16px, 1rem); /* abaixo de 16px o iOS dá zoom no foco */
+}
+
+.plano-opcoes {
+  display: grid;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.plano-opcoes li {
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+}
+
+.enviar {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.enviar-texto {
+  margin: 0;
+}
+
+.enviar-link {
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.aviso-ficticio {
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1.5px solid var(--cor-nota);
+  border-radius: var(--raio-campo);
+  color: var(--cor-nota);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.comer-fora-lugar {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.passos {
+  display: grid;
+  gap: var(--espaco-3);
+  margin: 0;
+  padding-left: var(--espaco-5);
+  line-height: 1.4;
+}
+
+.aviso-convite {
+  display: grid;
+  gap: var(--espaco-4);
+}
 
 /* Computador: entrada como capa e feed como revista (variante B do protótipo). */
 @media (min-width: 900px) {

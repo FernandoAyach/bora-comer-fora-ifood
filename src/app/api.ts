@@ -1,5 +1,4 @@
-import type { CodigoDeErro, ErroDaApi, PedidoDeRecomendacao, Recomendacao } from "../shared/contrato";
-import type { Coordenadas } from "../shared/lugar";
+import type { CodigoDeErro, Convite, ConviteCriado, ErroDaApi, PedidoDeConvite, PedidoDeRecomendacao, Recomendacao } from "../shared/contrato";
 
 export class FalhaNaBusca extends Error {
   constructor(readonly codigo: CodigoDeErro | "rede") {
@@ -7,13 +6,9 @@ export class FalhaNaBusca extends Error {
   }
 }
 
-export async function buscarRecomendacao(pedido: string, origem: Coordenadas | undefined): Promise<Recomendacao> {
-  const corpo: PedidoDeRecomendacao = { pedido, origem };
-  const resposta = await fetch("/api/recomendar", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(corpo),
-  }).catch(() => {
+async function chamarApi<T>(caminho: string, corpo?: unknown): Promise<T> {
+  const init: RequestInit | undefined = corpo === undefined ? undefined : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corpo) };
+  const resposta = await fetch(caminho, init).catch(() => {
     throw new FalhaNaBusca("rede");
   });
 
@@ -23,3 +18,7 @@ export async function buscarRecomendacao(pedido: string, origem: Coordenadas | u
   }
   return resposta.json();
 }
+
+export const buscarRecomendacao = (pedido: PedidoDeRecomendacao) => chamarApi<Recomendacao>("/api/recomendar", pedido);
+export const criarConvite = (pedido: PedidoDeConvite) => chamarApi<ConviteCriado>("/api/convites", pedido);
+export const lerConvite = (id: string) => chamarApi<Convite>(`/api/convites/${encodeURIComponent(id)}`);
