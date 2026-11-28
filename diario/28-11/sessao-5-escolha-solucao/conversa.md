@@ -448,3 +448,16 @@ Me responda com as suas palavras: qual é a primeira coisa que alguém faz na su
 ## 14:28 — Fernando
 
 olha em /prototipo no repo
+
+## 14:29 — Claude (coordenador)
+
+Vi o protótipo. Você tem razão sobre a semelhança, e o motivo é concreto: **as 3 primeiras telas são uma busca individual**, com lista de cards, filtros por ocasião e o vermelho do iFood. [certeza, pelo código] O que é seu, o amigo, o check-in e o selo, só aparece depois, para um amigo só.
+
+A proposta não é fraca. Ela está montada na ordem errada. [especulando] Três ajustes, do mais importante para o menos:
+1. **Começar pelo grupo:** "Monte o rolê" → escolher 2 ou 3 opções → mandar no grupo → os amigos votam → a mais votada vira o convite. Isso o iFood não faz.
+2. **Identidade visual própria:** sair do vermelho do iFood. Isso também deixa claro que é um produto seu.
+3. **Nada de mapa:** o app já tem mapa.
+
+Um ponto de cuidado: o protótipo usa **restaurantes reais de Campo Grande com ofertas inventadas**. Num link público, isso pode parecer uma promoção real. Use nomes fictícios ou ponha um aviso em cada card.
+
+Você reconstrói começando pela votação no grupo, ou mantém o fluxo atual e só troca o visual?
