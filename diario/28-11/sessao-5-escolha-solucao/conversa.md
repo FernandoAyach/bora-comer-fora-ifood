@@ -430,3 +430,21 @@ O documento de visão do BoraComerFora está salvo no repositório, em `produto/
 Dois pontos seguem em aberto: o limite antifraude e se o público de 18 a 24 anos é uma escolha sua ou só reflete a amostra.
 
 Pergunta: qual métrica você quer que o protótipo prove para a banca, o compartilhamento ou a conversão em check-in?
+
+## 14:28 — Fernando
+
+Olha o prototipo feito pelo Claude code, o que você acha. To achando muito similar ao iFood mesmo. Tinha pensado numa visualização de mapa, mas será que a proposta é muito fraca?
+
+## 14:28 — Claude (coordenador)
+
+O protótipo não chegou até mim. Me mande um print ou o caminho da pasta. Mas o seu diagnóstico já diz muito.
+
+**Se ele parece o iFood, o problema é o centro da tela, não a visualização.** [especulando] Uma lista de restaurantes com desconto é exatamente o que o app já tem. E o mapa também não resolve: o post de 26/11 diz que o app já mostra os restaurantes "no mapa e em listas por proximidade". [certeza, pelo post] Com o mapa, você continuaria igual ao iFood, só com outra visualização.
+
+A proposta não é fraca, mas o diferencial dela é o **grupo**, e não a busca. Um contraexemplo de tela: em vez de "veja restaurantes", a página abre com "monte o rolê". Você escolhe 3 opções e manda no grupo, os amigos votam, a mais votada vira o convite, e quem levou alguém novo ganha o selo. Isso o iFood não faz, porque ele é individual.
+
+Me responda com as suas palavras: qual é a primeira coisa que alguém faz na sua tela que não conseguiria fazer no app do iFood? Se a resposta demorar, é esse o problema.
+
+## 14:28 — Fernando
+
+olha em /prototipo no repo
