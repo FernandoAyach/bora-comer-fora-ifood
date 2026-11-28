@@ -418,3 +418,7 @@ Dois pontos fracos para você revisar:
 - **"Circula nos grupos" ainda é hipótese.** [especulando] Ninguém testou se as pessoas compartilham esse link.
 
 Em uma frase: qual linha você mudaria, e por quê? Depois disso, eu salvo a versão no projeto.
+
+## 13:57 — Fernando
+
+alem da visão do produto, traz mais contexto com base no que eu te falei, pra embasar melhor o prototipo que vou construri
