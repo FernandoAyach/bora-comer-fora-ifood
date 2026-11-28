@@ -281,3 +281,23 @@ Dois cuidados:
 2. **O desafio e o post saíram no mesmo dia.** O briefing provavelmente já supõe esse modelo novo, com 2 por 1, fidelidade e kit. Releia o briefing pensando nisso: ele pede para atacar o cliente ou o restaurante?
 
 Para você, o gargalo agora é o restaurante não aderir, ou o restaurante aderir e não divulgar?
+
+## 09:45 — Fernando
+
+Eu achei interessante 3 coisas, conversando com o GPT:
+
+1. Parte da solução seria deixar o Comer Fora com mais destaque no app. Ponto.
+2. Podemos pensar numa funcionalidade para incentivar a pessoa a compartilhar o Comer Fora com outra, o BoraComerFora. Ai quem compartilha pode ganhar desconto ou mais selos se a outra fazer checkin, sabe?
+3. Diagnóstico de adesão: ajuda o iFood a entender o porquê de não haver adesão do programa por parte dos restaurantes. Seria uma ferramenta que seria base para uma nova solução.
+
+## 09:45 — Claude (coordenador)
+
+Os três funcionam melhor em papéis diferentes, e não como três soluções. [especulando]
+
+1. **Destaque no app:** concordo, mas é uma decisão do iFood. Entra como recomendação, não como MVP, pelo mesmo motivo de antes.
+2. **BoraComerFora:** é o candidato mais forte a MVP. O 2 por 1 já é social por natureza, já que o próprio post diz "de preferência acompanhado". A recompensa em selos usa a cartela que já existe, e o convite ataca a H1 sem depender do salão. O risco é o mesmo da H3: ninguém compartilha uma oferta que acha fraca.
+3. **Diagnóstico de adesão:** como ferramenta para o iFood, é uma pesquisa, não um produto. A banca pode perguntar "e o que você resolveu?". Fica forte como *próximo passo*, ou como a evidência que você coleta com 3 ou 4 donos até amanhã.
+
+Um contraexemplo para o 2: sem integração, você não tem como saber se o amigo fez o check-in. O que a sua demo mostraria de verdade: o fluxo simulado, ou só os compartilhamentos medidos?
+
+Me explique com as suas palavras por que o BoraComerFora ataca a causa raiz, e não só um sintoma.
