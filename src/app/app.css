@@ -54,17 +54,21 @@ button {
   text-align: center;
 }
 
-/* Logo fixa no canto superior esquerdo, espelhando o botão "Entendi assim". A pílula branca a deixa legível sobre as fotos. */
-.logo {
-  position: fixed;
-  top: calc(var(--altura-aviso) + var(--espaco-3));
-  left: max(var(--espaco-4), calc((100vw - var(--largura-app)) / 2 + var(--espaco-4)));
-  z-index: 20;
+/* Barra de header com a logo, presa logo abaixo do aviso. */
+.topo {
+  position: sticky;
+  top: var(--altura-aviso);
+  z-index: 10;
   display: flex;
-  padding: 6px var(--espaco-3);
-  border-radius: var(--raio-pilula);
+  align-items: center;
+  height: var(--altura-topo);
+  padding: 0 max(var(--espaco-4), calc((100vw - var(--largura-app)) / 2 + var(--espaco-4)));
   background: var(--cor-fundo);
-  box-shadow: 0 6px 20px #0b0b0c40;
+  border-bottom: 1px solid #0b0b0c14;
+}
+
+.logo {
+  display: flex;
 }
 
 .logo img {
@@ -76,8 +80,7 @@ button {
 .app {
   max-width: var(--largura-app);
   margin: 0 auto;
-  /* Abaixo da logo fixa: 32px da imagem, 12px da pílula e o respiro de cima. */
-  padding: calc(var(--espaco-3) + 44px + var(--espaco-4)) var(--espaco-4) calc(var(--espaco-8) + env(safe-area-inset-bottom));
+  padding: var(--espaco-4) var(--espaco-4) calc(var(--espaco-8) + env(safe-area-inset-bottom));
 }
 
 .entrada {
@@ -298,7 +301,7 @@ button {
 
 .feed {
   max-width: var(--largura-app);
-  height: calc(100dvh - var(--altura-aviso));
+  height: calc(100dvh - var(--altura-aviso) - var(--altura-topo));
   margin: 0 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -317,7 +320,7 @@ button {
 /* "Entendi assim": botão flutuante que abre uma gaveta pela direita. */
 .entendi-botao {
   position: fixed;
-  top: calc(var(--altura-aviso) + var(--espaco-3));
+  top: calc(var(--altura-aviso) + var(--altura-topo) + var(--espaco-3));
   right: max(var(--espaco-4), calc((100vw - var(--largura-app)) / 2 + var(--espaco-4)));
   z-index: 20;
   display: flex;
@@ -994,13 +997,12 @@ button {
   }
 
   .entendi-botao {
-    top: calc(var(--altura-aviso) + var(--espaco-5));
+    top: calc(var(--altura-aviso) + var(--altura-topo) + var(--espaco-5));
     right: var(--espaco-6);
   }
 
-  .logo {
-    top: calc(var(--altura-aviso) + var(--espaco-5));
-    left: var(--espaco-6);
+  .topo {
+    padding-inline: var(--espaco-6);
   }
 
   .feed {

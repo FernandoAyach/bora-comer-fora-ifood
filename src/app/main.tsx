@@ -12,9 +12,11 @@ createRoot(document.getElementById("raiz")!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <AvisoSimulado />
-      <a className="logo" href="/">
-        <img src="/marca/logo.webp" alt="BoraComerFora" width="130" height="32" />
-      </a>
+      <header className="topo">
+        <a className="logo" href="/">
+          <img src="/marca/logo.webp" alt="BoraComerFora" width="130" height="32" />
+        </a>
+      </header>
       <App />
     </MotionConfig>
   </StrictMode>,
