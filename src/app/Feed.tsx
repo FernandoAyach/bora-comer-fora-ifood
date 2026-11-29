@@ -63,7 +63,7 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
               <img key={id} src={foto} alt="" />
             ))}
           </span>
-          Mandar {curtidas.length === 1 ? "1 opção" : `${curtidas.length} opções`} →
+          Compartilhar {curtidas.length === 1 ? "1 benefício" : `${curtidas.length} benefícios`} →
         </button>
       )}
       {planejando && (
@@ -95,13 +95,13 @@ function BotaoSeparar({ separada, bloqueado, aoAlternar }: BotaoSepararProps) {
       onClick={aoAlternar}
     >
       {separada ? (
-        "✓ Separado pra mandar"
+        "✓ Separado pra compartilhar"
       ) : (
         <>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
           </svg>
-          Mandar essa opção pra alguém
+          Compartilhar benefício com alguém
         </>
       )}
     </button>
