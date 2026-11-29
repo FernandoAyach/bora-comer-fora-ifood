@@ -177,3 +177,11 @@ faz seguinte, volta com ele, vou por nas métricas
 ## 20:04 — Claude (coordenador)
 
 Combinado: o K volta como quarta métrica, com meta de pelo menos 2 amigos por convite e piso abaixo de 1. Nos slides, apresente-o como "alcance do convite", que é mais fácil de entender do que K.
+
+## 20:04 — Fernando
+
+atualiza o diario
+
+## 20:05 — Claude (coordenador)
+
+O diário está em dia até 20:04, e o K voltou como quarta métrica no plano e na decisão. Uma dúvida: quando você disse "vou pôr nas métricas", quis dizer também na página /metricas do app? Hoje ela mostra só as outras três. O K sai dos mesmos eventos, então é uma mudança pequena. Quer que eu coloque?
