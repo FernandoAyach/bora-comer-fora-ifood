@@ -14,8 +14,8 @@ test("perto da faculdade, o onde é a UFMS e a distância é medida de lá", asy
   await page.getByRole("button", { name: "Bora!" }).click();
 
   await expect(page.getByRole("article").first()).toContainText("4,7 km");
-  await page.getByRole("button", { name: /entendi assim/i }).click();
-  await expect(page.getByRole("dialog", { name: "Entendi assim" })).toContainText("UFMS");
+  await page.getByRole("button", { name: /resumo do pedido/i }).click();
+  await expect(page.getByRole("dialog", { name: "Resumo do pedido" })).toContainText("UFMS");
 });
 
 test.describe("de fora de Campo Grande", () => {

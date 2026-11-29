@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PEDIDO_DA_UNIVERSITARIA = "lugar barato pra comer com a galera, uns 40 reais cada";
 
-test("o pedido da Universitária leva ao Entendi assim e ao feed", async ({ page }) => {
+test("o pedido da Universitária leva ao Resumo do pedido e ao feed", async ({ page }) => {
   await page.goto("/");
 
   await page.getByLabel(/sua vontade/i).fill(PEDIDO_DA_UNIVERSITARIA);
@@ -16,8 +16,8 @@ test("o pedido da Universitária leva ao Entendi assim e ao feed", async ({ page
   await expect(primeira).toContainText("dois pastéis pelo preço de um");
   await expect(page.getByText("dados simulados", { exact: false })).toBeVisible();
 
-  await page.getByRole("button", { name: /entendi assim/i }).click();
-  const gaveta = page.getByRole("dialog", { name: "Entendi assim" });
+  await page.getByRole("button", { name: /resumo do pedido/i }).click();
+  const gaveta = page.getByRole("dialog", { name: "Resumo do pedido" });
   await expect(gaveta).toContainText("até R$ 40 por pessoa");
   await expect(gaveta).toContainText("sem preferência");
 

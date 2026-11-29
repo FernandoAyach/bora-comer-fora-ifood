@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CURTIDAS_PARA_CONVIDAR, type Experiencia, type Recomendacao } from "../shared/contrato";
-import { ComerFora } from "./ComerFora";
+import { BotaoDesconto, ComerFora } from "./ComerFora";
 import { EntendiAssim } from "./EntendiAssim";
 import { registrar } from "./eventos";
 import { PlanoDoConvite } from "./PlanoDoConvite";
@@ -23,6 +23,7 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
   const [comerFora, setComerFora] = useState<Experiencia | null>(null);
   const [planejando, setPlanejando] = useState(false);
   const lotado = curtidas.length >= CURTIDAS_PARA_CONVIDAR.maximo;
+  const escolhidas = experiencias.filter((experiencia) => curtidas.includes(experiencia.id));
 
   function abrirComerFora(experiencia: Experiencia) {
     registrar("comer_fora_clicado");
@@ -45,10 +46,8 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
               posicao={{ atual, total: experiencias.length }}
               acoes={
                 <>
-                  <BotaoCurtir curtida={curtida} bloqueado={lotado && !curtida} aoAlternar={() => alternarCurtida(experiencia.id)} />
-                  <button type="button" className="acao" onClick={() => abrirComerFora(experiencia)}>
-                    Comer Fora
-                  </button>
+                  <BotaoDesconto aoClicar={() => abrirComerFora(experiencia)} />
+                  <BotaoSeparar separada={curtida} bloqueado={lotado && !curtida} aoAlternar={() => alternarCurtida(experiencia.id)} />
                 </>
               }
             />
@@ -59,12 +58,17 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
 
       {curtidas.length >= CURTIDAS_PARA_CONVIDAR.minimo && (
         <button type="button" className="convidar" onClick={() => setPlanejando(true)}>
-          Convidar para o rolê ({curtidas.length})
+          <span className="convidar-fotos" aria-hidden="true">
+            {escolhidas.map(({ id, foto }) => (
+              <img key={id} src={foto} alt="" />
+            ))}
+          </span>
+          Mandar {curtidas.length === 1 ? "1 opção" : `${curtidas.length} opções`} →
         </button>
       )}
       {planejando && (
         <PlanoDoConvite
-          escolhidas={experiencias.filter((experiencia) => curtidas.includes(experiencia.id))}
+          escolhidas={escolhidas}
           entendimento={entendimento}
           aoFechar={() => setPlanejando(false)}
         />
@@ -74,26 +78,32 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
   );
 }
 
-interface BotaoCurtirProps {
-  curtida: boolean;
+interface BotaoSepararProps {
+  separada: boolean;
   bloqueado: boolean;
   aoAlternar: () => void;
 }
 
-function BotaoCurtir({ curtida, bloqueado, aoAlternar }: BotaoCurtirProps) {
+function BotaoSeparar({ separada, bloqueado, aoAlternar }: BotaoSepararProps) {
   return (
     <button
       type="button"
-      className="acao acao-curtir"
-      aria-pressed={curtida}
+      className="acao-separar"
+      aria-pressed={separada}
       disabled={bloqueado}
-      title={bloqueado ? `No máximo ${CURTIDAS_PARA_CONVIDAR.maximo} curtidas por convite` : undefined}
+      title={bloqueado ? `No máximo ${CURTIDAS_PARA_CONVIDAR.maximo} opções por vez` : undefined}
       onClick={aoAlternar}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
-      </svg>
-      Curtir
+      {separada ? (
+        "✓ Separado pra mandar"
+      ) : (
+        <>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
+          </svg>
+          Mandar essa opção pra alguém
+        </>
+      )}
     </button>
   );
 }

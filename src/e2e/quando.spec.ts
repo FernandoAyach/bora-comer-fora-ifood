@@ -8,8 +8,8 @@ test("o Casal pede sábado e só vê lugares abertos no sábado à noite", async
   await expect(page.getByRole("article")).toHaveCount(3);
   await expect(page.getByRole("main")).not.toContainText("Almoço e Tal");
 
-  await page.getByRole("button", { name: /entendi assim/i }).click();
-  await expect(page.getByRole("dialog", { name: "Entendi assim" })).toContainText("sábado à noite");
+  await page.getByRole("button", { name: /resumo do pedido/i }).click();
+  await expect(page.getByRole("dialog", { name: "Resumo do pedido" })).toContainText("sábado à noite");
 });
 
 test("a Universitária vê a economia em reais e o aviso quando o benefício não vale", async ({ page }) => {

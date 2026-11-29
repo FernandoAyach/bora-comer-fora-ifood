@@ -5,7 +5,7 @@ import { distancia, reais } from "./formatar";
 interface TelaDaExperienciaProps {
   experiencia: Experiencia;
   posicao: { atual: number; total: number };
-  /** Os botões embaixo do benefício: curtir, Comer Fora. */
+  /** Os botões embaixo do benefício: o desconto e o "mandar". */
   acoes: ReactNode;
 }
 

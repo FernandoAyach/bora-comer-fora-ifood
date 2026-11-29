@@ -44,7 +44,7 @@ function Descobrir() {
   if (estado.fase === "feed") {
     const { recomendacao, origem } = estado;
 
-    // Mantém o pedido e o "Entendi assim" e só acrescenta telas ao feed.
+    // Mantém o pedido e o "Resumo do pedido" e só acrescenta telas ao feed.
     const mostrarMais = async () => {
       setEstado({ ...estado, mais: "buscando" });
       const vistos = recomendacao.experiencias.map((experiencia) => experiencia.id);

@@ -317,7 +317,7 @@ button {
 }
 
 
-/* "Entendi assim": botão flutuante que abre uma gaveta pela direita. */
+/* "Resumo do pedido": botão flutuante que abre uma gaveta pela direita. */
 .entendi-botao {
   position: fixed;
   top: calc(var(--altura-aviso) + var(--altura-topo) + var(--espaco-3));
@@ -335,13 +335,6 @@ button {
   box-shadow: 0 6px 20px #0b0b0c40;
 }
 
-.entendi-contagem {
-  padding: 2px var(--espaco-2);
-  border-radius: var(--raio-pilula);
-  background: var(--cor-acao);
-  color: var(--cor-texto-na-acao);
-  font-variant-numeric: tabular-nums;
-}
 
 .gaveta[open] {
   display: grid;
@@ -558,43 +551,58 @@ button {
   font-weight: 700;
 }
 
-/* Ações de cada tela: curtir e Comer Fora. */
+/* Ações de cada tela: o desconto em destaque, o "mandar" como link embaixo. */
 .tela-acoes {
-  display: flex;
-  gap: var(--espaco-3);
+  display: grid;
+  gap: var(--espaco-1);
   margin-top: var(--espaco-2);
 }
 
-.acao {
-  display: inline-flex;
+.acao-desconto,
+.acao-separar {
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--espaco-2);
-  padding: var(--espaco-2) var(--espaco-4);
-  border: 1.5px solid currentColor;
-  border-radius: var(--raio-pilula);
-  background: transparent;
+  border: 0;
   font-weight: 700;
 }
 
-.acao-curtir svg {
+.acao-desconto svg,
+.acao-separar svg,
+.convidar svg {
   width: 20px;
   height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
+  stroke-linecap: round;
 }
 
-.acao-curtir[aria-pressed="true"] {
-  border-color: var(--cor-acao);
-  background: var(--cor-acao);
-  color: var(--cor-texto-na-acao);
+/* Branco: o que mais aparece sobre a foto escura. */
+.acao-desconto {
+  padding: var(--espaco-4);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-size: 1.0625rem;
 }
 
-.acao-curtir[aria-pressed="true"] svg {
-  fill: currentColor;
+.acao-separar {
+  padding: var(--espaco-2);
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.acao:disabled {
+.acao-separar[aria-pressed="true"] {
+  color: var(--cor-acao);
+  text-decoration: none;
+}
+
+.acao-separar:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -605,7 +613,10 @@ button {
   left: 50%;
   z-index: 20;
   translate: -50% 0;
-  padding: var(--espaco-3) var(--espaco-6);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-2) var(--espaco-6) var(--espaco-2) var(--espaco-2);
   border: 0;
   border-radius: var(--raio-pilula);
   background: var(--cor-acao);
@@ -613,6 +624,24 @@ button {
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 8px 24px #0b0b0c4d;
+}
+
+/* As fotos das opções separadas, sobrepostas. */
+.convidar-fotos {
+  display: flex;
+}
+
+.convidar-fotos img {
+  width: 32px;
+  height: 32px;
+  margin-left: -10px;
+  border: 2px solid var(--cor-acao);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.convidar-fotos img:first-child {
+  margin-left: 0;
 }
 
 /* Com o botão flutuante na tela, as ações do card não ficam embaixo dele. */
@@ -1024,6 +1053,21 @@ button {
     display: none;
   }
 
+  /* No painel branco, o branco some: o desconto vira preto. */
+  .tela-acoes {
+    justify-self: stretch;
+    max-width: 460px;
+  }
+
+  .acao-desconto {
+    background: var(--cor-texto);
+    color: var(--cor-fundo);
+  }
+
+  .acao-separar[aria-pressed="true"] {
+    color: var(--cor-nota);
+  }
+
   .tela-info {
     align-content: center;
     justify-items: start;
@@ -1074,3 +1118,4 @@ button {
     transition: none;
   }
 }
+

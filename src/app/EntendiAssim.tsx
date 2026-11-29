@@ -27,19 +27,15 @@ interface EntendiAssimProps {
 export function EntendiAssim({ entendimento, aoRecomecar }: EntendiAssimProps) {
   const [aberto, setAberto] = useState(false);
   const linhas = dimensoes(entendimento);
-  const entendidas = linhas.filter(([, valor]) => valor).length;
 
   return (
     <>
       <button type="button" className="entendi-botao" aria-haspopup="dialog" onClick={() => setAberto(true)}>
-        <span aria-hidden="true">✦</span> Entendi assim
-        <span className="entendi-contagem" aria-label={`${entendidas} de ${linhas.length} entendidas`}>
-          {entendidas}/{linhas.length}
-        </span>
+        <span aria-hidden="true">✦</span> Resumo do pedido
       </button>
 
       {aberto && (
-        <Modal titulo="Entendi assim" aoFechar={() => setAberto(false)}>
+        <Modal titulo="Resumo do pedido" aoFechar={() => setAberto(false)}>
           <dl className="dimensoes">
             {linhas.map(([nome, valor]) => (
               <div key={nome} className="dimensao">

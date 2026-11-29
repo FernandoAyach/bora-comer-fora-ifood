@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Convite, Experiencia } from "../shared/contrato";
 import { descreverPlano } from "../shared/plano";
 import { FalhaNaBusca, lerConvite } from "./api";
-import { ComerFora } from "./ComerFora";
+import { BotaoDesconto, ComerFora } from "./ComerFora";
 import { criouOConvite, registrar } from "./eventos";
 import { TelaDaExperiencia } from "./TelaDaExperiencia";
 
@@ -59,12 +59,12 @@ export function ConviteAberto({ id }: { id: string }) {
             experiencia={experiencia}
             posicao={{ atual, total: experiencias.length }}
             acoes={
-              <button type="button" className="acao" onClick={() => {
+              <BotaoDesconto
+                aoClicar={() => {
                   registrar("comer_fora_clicado", { convite: id, criador: criouOConvite(id) });
                   setComerFora(experiencia);
-                }}>
-                Comer Fora
-              </button>
+                }}
+              />
             }
           />
         ))}
