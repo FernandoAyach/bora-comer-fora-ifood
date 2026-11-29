@@ -28,8 +28,9 @@ O teste local mede as taxas reais antes de qualquer escala. O Brasil entra só c
 | M1 | Compartilhamento | Sessões que compartilharam um convite ÷ sessões que receberam um feed |
 | M2 | Conversão do link | Amigos que chegaram pelo convite e abriram a explicação do Comer Fora ÷ amigos que abriram o convite |
 | M3 | Aberturas do Comer Fora | Total de aberturas da explicação, do feed e do convite |
+| K | Amigos por convite | Amigos que abrem cada convite compartilhado. Alimenta a projeção |
 
-**São só essas três**, nas palavras do Fernando: "Na verdade eu tenho 3 métricas só: Taxa de compartilhamento, Conversão do link compartilhado e Aberturas do Comer Fora". O número de amigos que abrem cada convite (K) não é métrica do teste. Ele é só um parâmetro da projeção, derivado da mesma consulta da conversão.
+**Quatro métricas.** O Fernando chegou a reduzir para três ("Na verdade eu tenho 3 métricas só") e depois devolveu o K: "faz seguinte, volta com ele, vou por nas métricas". O K sai da mesma consulta da conversão e também alimenta a projeção.
 
 **A M2 é medida por proxy:** a abertura da explicação do Comer Fora, sem botão para o iFood. Nas palavras do Fernando: "não, para não confundir o usuário, afinal, a oferta é ficticia."
 
@@ -40,6 +41,7 @@ O teste local mede as taxas reais antes de qualquer escala. O Brasil entra só c
 | M1 | ≥ 15% | < 4% |
 | M2 | ≥ 15% | < 5% |
 | M3 | ≥ 20% das sessões com feed | < 5% |
+| K | ≥ 2 | < 1 |
 
 As metas e os pisos vêm de benchmarks públicos de programas de indicação e de cliques em links de WhatsApp (Extole, Rivo, Kissmetrics, GrowSurf, Chatarmin e Meta). As fontes e as ressalvas estão no plano, seção 5.
 
@@ -83,3 +85,4 @@ O Fernando aprovou a tese: "Vamos usar essa tese." Pelo cálculo reverso do plan
 | 1 | 28/11/2026 | Fernando + Claude | Decisão registrada: teste aberto em Campo Grande com 18 a 24 anos, métricas, metas, critério de escala, tese adotada e limitações assumidas |
 | 2 | 28/11/2026 | Fernando + Claude | Métrica de retenção como próximo passo: segunda visita com check-in em até 30 dias, que depende de dados do iFood |
 | 3 | 28/11/2026 | Fernando + Claude | Só três métricas (M1, M2 e M3); o K sai das métricas e das metas e fica como parâmetro da projeção |
+| 4 | 28/11/2026 | Fernando + Claude | K volta a ser métrica do teste, com meta ≥ 2 e piso < 1 (quatro métricas) |

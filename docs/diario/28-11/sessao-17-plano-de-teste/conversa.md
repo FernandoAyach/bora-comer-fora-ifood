@@ -169,3 +169,11 @@ Na verdade eu tenho 3 métricas só: Taxa de compartilhamento, Conversão do lin
 ## 20:03 — Claude (coordenador)
 
 Vou deixar só as três métricas no plano e na decisão. O K, que é o número de amigos por convite, sai da lista. Mas ele continua como premissa da projeção, porque o cálculo dos ~10% da meta depende dele. [certeza, pelo cálculo reverso] Se a banca perguntar de onde veio esse número, a resposta é que ele sai do mesmo dado da conversão.
+
+## 20:04 — Fernando
+
+faz seguinte, volta com ele, vou por nas métricas
+
+## 20:04 — Claude (coordenador)
+
+Combinado: o K volta como quarta métrica, com meta de pelo menos 2 amigos por convite e piso abaixo de 1. Nos slides, apresente-o como "alcance do convite", que é mais fácil de entender do que K.
