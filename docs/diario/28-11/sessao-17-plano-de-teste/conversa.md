@@ -185,3 +185,11 @@ atualiza o diario
 ## 20:05 — Claude (coordenador)
 
 O diário está em dia até 20:04, e o K voltou como quarta métrica no plano e na decisão. Uma dúvida: quando você disse "vou pôr nas métricas", quis dizer também na página /metricas do app? Hoje ela mostra só as outras três. O K sai dos mesmos eventos, então é uma mudança pequena. Quer que eu coloque?
+
+## 20:09 — Fernando
+
+ja fiz isso, agora cria o forms de feedback pra mim
+
+## 20:09 — Claude (coordenador)
+
+Vou montar o Forms de feedback com as perguntas do plano e a faixa etária, do mesmo jeito que o survey, com um script para você rodar no Google.

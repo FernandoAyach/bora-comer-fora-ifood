@@ -72,6 +72,8 @@ Hoje não existe pedido de feedback dentro do app [certeza, código]. Recomendo 
 3. "De 0 a 10, quanto você usaria de novo?"
 4. "O que faltou?" (aberta)
 
+**Script pronto:** [criar-formulario-feedback.gs](criar-formulario-feedback.gs) cria o Form com essas perguntas, mais a faixa etária, a cidade e a quinta pergunta opcional da seção 7.
+
 A pergunta 2 cruza com a M1: se muita gente disser "mandei" e a M1 for baixa, o evento de compartilhamento está perdendo casos.
 
 ### 3.3 Roteiro da sessão moderada (frente A, 15 min)
@@ -245,3 +247,4 @@ Decidido **antes** do teste, para não mexer na régua depois de ver o resultado
 | 9 | 28/11/2026 | Fernando + Claude | Métrica de retenção (segunda visita com check-in em 30 dias) como próximo passo |
 | 10 | 28/11/2026 | Fernando + Claude | Só três métricas no teste; o K sai das metas e fica como parâmetro da projeção |
 | 11 | 28/11/2026 | Fernando + Claude | K volta a ser métrica do teste, com meta ≥ 2 e piso < 1 |
+| 12 | 28/11/2026 | Fernando + Claude | Link para o script do Forms de feedback |
