@@ -135,3 +135,17 @@ Sobre sua pergunta, ai o problema ta sendo talvez nas ofertas, se a conversão f
 Sobre a oferta, concordo em parte. Compartilhamento alto com conversão baixa sugere que quem envia gosta da ideia, mas quem recebe não se convence. [especulando] Ainda assim, há outra explicação: a prévia do link no WhatsApp pode não despertar curiosidade. A pergunta do Forms "por que você não abriu?" separa as duas causas.
 
 Sobre a meta, vou fazer o cálculo reverso: quanto de compartilhamento e de conversão seria preciso para o BoraComerFora responder por 10%, 25% ou 50% dos +2,5 mi. Antecipo uma coisa: [especulando] no cenário base, o produto leva cerca de 173 mil pessoas por ano à explicação do Comer Fora. Isso é intenção, não usuário ativo. Então ele provavelmente é *uma* alavanca da meta, não a meta inteira.
+
+## 19:58 — Claude (coordenador)
+
+O cálculo reverso diz que o BoraComerFora sozinho não carrega a meta. [especulando] Para cobrir 10% dos +2,5 mi, seria preciso compartilhamento e conversão de cerca de 17%, e isso se 20% do público receber o link de primeira mão. Esse valor está perto da sua meta de 15%. Para cobrir 25% ou mais, seria preciso passar de 30%, acima do topo dos benchmarks, que fica perto de 20%.
+
+**Tese para a banca:** o produto responde por cerca de 10% do crescimento entre jovens. A alavanca maior é o iFood divulgar o link, não as taxas.
+
+A premissa mais frágil é a de que 30% de quem chega à explicação vira usuário ativo, e o teste não mede isso. Como você defenderia esse número se a banca perguntar? O critério escalar, iterar ou matar também já está no plano.
+
+## 19:59 — Fernando
+
+Vamos usar essa tese. Agora sobre o usuário ativo, o ideal seria uma medição de longo prazo para ver retenção, mas isso não era possivel no tempo de 3 dias.
+
+Documenta a decisão desse nosso teste.
