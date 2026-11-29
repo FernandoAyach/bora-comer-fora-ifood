@@ -38,5 +38,6 @@ test("busca, compartilhamento, convidado abrindo e Comer Fora aparecem nas métr
 
   await page.goto("/metricas");
   await expect(page.getByText("Taxa de compartilhamento")).toBeVisible();
+  await expect(page.getByText("Amigos por convite (K)")).toBeVisible();
   await expect(page.getByText(`${depois.conversao.convidadosQueSeguiram} de ${depois.conversao.convidadosQueAbriram} convidados`)).toBeVisible();
 });

@@ -1,4 +1,4 @@
-// Eventos anônimos no D1 e as três métricas da visão.
+// Eventos anônimos no D1, as três métricas da visão e o K do plano de teste.
 import * as z from "zod";
 import { EVENTOS, type Metricas } from "../shared/contrato";
 
@@ -68,5 +68,6 @@ export async function lerMetricas(env: Env): Promise<Metricas> {
     compartilhamento: { taxa: taxa(sessoesQueCompartilharam, sessoesComFeed), sessoesComFeed, sessoesQueCompartilharam },
     conversao: { taxa: taxa(convidadosQueSeguiram, convidadosQueAbriram), convidadosQueAbriram, convidadosQueSeguiram },
     comerFora: { total: doFeed + doConvite, doFeed, doConvite },
+    amigosPorConvite: taxa(convidadosQueAbriram, sessoesQueCompartilharam),
   };
 }

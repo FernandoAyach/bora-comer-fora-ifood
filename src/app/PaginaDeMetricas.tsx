@@ -35,6 +35,11 @@ export function PaginaDeMetricas() {
             valor={String(metricas.comerFora.total)}
             detalhe={`${metricas.comerFora.doFeed} vindas do feed · ${metricas.comerFora.doConvite} vindas de convites`}
           />
+          <Metrica
+            nome="Amigos por convite (K)"
+            valor={metricas.amigosPorConvite === null ? "—" : metricas.amigosPorConvite.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}
+            detalhe={`${metricas.conversao.convidadosQueAbriram} convidados abriram os convites de ${metricas.compartilhamento.sessoesQueCompartilharam} sessões que compartilharam`}
+          />
         </dl>
       )}
       <p className="metricas-nota">Contagens anônimas, sem IP nem texto do pedido. Os testes no link de desenvolvimento também contam.</p>

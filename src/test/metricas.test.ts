@@ -22,6 +22,7 @@ describe("métricas", () => {
       compartilhamento: { taxa: 1, sessoesComFeed: 1, sessoesQueCompartilharam: 1 },
       conversao: { taxa: 1, convidadosQueAbriram: 1, convidadosQueSeguiram: 1 },
       comerFora: { total: 1, doFeed: 0, doConvite: 1 },
+      amigosPorConvite: 1,
     });
   });
 

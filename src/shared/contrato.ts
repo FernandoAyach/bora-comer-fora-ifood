@@ -105,6 +105,8 @@ export interface Metricas {
   compartilhamento: { taxa: number | null; sessoesComFeed: number; sessoesQueCompartilharam: number };
   conversao: { taxa: number | null; convidadosQueAbriram: number; convidadosQueSeguiram: number };
   comerFora: { total: number; doFeed: number; doConvite: number };
+  /** K: convidados que abriram ÷ sessões que compartilharam. */
+  amigosPorConvite: number | null;
 }
 
 export type CodigoDeErro =
