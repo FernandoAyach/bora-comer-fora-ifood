@@ -158,6 +158,7 @@ O case pede uma expectativa de impacto. A projeção usa o público de 18 a 24 a
 - **O fator viral fica abaixo de 1 em todos os cenários** [certeza, pela conta]. O BoraComerFora amplifica a divulgação, mas não substitui a divulgação. O número que mais move o resultado é o de sementes, ou seja, quanto o iFood (ou o restaurante) põe o link na frente das pessoas.
 - **Para comparar com o briefing:** o briefing quer levar o Comer Fora de 2,5 para 5 mi de usuários ativos até 2028, dobrando a base, que é cerca de 4% dos 65 mi de usuários do iFood (números fictícios do briefing) [certeza]. No cenário base, o BoraComerFora leva 2,4% do público-alvo jovem da cidade até a explicação do Comer Fora por ano. Isso é intenção, não usuário ativo [certeza].
 - **O que a projeção não mede:** se a pessoa usou o cupom e se a saída substituiu um delivery. Sem integração com o iFood, é uma limitação assumida (seção 2).
+- **Próximo passo para a ativação:** medir a retenção como **segunda visita com check-in em até 30 dias** depois da primeira, como propôs o Fernando. Isso depende de dados do iFood e substituiria a premissa de 30% de ativação da seção 6.2.
 
 ### 6.1 Potencial teórico no Brasil (só 18 a 24 anos)
 
@@ -239,3 +240,4 @@ Decidido **antes** do teste, para não mexer na régua depois de ver o resultado
 | 6 | 28/11/2026 | Fernando + Claude | Produto como "jet-ski": foco só em 18 a 24 anos; faixa de 25 a 44 removida; o Brasil fica como potencial teórico ao lado de Campo Grande, que é o número medido |
 | 7 | 28/11/2026 | Fernando + Claude | Cálculo reverso da meta do briefing (10%, 25% e 50% dos +2,5 mi); matriz escalar, iterar ou matar; leitura do Fernando de que conversão baixa aponta para a oferta; quinta pergunta opcional no Forms |
 | 8 | 28/11/2026 | Fernando + Claude | Plano aprovado; tese adotada; link para a decisão do teste |
+| 9 | 28/11/2026 | Fernando + Claude | Métrica de retenção (segunda visita com check-in em 30 dias) como próximo passo |

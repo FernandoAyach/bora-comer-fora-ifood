@@ -149,3 +149,11 @@ A premissa mais frágil é a de que 30% de quem chega à explicação vira usuá
 Vamos usar essa tese. Agora sobre o usuário ativo, o ideal seria uma medição de longo prazo para ver retenção, mas isso não era possivel no tempo de 3 dias.
 
 Documenta a decisão desse nosso teste.
+
+## 20:00 — Claude (coordenador)
+
+Vou registrar a decisão do teste em um arquivo próprio, com a tese, as métricas, a matriz de decisão e as limitações. A retenção vai entrar como próximo passo. Para a banca, transforme essa limitação em proposta: [especulando] diga qual métrica de retenção você acompanharia, como a segunda visita em 30 dias, se o teste continuasse. Qual seria a sua?
+
+## 20:01 — Fernando
+
+uma possível métrica de retenção seria uma segunda visita com o uso do checkin em 30 dias, pra ser mais exato

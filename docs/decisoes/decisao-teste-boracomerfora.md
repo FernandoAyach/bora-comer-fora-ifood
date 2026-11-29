@@ -70,6 +70,8 @@ O Fernando aprovou a tese: "Vamos usar essa tese." Pelo cálculo reverso do plan
 ## Próximos passos (fora deste teste)
 
 - **Medir retenção e ativação reais,** com acompanhamento de longo prazo e integração com o iFood, para trocar a premissa de 30% por um dado.
+  - **Métrica de retenção proposta pelo Fernando:** "uma segunda visita com o uso do checkin em 30 dias, pra ser mais exato". Ou seja, a porcentagem de quem chegou pelo BoraComerFora e faz um segundo check-in do Comer Fora em até 30 dias depois do primeiro.
+  - **Depende de dados do iFood:** o check-in acontece no app do iFood, e o BoraComerFora não tem acesso a ele hoje.
 - **Testar a escala** em outra cidade, se o critério der "escalar".
 
 ---
@@ -79,3 +81,4 @@ O Fernando aprovou a tese: "Vamos usar essa tese." Pelo cálculo reverso do plan
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Decisão registrada: teste aberto em Campo Grande com 18 a 24 anos, métricas, metas, critério de escala, tese adotada e limitações assumidas |
+| 2 | 28/11/2026 | Fernando + Claude | Métrica de retenção como próximo passo: segunda visita com check-in em até 30 dias, que depende de dados do iFood |
