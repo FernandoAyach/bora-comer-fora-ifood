@@ -74,3 +74,67 @@ Os arquivos do diário (`docs/diario/…`) ficaram de fora do commit. Pelo jeito
 
 ---
 
+## 20:44
+
+**Usuário:**
+
+pode commitar eles tambem
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 20:52
+
+**Usuário:**
+
+o header ta ocupando o teto do card do feed, entao o "Combina muito" fica meio truncado. Muda o Mandar essa opção para algo como: Compartilhar benefício com alguém
+
+**Claude:**
+
+Vou reproduzir numa tela de celular menor pra ver o que está cortando.
+
+Nas duas alturas está certo. Rodando os testes.
+
+---
+
+## 20:53
+
+**Usuário:**
+
+sim
+
+**Claude:**
+
+Commitei e dei push na `main` (commit `3254830`). O pre-commit rodou e passou: 48 testes de API e 17 e2e. O diário da sessão 19 foi atualizado de novo e não entrou neste commit. Quer que eu commite ele também?
+
+---
+
+## 20:58
+
+**Usuário:**
+
+pra mim ta quase perfeito, mas precisamos de alguma maneira de comunicar ao usuário novo que ele pode selecionar varias opções, hoje nao ta muito claro e eu mesmo ja enviaria o convite. Também tirar opções do convite é meio chato. Use /mattpocock-skills:prototype , 3 variantes
+
+**Claude:**
+
+Vou montar as 3 variantes no feed de novo, via `?variante=`.
+
+---
+
+## 21:05
+
+**Usuário:**
+
+V2, pode commitar e dar push
+
+**Claude:**
+
+Vou passar a V2 pro código real, remover o protótipo, ajustar os e2e e commitar.
+
+O teste travou porque o aviso fica por cima do link do card seguinte e bloqueia o clique. Vou deixar o aviso sem capturar cliques, o que também resolve pra quem usa o app.
+
+---
+
