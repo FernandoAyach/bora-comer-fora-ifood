@@ -1,7 +1,7 @@
 # BoraComerFora: revisão de riscos e plano de teste com usuários
 
 - **Data:** 28/11/2026
-- **Status:** proposta. O formato do teste foi decidido pelo Fernando em 28/11. As metas e a projeção ainda precisam do ok dele.
+- **Status:** **aprovado** em 28/11. A decisão está em [decisao-teste-boracomerfora.md](../../decisoes/decisao-teste-boracomerfora.md).
 - **Base:** [visão de produto v5](../../descoberta/visao-produto-boracomerfora.md), [decisão do BoraComerFora v3](../../decisoes/decisao-solucao-boracomerfora.md), [spec da versão funcional v9](../../../specs/versao-funcional-boracomerfora.md) e o código em `src/` (commit `5e639f3`).
 - **O que está publicado:** o Worker `bora-comer-fora-ifood` no `workers.dev`. A pessoa escreve ou fala o que quer viver, o LLM interpreta ("Entendi assim") e monta um feed de até 8 experiências a partir de 24 restaurantes reais de Campo Grande com ofertas simuladas. A pessoa curte de 1 a 3 lugares, monta o convite e o compartilha. O amigo abre o link sem login e pode abrir a explicação do Comer Fora. Não há selo, check-in nem saída para o iFood.
 
@@ -238,3 +238,4 @@ Decidido **antes** do teste, para não mexer na régua depois de ver o resultado
 | 5 | 28/11/2026 | Fernando + Claude | Extrapolação da projeção para o Brasil (18 a 24 anos e, à parte, 25 a 44), com dados do IBGE e penetração do iFood menor fora dos grandes centros |
 | 6 | 28/11/2026 | Fernando + Claude | Produto como "jet-ski": foco só em 18 a 24 anos; faixa de 25 a 44 removida; o Brasil fica como potencial teórico ao lado de Campo Grande, que é o número medido |
 | 7 | 28/11/2026 | Fernando + Claude | Cálculo reverso da meta do briefing (10%, 25% e 50% dos +2,5 mi); matriz escalar, iterar ou matar; leitura do Fernando de que conversão baixa aponta para a oferta; quinta pergunta opcional no Forms |
+| 8 | 28/11/2026 | Fernando + Claude | Plano aprovado; tese adotada; link para a decisão do teste |
