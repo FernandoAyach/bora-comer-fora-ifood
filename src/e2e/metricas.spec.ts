@@ -13,7 +13,8 @@ test("busca, compartilhamento, convidado abrindo e Comer Fora aparecem nas métr
   await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera");
   await page.getByRole("button", { name: "Bora!" }).click();
   await page.getByRole("article").first().getByRole("button", { name: "Compartilhar benefício com alguém" }).click();
-  await page.getByRole("button", { name: "Compartilhar 1 benefício" }).click();
+  await page.getByRole("button", { name: "Ver o separado" }).click();
+  await page.getByRole("dialog", { name: "Pra compartilhar" }).getByRole("button", { name: "Compartilhar 1 benefício" }).click();
   await page.getByRole("button", { name: "Criar convite" }).click();
   const convite = page.getByRole("dialog", { name: "Convite pronto" });
   const link = (await convite.getByRole("status").textContent())!;

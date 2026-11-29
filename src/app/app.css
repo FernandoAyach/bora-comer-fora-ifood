@@ -645,8 +645,90 @@ button {
 }
 
 /* Com o botão flutuante na tela, as ações do card não ficam embaixo dele. */
-.feed:has(+ .convidar) .tela-info {
+.feed:has(~ .convidar) .tela-info {
   padding-bottom: calc(var(--espaco-8) + 56px + env(safe-area-inset-bottom));
+}
+
+/* Aviso curto a cada lugar separado, acima da barra; some sozinho. */
+.separados-aviso {
+  position: fixed;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 21;
+  translate: -50% 0;
+  margin: 0;
+  padding: var(--espaco-2) var(--espaco-4);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none; /* só informa: não bloqueia o link do card embaixo */
+  animation: aviso-some 4s forwards;
+}
+
+@keyframes aviso-some {
+  0% { opacity: 0; translate: -50% 8px; }
+  8%, 85% { opacity: 1; translate: -50% 0; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Revisão dos separados, antes de compartilhar. */
+.separados {
+  display: grid;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.separados li {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-2);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
+}
+
+.separados img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.separados span {
+  display: grid;
+  flex: 1;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.separados strong {
+  color: var(--cor-texto);
+  font-size: 1rem;
+}
+
+.separados li > button {
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1.5px solid var(--cor-texto);
+  border-radius: var(--raio-pilula);
+  background: none;
+  font-weight: 700;
+}
+
+.separados .separados-vaga {
+  border: 1.5px dashed var(--cor-borda);
+  background: none;
+}
+
+.separados .separados-vaga button {
+  flex: 1;
+  padding: var(--espaco-3);
+  border: 0;
+  color: var(--cor-texto-suave);
 }
 
 /* Telas baixas (iPhone SE e afins): o card encolhe para o topo não ser cortado. */
@@ -681,7 +763,7 @@ button {
     padding: var(--espaco-3);
   }
 
-  .feed:has(+ .convidar) .tela-info {
+  .feed:has(~ .convidar) .tela-info {
     padding-bottom: calc(var(--espaco-4) + 56px + env(safe-area-inset-bottom));
   }
 }
@@ -1154,4 +1236,5 @@ button {
     transition: none;
   }
 }
+
 

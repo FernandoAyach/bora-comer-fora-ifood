@@ -4,6 +4,7 @@ import { BotaoDesconto, ComerFora } from "./ComerFora";
 import { EntendiAssim } from "./EntendiAssim";
 import { registrar } from "./eventos";
 import { PlanoDoConvite } from "./PlanoDoConvite";
+import { Separados } from "./Separados";
 import { TelaDaExperiencia } from "./TelaDaExperiencia";
 
 export interface MaisOpcoes {
@@ -56,16 +57,7 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
         <TelaFinal mais={mais} aoRecomecar={aoRecomecar} />
       </main>
 
-      {curtidas.length >= CURTIDAS_PARA_CONVIDAR.minimo && (
-        <button type="button" className="convidar" onClick={() => setPlanejando(true)}>
-          <span className="convidar-fotos" aria-hidden="true">
-            {escolhidas.map(({ id, foto }) => (
-              <img key={id} src={foto} alt="" />
-            ))}
-          </span>
-          Compartilhar {curtidas.length === 1 ? "1 benefício" : `${curtidas.length} benefícios`} →
-        </button>
-      )}
+      <Separados escolhidas={escolhidas} aoTirar={alternarCurtida} aoCompartilhar={() => setPlanejando(true)} />
       {planejando && (
         <PlanoDoConvite
           escolhidas={escolhidas}

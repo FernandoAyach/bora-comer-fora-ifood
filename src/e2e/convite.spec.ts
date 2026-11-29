@@ -10,7 +10,14 @@ test("separar 3 lugares, criar o convite e abrir o link sem login", async ({ pag
   for (const posicao of [0, 1, 2]) await telas.nth(posicao).getByRole("button", { name: "Compartilhar benefício com alguém" }).click();
   await expect(telas.nth(3).getByRole("button", { name: "Compartilhar benefício com alguém" })).toBeDisabled();
 
-  await page.getByRole("button", { name: "Compartilhar 3 benefícios" }).click();
+  await page.getByRole("button", { name: "Ver os 3 separados" }).click();
+  const separados = page.getByRole("dialog", { name: "Pra compartilhar" });
+  await separados.getByRole("button", { name: /^Tirar / }).first().click();
+  await expect(separados.getByRole("listitem")).toHaveCount(3); // 2 lugares e 1 vaga
+  await separados.getByRole("button", { name: "+ Separar mais um lugar" }).click();
+  await telas.nth(0).getByRole("button", { name: "Compartilhar benefício com alguém" }).click();
+  await page.getByRole("button", { name: "Ver os 3 separados" }).click();
+  await separados.getByRole("button", { name: "Compartilhar 3 benefícios" }).click();
   const plano = page.getByRole("dialog", { name: "Plano do rolê" });
   await expect(plano.getByLabel("Quantas pessoas")).toHaveValue("4");
   await expect(plano.getByLabel("Quando")).toHaveValue("2026-12-04");
