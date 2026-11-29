@@ -157,3 +157,15 @@ Vou registrar a decisão do teste em um arquivo próprio, com a tese, as métric
 ## 20:01 — Fernando
 
 uma possível métrica de retenção seria uma segunda visita com o uso do checkin em 30 dias, pra ser mais exato
+
+## 20:01 — Claude (coordenador)
+
+A decisão do teste está documentada, e o plano está marcado como aprovado. Vou acrescentar a sua métrica de retenção. Ela é boa porque usa o check-in, que é um dado que o iFood já tem. [acho que sim] Um ajuste para ela ficar comparável: meça a retenção em quem chegou pelo convite e em quem chegou direto pelo app. Assim você mostra se o convite traz um cliente que volta, e não só um que testa uma vez.
+
+## 20:03 — Fernando
+
+Na verdade eu tenho 3 métricas só: Taxa de compartilhamento, Conversão do link compartilhado e Aberturas do Comer Fora
+
+## 20:03 — Claude (coordenador)
+
+Vou deixar só as três métricas no plano e na decisão. O K, que é o número de amigos por convite, sai da lista. Mas ele continua como premissa da projeção, porque o cálculo dos ~10% da meta depende dele. [certeza, pelo cálculo reverso] Se a banca perguntar de onde veio esse número, a resposta é que ele sai do mesmo dado da conversão.

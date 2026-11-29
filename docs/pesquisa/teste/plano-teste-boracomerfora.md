@@ -99,7 +99,7 @@ Com essas contagens:
 - **M1** = sessões de `convite_compartilhado` ÷ sessões de `feed_exibido`;
 - **M2** = a consulta de conversão de `metricas.ts`, com o mesmo filtro de data;
 - **M3** = total de `comer_fora_clicado`, separado entre com e sem convite;
-- **K (novo, derivado)** = sessões de convidados com `convite_aberto` (criador = 0) ÷ sessões com `convite_compartilhado`. Diz quantos amigos abrem cada convite e alimenta a projeção. Sai da mesma consulta, sem código novo.
+- **Parâmetro K (não é métrica do teste)** = sessões de convidados com `convite_aberto` (criador = 0) ÷ sessões com `convite_compartilhado`. Diz quantos amigos abrem cada convite e alimenta a projeção. Sai da mesma consulta, sem código novo.
 
 **Regras para não contaminar:** o Fernando não usa o link durante a janela, ou usa sempre o mesmo navegador.
 
@@ -123,7 +123,8 @@ Não existe benchmark público para "convite de saída gastronômica em grupo de
 | M1. Compartilhamento | ≥ 15% | < 4% | Faixa "forte" e "fraca" de indicação (Kissmetrics); topo da Extole ~20% |
 | M2. Conversão do link | ≥ 15% | < 5% | Conversão de indicação da Extole (até 17%) e cliques de WhatsApp (12% a 19%). Aqui é um toque dentro da página já aberta, então 15% é alcançável [especulando] |
 | M3. Aberturas do Comer Fora | ≥ 20% das sessões com feed | < 5% | Sem benchmark. No survey, 77,6% disseram que leriam um QR de mesa para ver o desconto, o que mostra interesse declarado [especulando] |
-| K. Amigos por convite | ≥ 2 | < 1 | Um convite de grupo deve ser aberto por mais de uma pessoa [especulando] |
+
+**O teste tem só três métricas: M1, M2 e M3** (decisão do Fernando, 28/11, 20:03). O K, que é o número de amigos por convite, não tem meta. Ele entra só como parâmetro da projeção (seção 6), com 2 no cenário base [especulando].
 
 **Moderada (apoio):** interpretação certa ou parcialmente certa em todas as sessões, e pelo menos 2 de 3 dizendo que mandariam no grupo, com um motivo concreto.
 
@@ -241,3 +242,4 @@ Decidido **antes** do teste, para não mexer na régua depois de ver o resultado
 | 7 | 28/11/2026 | Fernando + Claude | Cálculo reverso da meta do briefing (10%, 25% e 50% dos +2,5 mi); matriz escalar, iterar ou matar; leitura do Fernando de que conversão baixa aponta para a oferta; quinta pergunta opcional no Forms |
 | 8 | 28/11/2026 | Fernando + Claude | Plano aprovado; tese adotada; link para a decisão do teste |
 | 9 | 28/11/2026 | Fernando + Claude | Métrica de retenção (segunda visita com check-in em 30 dias) como próximo passo |
+| 10 | 28/11/2026 | Fernando + Claude | Só três métricas no teste; o K sai das metas e fica como parâmetro da projeção |
