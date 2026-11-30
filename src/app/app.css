@@ -308,12 +308,33 @@ button {
 
 .feed {
   max-width: var(--largura-app);
-  height: calc(100dvh - var(--altura-aviso) - var(--altura-topo));
+  height: calc(100dvh - var(--altura-aviso) - var(--altura-topo) - var(--altura-horario));
   margin: 0 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-snap-type: y mandatory;
   overflow-anchor: none; /* o "mostrar mais" acrescenta telas sem pular para o fim */
+}
+
+/* O horário que vale para o feed, sempre à vista: a pessoa não vai a um lugar fechado achando que está aberto. */
+.horario-do-feed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  height: var(--altura-horario);
+  margin: 0;
+  padding: 0 var(--espaco-4);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.horario-do-feed .botao-texto {
+  padding: 0;
+  font-size: inherit;
 }
 
 .tela {

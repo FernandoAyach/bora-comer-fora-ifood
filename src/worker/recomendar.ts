@@ -4,7 +4,7 @@ import { COMPATIBILIDADES, type Entendimento, type Experiencia, type PedidoDeRec
 import { BAIRROS, bairroPorNome, distanciaEmMetros, type Coordenadas } from "../shared/lugar";
 import { DIAS_DA_SEMANA, tamanhoDoGrupo } from "../shared/plano";
 import { CATALOGO, POR_ID, montarExperiencia, type Contexto } from "./experiencia";
-import { abertoEm, agoraEmCampoGrande, dataHoraValida, momentoDe } from "./regras";
+import { abertoEm, agoraEmCampoGrande, dataHoraValida, momentoDe, quandoPadrao } from "./regras";
 import modeloDoPrompt from "../../docs/prompts/recomendar-experiencias.md?raw";
 
 const MAXIMO_DE_EXPERIENCIAS = 8;
@@ -60,9 +60,11 @@ export class FalhaDoLlm extends Error {}
 export async function recomendar({ pedido, origem, vistos = [] }: PedidoDeRecomendacao, env: Env): Promise<Recomendacao> {
   const agora = agoraEmCampoGrande();
   const diaDeHoje = DIAS_DA_SEMANA[momentoDe(agora).dia];
+  const padrao = quandoPadrao(agora);
   const saida = await perguntarAoLlm(
     preencher(MENSAGEM, {
       AGORA: `${diaDeHoje}, ${agora}`,
+      SEM_HORARIO: `agora, ${padrao.refeicao}` + (padrao.proxima ? `; se nada abrir agora, ${padrao.proxima.quando}, ${padrao.proxima.dataHora}` : ""),
       ORIGEM: origem ? `perto de ${bairroMaisProximo(origem).nome}` : "desconhecida",
       JA_VISTOS: vistos.length ? vistos.join(", ") : "nenhum",
       // Sem "<" e ">", o pedido não fecha a tag <pedido> nem abre outra.
@@ -71,16 +73,21 @@ export async function recomendar({ pedido, origem, vistos = [] }: PedidoDeRecome
     env,
   );
 
-  const dataHora = dataHoraValida(saida.entendimento.dataHora);
-  const entendimento: Entendimento = { ...saida.entendimento, dataHora, quando: saida.entendimento.quando ?? "agora" };
-  // O "onde" do pedido ("perto da faculdade") vale mais que o GPS.
-  const contexto: Contexto = { origem: bairroPorNome(entendimento.onde) ?? origem, momento: momentoDe(dataHora ?? agora), grupo: tamanhoDoGrupo(entendimento) };
+  const horarioSuposto = !saida.entendimento.quando;
+  let entendimento: Entendimento = { ...saida.entendimento, quando: saida.entendimento.quando ?? "agora", dataHora: dataHoraValida(saida.entendimento.dataHora) };
+  const validarEm = (entendido: Entendimento) =>
+    // O "onde" do pedido ("perto da faculdade") vale mais que o GPS.
+    validarExperiencias(saida.experiencias, { origem: bairroPorNome(entendido.onde) ?? origem, momento: momentoDe(entendido.dataHora ?? agora), grupo: tamanhoDoGrupo(entendido) }, new Set(vistos));
 
-  const experiencias = validarExperiencias(saida.experiencias, contexto, new Set(vistos));
-  // No "mostrar mais", nada novo quer dizer que acabaram as opções abertas, e não que o LLM falhou.
-  if (experiencias.length === 0 && vistos.length === 0) throw new FalhaDoLlm("nenhuma experiência válida");
+  let experiencias = validarEm(entendimento);
+  // Sem "quando" e nada aberto agora: a próxima refeição de hoje, mesmo que o LLM tenha ignorado o contexto.
+  if (experiencias.length === 0 && horarioSuposto && padrao.proxima) {
+    entendimento = { ...entendimento, ...padrao.proxima };
+    experiencias = validarEm(entendimento);
+  }
 
-  return { entendimento, experiencias };
+  // Nada aberto ou nada que combine é um feed vazio, não uma falha: a tela explica e oferece mudar o pedido.
+  return { entendimento, horarioSuposto, experiencias };
 }
 
 const bairroMaisProximo = (origem: Coordenadas) =>

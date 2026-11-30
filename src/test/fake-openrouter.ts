@@ -56,6 +56,10 @@ const CENARIOS: Record<string, Cenario> = {
     entendimento: { ...ENTENDIMENTO_VAZIO, onde: "UFMS" },
     experiencias: [experiencia("pastel-do-japones")],
   },
+  "sem hora": {
+    entendimento: { ...ENTENDIMENTO_VAZIO, quando: null, dataHora: null },
+    experiencias: [experiencia("mercearia-bar"), experiencia("divino-botequim")],
+  },
   "só fantasma": { entendimento: ENTENDIMENTO_VAZIO, experiencias: [experiencia("restaurante-fantasma")] },
   demais: {
     entendimento: ENTENDIMENTO_VAZIO,

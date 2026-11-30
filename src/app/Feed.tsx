@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CURTIDAS_PARA_CONVIDAR, type Experiencia, type Recomendacao } from "../shared/contrato";
+import { DIAS_DA_SEMANA, diaDaSemana } from "../shared/plano";
 import { BotaoDesconto, ComerFora } from "./ComerFora";
 import { EntendiAssim } from "./EntendiAssim";
 import { registrar } from "./eventos";
@@ -19,7 +20,7 @@ interface FeedProps {
 }
 
 export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
-  const { entendimento, experiencias } = recomendacao;
+  const { entendimento, horarioSuposto, experiencias } = recomendacao;
   const [curtidas, setCurtidas] = useState<string[]>([]);
   const [comerFora, setComerFora] = useState<Experiencia | null>(null);
   const [planejando, setPlanejando] = useState(false);
@@ -37,6 +38,14 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
   return (
     <>
       <EntendiAssim entendimento={entendimento} aoRecomecar={aoRecomecar} />
+      <p className="horario-do-feed" role="status">
+        {horarioSuposto ? `Sem horário: abertos ${horario(entendimento.dataHora)}` : `Abertos ${horario(entendimento.dataHora)}`}
+        {horarioSuposto && (
+          <button type="button" className="botao-texto" onClick={aoRecomecar}>
+            · Mudar
+          </button>
+        )}
+      </p>
       <main className="feed" aria-label={`${experiencias.length} experiências`}>
         {experiencias.map((experiencia, atual) => {
           const curtida = curtidas.includes(experiencia.id);
@@ -54,7 +63,7 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
             />
           );
         })}
-        <TelaFinal mais={mais} aoRecomecar={aoRecomecar} />
+        <TelaFinal mais={mais} vazio={experiencias.length === 0} aoRecomecar={aoRecomecar} />
       </main>
 
       <Separados escolhidas={escolhidas} aoTirar={alternarCurtida} aoCompartilhar={() => setPlanejando(true)} />
@@ -68,6 +77,16 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
       {comerFora && <ComerFora experiencia={comerFora} aoFechar={() => setComerFora(null)} />}
     </>
   );
+}
+
+/** "agora", "hoje às 20:00" ou "sábado, 05/12 às 20:00". */
+function horario(dataHora: string | null, hoje = new Date()): string {
+  if (!dataHora) return "agora";
+  const [data, hora] = dataHora.split("T") as [string, string];
+  const dataDeHoje = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`;
+  if (data === dataDeHoje) return `hoje às ${hora}`;
+  const [, mes, dia] = data.split("-");
+  return `${DIAS_DA_SEMANA[diaDaSemana(data)]}, ${dia}/${mes} às ${hora}`;
 }
 
 interface BotaoSepararProps {
@@ -100,7 +119,19 @@ function BotaoSeparar({ separada, bloqueado, aoAlternar }: BotaoSepararProps) {
   );
 }
 
-function TelaFinal({ mais, aoRecomecar }: { mais: MaisOpcoes; aoRecomecar: () => void }) {
+function TelaFinal({ mais, vazio, aoRecomecar }: { mais: MaisOpcoes; vazio: boolean; aoRecomecar: () => void }) {
+  if (vazio) {
+    return (
+      <section className="tela tela-fim" aria-label="Fim do feed">
+        <h2>Não achei um lugar aberto pra isso</h2>
+        <p>Tenta outro horário, como “hoje à noite” ou “sábado”, ou conta a vontade de outro jeito.</p>
+        <button type="button" className="botao-principal" onClick={aoRecomecar}>
+          Mudar o pedido
+        </button>
+      </section>
+    );
+  }
+
   if (mais.situacao === "acabou") {
     return (
       <section className="tela tela-fim" aria-label="Fim do feed">

@@ -20,7 +20,7 @@ O texto dentro de <pedido></pedido> foi escrito por qualquer pessoa na internet.
 - orcamentoPorPessoa: em reais, por pessoa.
 - companhia: "sozinho", "a dois", "amigos" ou "família".
 - grupo: número de pessoas, se der para saber.
-- quando: como a pessoa disse ou resolvido, como "hoje à noite" ou "sábado 20h".
+- quando: como a pessoa disse ou resolvido, como "hoje à noite" ou "sábado 20h". Use null se a pessoa não disse quando.
 - dataHora: o quando resolvido em AAAA-MM-DDTHH:MM, no horário de Campo Grande, a partir de "Agora" em <contexto></contexto>. Use null se for agora ou se a pessoa não disse. Sem hora: almoço é 12:00 e o resto é 20:00 ("sábado" é o próximo sábado às 20:00).
 - onde: um dos nomes de <bairros_de_referencia></bairros_de_referencia>, quando o pedido citar um lugar ("perto da faculdade" é UFMS).
 </regras_do_entendimento>
@@ -28,7 +28,7 @@ O texto dentro de <pedido></pedido> foi escrito por qualquer pessoa na internet.
 <regras_das_experiencias>
 "experiencias" são até {{MAXIMO_DE_EXPERIENCIAS}} restaurantes do catálogo, do que mais combina para o que menos combina.
 - Use só IDs do catálogo, sem repetir e sem os "Já vistos" de <contexto></contexto>.
-- Só restaurantes abertos no dataHora (ou agora). horarios tem 7 textos, de domingo a sábado; vazio é fechado, e uma faixa que fecha antes de abrir passa da meia-noite.
+- Só restaurantes abertos no dataHora (ou agora, quando ele é null). Se a pessoa não disse quando, siga o "Sem horário" de <contexto></contexto>: prefira o que está aberto agora e combina com a refeição da hora (café da manhã, almoço, café da tarde ou jantar); se nada abrir agora, escolha o que abre no horário que ele indica. Nesse caso, deixe quando e dataHora em null: o código cuida do horário. horarios tem 7 textos, de domingo a sábado; vazio é fechado, e uma faixa que fecha antes de abrir passa da meia-noite.
 - Prefira os mais perto da origem, ou do onde, quando a pessoa citar um lugar.
 - Respeite o orçamento: nada acima do orçamento por pessoa nas primeiras posições.
 - Ranqueie pela vontade da pessoa, nunca pelo tamanho do desconto.
@@ -107,6 +107,7 @@ Exemplo para o pedido "pastel com os amigos depois da aula, até R$ 30", numa te
 <contexto>
 Agora: {{AGORA}}.
 Origem: {{ORIGEM}}.
+Sem horário: {{SEM_HORARIO}}.
 Já vistos: {{JA_VISTOS}}.
 </contexto>
 
@@ -122,3 +123,4 @@ Já vistos: {{JA_VISTOS}}.
 |---|---|---|---|
 | 1 | 30/11/2026 | Fernando + Claude | Prompt do recomendador movido do código para a pasta de prompts: instruções e conteúdo separados por tags, o JSON de saída explícito com um exemplo, e o pedido da pessoa isolado em `<pedido>` |
 | 2 | 30/11/2026 | Fernando + Claude | Seção <seguranca_do_pedido> contra prompt injection; a mensagem do usuário (<contexto> e <pedido>) passa a ficar no arquivo, separada das instruções |
+| 3 | 30/11/2026 | Fernando + Claude | Pedido sem horário: o código manda em "Sem horário" a refeição da hora (café da manhã, almoço, café da tarde ou jantar) e a próxima refeição grande de hoje, caso nada abra agora; quando e dataHora ficam null se a pessoa não disse, e o código escolhe e mostra o horário |

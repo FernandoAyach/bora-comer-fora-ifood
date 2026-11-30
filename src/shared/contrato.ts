@@ -58,7 +58,9 @@ export interface Experiencia {
 
 export interface Recomendacao {
   entendimento: Entendimento;
-  /** Vazio só no "mostrar mais", quando acabaram as opções abertas. */
+  /** true quando a pessoa não disse quando e o horário foi escolhido pelo código. */
+  horarioSuposto: boolean;
+  /** Vazio quando nada aberto combina com o pedido, ou quando acabaram as opções no "mostrar mais". */
   experiencias: Experiencia[];
 }
 

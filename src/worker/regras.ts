@@ -22,6 +22,26 @@ const minutos = (hora: string) => {
   return h! * 60 + m!;
 };
 
+export interface QuandoPadrao {
+  /** A refeição da hora, para o LLM ("café da tarde"). */
+  refeicao: string;
+  /** Se nada estiver aberto agora: a próxima refeição grande de hoje. */
+  proxima: { quando: string; dataHora: string } | null;
+}
+
+/** Sem "quando" no pedido, vale agora, na refeição da hora; se nada abrir, a próxima refeição grande de hoje. */
+export function quandoPadrao(agora: string): QuandoPadrao {
+  const { minuto } = momentoDe(agora);
+  const hoje = agora.slice(0, 10);
+  const almoco = { quando: "hoje no almoço", dataHora: `${hoje}T12:00` };
+  const jantar = { quando: "hoje à noite", dataHora: `${hoje}T20:00` };
+  if (minuto < minutos("06:00")) return { refeicao: "madrugada", proxima: null };
+  if (minuto < minutos("11:00")) return { refeicao: "café da manhã", proxima: almoco };
+  if (minuto < minutos("15:00")) return { refeicao: "almoço", proxima: jantar };
+  if (minuto < minutos("18:00")) return { refeicao: "café da tarde", proxima: jantar };
+  return { refeicao: "jantar", proxima: null };
+}
+
 export function momentoDe(dataHora: string): Momento {
   const [data, hora] = dataHora.split("T");
   return { dia: diaDaSemana(data!), minuto: minutos(hora!) };
