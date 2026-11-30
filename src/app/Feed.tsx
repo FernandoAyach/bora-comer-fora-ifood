@@ -38,7 +38,7 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
     <>
       <EntendiAssim entendimento={entendimento} aoRecomecar={aoRecomecar} />
       <p className="horario-do-feed" role="status">
-        {horarioSuposto ? `Sem horário: abertos ${horario(entendimento.dataHora)}` : `Abertos ${horario(entendimento.dataHora)}`}
+        {horarioSuposto ? `Sem horário: para ${horario(entendimento.dataHora)}` : `Para ${horario(entendimento.dataHora)}`}
         {horarioSuposto && (
           <button type="button" className="botao-texto" onClick={aoRecomecar}>
             · Mudar

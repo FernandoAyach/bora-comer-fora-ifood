@@ -53,6 +53,8 @@ export interface Experiencia {
   precoPorPessoa: number;
   /** null quando não se sabe de onde a pessoa sai. */
   distanciaEmMetros: number | null;
+  /** null quando está aberto no horário pedido; senão, quando abre ("abre quarta às 18:00"). */
+  abreEm: string | null;
   oferta: OfertaExibida;
 }
 

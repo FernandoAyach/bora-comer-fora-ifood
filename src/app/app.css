@@ -498,6 +498,17 @@ button {
   font-weight: 700;
 }
 
+/* Fechado no horário pedido: vai para o fim do feed, mas avisa antes de a pessoa ir até lá. */
+.fechado {
+  justify-self: start;
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-fundo);
+  color: var(--cor-nota);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
 .tela-titulo {
   margin: 0;
   font-size: 2rem;

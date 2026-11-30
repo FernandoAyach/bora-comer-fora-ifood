@@ -12,7 +12,7 @@ interface TelaDaExperienciaProps {
 const doisDigitos = (numero: number) => String(numero).padStart(2, "0");
 
 export function TelaDaExperiencia({ experiencia, posicao, acao }: TelaDaExperienciaProps) {
-  const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, distanciaEmMetros, oferta } = experiencia;
+  const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, distanciaEmMetros, abreEm, oferta } = experiencia;
 
   return (
     <article className="tela tela-experiencia" aria-label={`${titulo}, ${nome}`}>
@@ -22,6 +22,7 @@ export function TelaDaExperiencia({ experiencia, posicao, acao }: TelaDaExperien
           {doisDigitos(posicao.atual + 1)} <span>/ {doisDigitos(posicao.total)}</span>
         </p>
         <span className="selo">{compatibilidade}</span>
+        {abreEm && <span className="fechado">Fechado nesse horário · {abreEm}</span>}
         <h2 className="tela-titulo">{titulo}</h2>
         <p className="tela-lugar">
           {nome} · {bairro}

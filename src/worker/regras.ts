@@ -1,6 +1,6 @@
 // Regras determinísticas: o LLM escolhe e escreve, o código calcula.
 import type { Economia } from "../shared/contrato";
-import { diaDaSemana } from "../shared/plano";
+import { DIAS_DA_SEMANA, diaDaSemana } from "../shared/plano";
 
 const FUSO = "America/Campo_Grande";
 const DATA_HORA = /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/;
@@ -60,6 +60,21 @@ export function abertoEm(horarios: string[], { dia, minuto }: Momento): boolean 
   const hoje = intervalos(horarios[dia]).some(([abre, fecha]) => minuto >= abre && (passaDaMeiaNoite(abre, fecha) || minuto < fecha));
   const restoDeOntem = intervalos(horarios[(dia + 6) % 7]).some(([abre, fecha]) => passaDaMeiaNoite(abre, fecha) && minuto < fecha);
   return hoje || restoDeOntem;
+}
+
+const hora = (minuto: number) => `${String(Math.floor(minuto / 60)).padStart(2, "0")}:${String(minuto % 60).padStart(2, "0")}`;
+
+/** Para um lugar fechado no momento: "abre às 18:00" no mesmo dia, ou "abre quarta às 18:00". */
+export function proximaAbertura(horarios: string[], { dia, minuto }: Momento): string {
+  for (let dias = 0; dias < 7; dias += 1) {
+    const diaDaAbertura = (dia + dias) % 7;
+    const abre = intervalos(horarios[diaDaAbertura])
+      .map(([inicio]) => inicio)
+      .filter((inicio) => dias > 0 || inicio > minuto)
+      .sort((a, b) => a - b)[0];
+    if (abre !== undefined) return dias === 0 ? `abre às ${hora(abre)}` : `abre ${DIAS_DA_SEMANA[diaDaAbertura]} às ${hora(abre)}`;
+  }
+  return "sem horário de abertura";
 }
 
 interface Oferta {

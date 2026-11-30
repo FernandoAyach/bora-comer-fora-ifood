@@ -2,7 +2,7 @@
 import type { Experiencia, OfertaExibida, TextosDaExperiencia } from "../shared/contrato";
 import { distanciaEmMetros, type Coordenadas } from "../shared/lugar";
 import CATALOGO from "./catalogo.json";
-import { abertoEm, economia, type Momento } from "./regras";
+import { abertoEm, economia, proximaAbertura, type Momento } from "./regras";
 
 export { CATALOGO };
 export type Restaurante = (typeof CATALOGO)[number];
@@ -22,6 +22,7 @@ export function montarExperiencia(textos: TextosDaExperiencia, restaurante: Rest
     foto: restaurante.foto,
     precoPorPessoa: restaurante.precoPorPessoa,
     distanciaEmMetros: contexto.origem ? Math.round(distanciaEmMetros(contexto.origem, restaurante)) : null,
+    abreEm: abertoEm(restaurante.horarios, contexto.momento) ? null : proximaAbertura(restaurante.horarios, contexto.momento),
     oferta: exibirOferta(restaurante, contexto),
   };
 }

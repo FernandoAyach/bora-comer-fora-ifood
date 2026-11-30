@@ -4,7 +4,7 @@ import { COMPATIBILIDADES, type Entendimento, type Experiencia, type PedidoDeRec
 import { BAIRROS, bairroPorNome, distanciaEmMetros, type Coordenadas } from "../shared/lugar";
 import { DIAS_DA_SEMANA, tamanhoDoGrupo } from "../shared/plano";
 import { CATALOGO, POR_ID, montarExperiencia, type Contexto } from "./experiencia";
-import { abertoEm, agoraEmCampoGrande, dataHoraValida, momentoDe, quandoPadrao } from "./regras";
+import { agoraEmCampoGrande, dataHoraValida, momentoDe, quandoPadrao } from "./regras";
 import modeloDoPrompt from "../../docs/prompts/recomendar-experiencias.md?raw";
 
 const MAXIMO_DE_EXPERIENCIAS = 8;
@@ -82,13 +82,14 @@ export async function recomendar({ pedido, origem, vistos = [] }: PedidoDeRecome
     validarExperiencias(saida.experiencias.filter((sugerida) => cabeNoOrcamento(sugerida.id, entendido.orcamentoPorPessoa)), { origem: bairroPorNome(entendido.onde) ?? origem, momento: momentoDe(entendido.dataHora ?? agora), grupo: tamanhoDoGrupo(entendido) }, new Set(vistos));
 
   let experiencias = validarEm(entendimento);
-  // Sem "quando" e nada aberto agora: a próxima refeição de hoje, mesmo que o LLM tenha ignorado o contexto.
-  if (experiencias.length === 0 && horarioSuposto && padrao.proxima) {
-    entendimento = { ...entendimento, ...padrao.proxima };
-    experiencias = validarEm(entendimento);
+  // Sem "quando" e nada aberto agora: a próxima refeição de hoje, se lá houver algo aberto.
+  if (!experiencias.some(aberta) && horarioSuposto && padrao.proxima) {
+    const naProxima = { ...entendimento, ...padrao.proxima };
+    const experienciasNaProxima = validarEm(naProxima);
+    if (experienciasNaProxima.some(aberta)) [entendimento, experiencias] = [naProxima, experienciasNaProxima];
   }
 
-  // Nada aberto ou nada que combine é um feed vazio, não uma falha: a tela explica e oferece mudar o pedido.
+  // Nada que combine é um feed vazio, não uma falha: a tela explica e oferece mudar o pedido.
   return { entendimento, horarioSuposto, experiencias };
 }
 
@@ -121,19 +122,24 @@ async function perguntarAoLlm(mensagem: string, env: Env): Promise<SaidaDoLlm> {
   }
 }
 
+const aberta = (experiencia: Experiencia) => experiencia.abreEm === null;
+
 const cabeNoOrcamento = (id: string, orcamento: number | null) =>
   orcamento === null || (POR_ID.get(id)?.precoPorPessoa ?? 0) <= orcamento * FOLGA_DO_ORCAMENTO;
 
-/** Descarta IDs fora do catálogo, repetidos, já vistos e fechados no momento pedido. */
+/**
+ * Descarta IDs fora do catálogo, repetidos e já vistos. Os fechados no momento pedido vão para o fim, com
+ * quando abrem: no teste com usuário, esconder os fechados deixava o feed vazio numa segunda-feira.
+ */
 function validarExperiencias(sugeridas: SaidaDoLlm["experiencias"], contexto: Contexto, vistos: Set<string>): Experiencia[] {
   const validas: Experiencia[] = [];
 
   for (const sugerida of sugeridas) {
     const restaurante = POR_ID.get(sugerida.id);
-    if (!restaurante || vistos.has(sugerida.id) || !abertoEm(restaurante.horarios, contexto.momento)) continue;
+    if (!restaurante || vistos.has(sugerida.id)) continue;
     vistos.add(sugerida.id);
     validas.push(montarExperiencia(sugerida, restaurante, contexto));
   }
 
-  return validas.slice(0, MAXIMO_DE_EXPERIENCIAS);
+  return validas.sort((a, b) => Number(!aberta(a)) - Number(!aberta(b))).slice(0, MAXIMO_DE_EXPERIENCIAS);
 }

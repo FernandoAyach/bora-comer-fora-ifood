@@ -119,18 +119,23 @@ describe("recomendar", () => {
 });
 
 describe("quando", () => {
-  it("só traz lugares abertos no sábado à noite pedido", async () => {
+  it("põe os fechados no sábado à noite pedido no fim, com quando abrem", async () => {
     const { entendimento, experiencias } = await recomendacao({ pedido: "sábado, lugar bonito e tranquilo, que aceite criança" });
 
     expect(entendimento.quando).toBe("sábado à noite");
     expect((await recomendacao({ pedido: "sábado" })).horarioSuposto).toBe(false);
-    expect(experiencias.map((experiencia) => experiencia.id)).toEqual(["cantina-romana", "ryori-sushi-bar", "fogo-caipira"]);
+    expect(experiencias.map(({ id, abreEm }) => [id, abreEm])).toEqual([
+      ["cantina-romana", null],
+      ["ryori-sushi-bar", null],
+      ["fogo-caipira", null],
+      ["almoco-e-tal", "abre segunda às 11:00"],
+    ]);
   });
 
-  // Os bares do cenário "sem hora" abrem às 17:00 na segunda.
+  // Os bares do cenário "sem hora" abrem às 17:00 na segunda. Fechados em toda opção de horário, ficam no agora.
   it.each([
-    ["03:00", "agora", null, []],
-    ["08:00", "hoje no almoço", "2026-11-30T12:00", []],
+    ["03:00", "agora", null, ["mercearia-bar", "divino-botequim"]],
+    ["08:00", "agora", null, ["mercearia-bar", "divino-botequim"]],
     ["12:00", "hoje à noite", "2026-11-30T20:00", ["mercearia-bar", "divino-botequim"]],
     ["16:20", "hoje à noite", "2026-11-30T20:00", ["mercearia-bar", "divino-botequim"]],
     ["17:30", "agora", null, ["mercearia-bar", "divino-botequim"]],
@@ -148,8 +153,14 @@ describe("quando", () => {
     }
   });
 
-  it("vale o horário que passa da meia-noite e descarta quem fecha na hora pedida", async () => {
-    expect(await idsRecomendados("na madrugada")).toEqual(["divino-botequim"]);
+  it("vale o horário que passa da meia-noite e põe no fim quem fecha na hora pedida", async () => {
+    const { experiencias } = await recomendacao({ pedido: "na madrugada" });
+
+    expect(experiencias.map(({ id, abreEm }) => [id, abreEm])).toEqual([
+      ["divino-botequim", null],
+      ["choppao", "abre às 11:00"],
+      ["almoco-e-tal", "abre segunda às 11:00"],
+    ]);
   });
 });
 
