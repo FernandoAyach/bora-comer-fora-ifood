@@ -585,3 +585,55 @@ A regra de CSS não entrou, porque `.botao-principal {` aparece mais de uma vez 
 
 ---
 
+## 15:18
+
+**Usuário:**
+
+faz o commit e push
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:29
+
+**Usuário:**
+
+atualize o prompt de recomendar no padrão em que estou seguindo para os meus prompts. Primeiro, coloque-o na pasta de prompts e linke ele no recomendar.ts. Segundo, utilize tags para separar conteudo e instrução. Terceiro, explicite exatamente o json esperado para o LLM no prompt
+
+**Claude:**
+
+Agora escrevo o arquivo do prompt:
+
+O exemplo tinha dois erros: o Pastel do Japonês fecha às segundas, e "depois da aula" não cita um lugar, então o `onde` deveria ser `null`. Corrijo:
+
+Agora o `recomendar.ts` passa a carregar o prompt do arquivo, e a mensagem do usuário ganha as tags:
+
+Os testes passam. Falta um teste que garanta que o prompt montado não vaza o histórico de versão nem deixa marcadores `{{...}}` sem substituir. Vejo como o fake recebe as chamadas:
+
+O corpo da requisição já foi lido pelo fake. No teste, troco por uma implementação que guarda uma cópia antes de responder:
+
+O Workers não deixa ler o corpo fora do contexto da requisição. Leio o JSON dentro da própria implementação:
+
+O build empacota o prompt dentro do Worker, e os 50 testes da API e os 17 de ponta a ponta passam. Por último, atualizo o README, que ainda diz que o prompt do produto fica no código:
+
+---
+
+## 15:34
+
+**Usuário:**
+
+cade a tag de pedido? Outra coisa, precisa ter uma descrição para evitar prompt injection no pedido
+
+**Claude:**
+
+Agora o `recomendar.ts` passa a montar as duas mensagens a partir do arquivo:
+
+O erro estava na expressão do próprio teste, que esquecia a linha "Origem". A mensagem está certa. Corrijo:
+
+Tudo passou: os 50 testes da API e os 17 de ponta a ponta. Prompt injection é um risco que faltava no documento de riscos, então acrescento como R13 e atualizo o README:
+
+---
+
