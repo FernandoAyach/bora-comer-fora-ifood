@@ -3,7 +3,7 @@ import type { Recomendacao } from "../shared/contrato";
 import type { Coordenadas } from "../shared/lugar";
 import { FalhaNaBusca, buscarRecomendacao } from "./api";
 import { ConviteAberto } from "./ConviteAberto";
-import { Entrada } from "./Entrada";
+import { EntradaEmPrototipo } from "./Entrada.prototipo";
 import { registrar } from "./eventos";
 import { Feed, type MaisOpcoes } from "./Feed";
 import { descobrirOrigem } from "./origem";
@@ -61,13 +61,14 @@ function Descobrir() {
   }
 
   return (
-    <main className="app">
-      <Entrada
+    // PROTÓTIPO: as variantes da home vivem em Entrada.prototipo.tsx, cada uma com o seu <main>.
+    <>
+      <EntradaEmPrototipo
         pedido={pedido}
         aoMudarPedido={setPedido}
         aoBuscar={buscar}
         situacao={{ buscando: estado.fase === "buscando", erro: estado.fase === "pedido" ? estado.erro : undefined }}
       />
-    </main>
+    </>
   );
 }

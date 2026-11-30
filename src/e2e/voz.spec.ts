@@ -24,7 +24,7 @@ test("falar a vontade preenche o campo e busca sozinho", async ({ page }) => {
   await expect(page.getByRole("article").first()).toBeVisible();
   await page.getByRole("button", { name: /resumo do pedido/i }).click();
   await page.getByRole("dialog", { name: "Resumo do pedido" }).getByRole("button", { name: "Mudar o pedido" }).click();
-  await expect(page.getByLabel(/sua vontade/i)).toHaveValue(FALA_DO_HOME_OFFICE);
+  await expect(page.getByLabel(/escreva com suas palavras/i)).toHaveValue(FALA_DO_HOME_OFFICE);
 });
 
 test("sem suporte a voz, o botão de falar não aparece", async ({ page }) => {
