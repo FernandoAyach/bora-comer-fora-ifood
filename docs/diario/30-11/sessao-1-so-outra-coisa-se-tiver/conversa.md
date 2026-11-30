@@ -664,3 +664,43 @@ Antes de propor mitigações, vejo como o card mostra o benefício hoje e meço 
 
 ---
 
+## 15:49
+
+**Usuário:**
+
+sim
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:51
+
+**Usuário:**
+
+ja fiz 1 e 2. Vou publicar o app pra teste às 18:00 de campo grande
+
+**Claude:**
+
+Anoto o início da janela: 18:00 em Campo Grande, que no D1 é 22:00 UTC. Antes, confiro se o login funcionou e se consigo consultar o banco:
+
+O login funcionou e consigo ler o D1. Até agora, antes da janela, há 7 sessões com feed, 2 compartilhamentos e 3 convidados, todos seus.
+
+Registro a janela na visão de negócio:
+
+---
+
+## 15:53
+
+**Usuário:**
+
+tenho pouco tempo, pois preciso entregar tudo hoje, então vamos fazer das 17:00 - 20:00.
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
