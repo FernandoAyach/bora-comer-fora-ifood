@@ -83,7 +83,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
    - a **economia em reais** para a pessoa e para o grupo.
 
    No fim do feed, "mostrar mais 8".
-4. **Curtir e convidar:** a pessoa curte de 1 a 3 lugares e define o plano (quando, horário, quantas pessoas). O link real vai pela folha de compartilhar do sistema. O amigo abre o link sem login, vê o plano e as opções e pode seguir para o Comer Fora.
+4. **Compartilhar e convidar (revista na v13):** a pessoa abre o desconto de um lugar, toca em "Compartilhar com alguém" e define o plano (quando, horário, quantas pessoas). O convite leva esse lugar só. O link real vai pela folha de compartilhar do sistema. O amigo abre o link sem login, vê o plano e o lugar e pode seguir para o Comer Fora.
 5. **Seguir para o Comer Fora:** uma tela que explica como usar o Comer Fora, com a oferta, as regras, o passo a passo do resgate e o aviso de que os dados são fictícios.
 6. **Medir:** eventos anônimos alimentam uma página /metricas com as três métricas da visão.
 
@@ -122,7 +122,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 25. Como qualquer pessoa, eu quero saber em todas as telas que os dados são simulados, para que eu não chegue a um restaurante esperando uma oferta que não existe.
 
 **Convite**
-26. Como quem organiza o rolê, eu quero curtir (❤️) de 1 a 3 lugares enquanto rolo, para que eu leve opções ao grupo em vez de decidir sozinho.
+26. Como quem organiza o rolê, eu quero compartilhar o lugar que me animou direto do desconto, para que eu chame o grupo sem ter que montar uma lista antes.
 27. Como quem organiza, eu quero definir quando, que horas e quantas pessoas, com valores sugeridos a partir do meu pedido, para que o convite já traga o plano.
 28. Como quem organiza, eu quero mandar o convite pela folha de compartilhar do celular, para que ele chegue ao WhatsApp, ao Instagram ou ao Slack, onde o grupo já conversa.
 29. Como quem organiza no computador, eu quero abrir o WhatsApp com o texto pronto ou copiar o link, para que eu compartilhe mesmo sem a folha nativa.
@@ -229,8 +229,8 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 - **Entrada:** o título e o campo "Sua vontade" ficam no topo. Embaixo, os 4 momentos são um baralho de cartas com foto (Motion). Tocar na carta escolhe o momento e preenche o campo. Arrastar para o lado, ou usar as setas do teclado, mostra outra carta. Na primeira carta, uma mexidinha lateral sinaliza que dá para arrastar, e ela não aparece com `prefers-reduced-motion`.
 - **Tokens:** as cores, os espaçamentos e os raios vivem como variáveis CSS num único lugar, e os componentes só usam os tokens. Sem biblioteca de componentes. O contraste mínimo é AA.
 - **O que fica de fora:** o vermelho do iFood. A marca iFood só aparece onde o produto leva ao iFood.
-- **Formato:** mobile-first. No computador (a partir de 900 px), layout de revista: a entrada vira capa, com título grande, campo em pílula e os 4 momentos lado a lado no lugar do baralho; o feed mostra a foto à esquerda e o texto à direita, com a posição (01 / 05).
-- **Feed:** rolagem vertical com encaixe (CSS scroll-snap) e foto em tela cheia com degradê. As informações ficam embaixo à esquerda e as ações (curtir e "Comer Fora") numa linha logo abaixo do benefício. Curtir não redesenha o feed nem perde a posição da rolagem.
+- **Formato:** mobile-first. A entrada tem o campo com lápis e "Toque aqui e escreva…", o exemplo fora do campo e os 4 momentos numa grade 2×2, sem arrastar (v13, depois do teste com usuário). No computador (a partir de 900 px), layout de revista: título grande e os 4 momentos lado a lado; o feed mostra a foto à esquerda e o texto à direita, com a posição (01 / 05).
+- **Feed:** rolagem vertical com encaixe (CSS scroll-snap) e foto em tela cheia com degradê. As informações ficam embaixo à esquerda. O cupom "Desconto Comer Fora · no restaurante" traz dentro dele o botão "Usar no restaurante →" (v13): no teste com usuário, "Garantir no iFood" soou como pedir delivery.
 - **Telas, por rota:**
   - Entrada;
   - Feed;
@@ -243,12 +243,12 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 - **Localização (P7, revista na v5):** o GPS é pedido ao tocar em buscar, e não ao abrir a página. Se a pessoa negar, se der erro ou se a posição estiver a mais de 30 km do centro de Campo Grande, a busca segue sem origem: o feed mostra o bairro de cada lugar e nenhuma distância. Se o pedido citar um lugar ("perto da faculdade"), o "onde" do LLM vale mais que o GPS e as distâncias são medidas de lá.
 - **Compartilhar (P4):** a folha nativa de compartilhar quando existir. Caso contrário, um botão wa.me com o texto pronto e um botão "copiar link".
 - **Prévia Open Graph:** ao servir a página de um convite, o Worker injeta título, descrição (plano e aviso de dados simulados) e a foto da primeira opção no HTML, sem renderizar o React no servidor.
-- **Capa do convite:** um mosaico com as fotos das opções, um painel branco com o plano e os lugares, e o botão "Ver as N opções", que rola até a primeira.
-- **Seguir para o Comer Fora (P6, revista na v7):** o botão "Comer Fora" abre uma gaveta com o restaurante, a oferta, as regras, a validade no horário e um passo a passo do resgate em 3 itens, tirado do blog de parceiros do iFood. No topo, um aviso diz que a oferta, as regras e os preços são fictícios. Não há botão que abra o iFood.
+- **Capa do convite:** um mosaico com as fotos das opções, um painel branco com o plano e os lugares, e o botão "Ver a opção" (ou "Ver as N opções"), que rola até a primeira.
+- **Seguir para o Comer Fora (P6, revista na v7 e na v13):** o botão "Usar no restaurante →" abre uma gaveta com o restaurante, o botão "Compartilhar com alguém" (no feed), a oferta, as regras, a validade no horário e um passo a passo do resgate em 3 itens, tirado do blog de parceiros do iFood. No topo, um aviso diz que a oferta, as regras e os preços são fictícios. Não há botão que abra o iFood.
 
 ### Convite (P3)
 
-- **Regras (revista na v8):** de 1 a 3 opções; o botão de convidar aparece com a primeira curtida. O plano tem data, horário e número de pessoas. O ID é curto e aleatório.
+- **Regras (revista na v13):** no app, o convite leva um lugar só, o que a pessoa compartilhou da gaveta do Comer Fora; não há mais curtir nem lista de separados. A API ainda aceita de 1 a 3 opções. O plano tem data, horário e número de pessoas. O ID é curto e aleatório.
 - **Armazenamento:** o convite é salvo no KV com expiração de 30 dias e guarda os IDs dos restaurantes e os textos que o LLM gerou para eles. Assim o convidado vê exatamente o que o criador viu, sem chamar o LLM de novo.
 - **Convite expirado ou inexistente:** a tela diz isso e oferece "contar a minha vontade".
 - **Sem votação:** a decisão acontece na conversa do grupo (visão v3 e jornada da Universitária).
@@ -369,11 +369,10 @@ Cada issue termina com uma versão publicada para testar no link de desenvolvime
   - tocar em "mostrar mais" acrescenta experiências novas, sem repetir nenhuma e sem voltar ao topo do feed;
   - num pedido restrito, aparece a tela de fim.
 
-#### Issue 7. Curtir e convidar
+#### Issue 7. Compartilhar e convidar (revista na v13)
 - **Objetivo:** montar um convite real e mandá-lo para alguém que o abre sem login.
 - **Inclui:**
-  - o botão de curtir na linha de ações de cada tela, sem perder a rolagem;
-  - o botão flutuante "Convidar para o rolê (n)", liberado de 1 a 3 curtidas (v8);
+  - o botão "Compartilhar com alguém" na gaveta do Comer Fora, que abre o plano com aquele lugar (v13);
   - a tela do plano, pré-preenchida;
   - a rota de criar e ler convite no KV, com 30 dias;
   - a folha de compartilhar, com wa.me e "copiar link" como alternativa;
@@ -381,10 +380,9 @@ Cada issue termina com uma versão publicada para testar no link de desenvolvime
   - a prévia Open Graph com o aviso;
   - a tela de convite expirado ou inexistente.
 - **Aceite:**
-  - o autor curte 3 lugares e manda o link para o próprio WhatsApp;
+  - o autor compartilha um lugar e manda o link para o próprio WhatsApp;
   - a prévia mostra o título, a foto e o aviso;
   - o link abre em outro aparelho, sem login, com as mesmas opções e textos;
-  - uma 4ª curtida não entra;
   - um ID inexistente mostra a tela de convite não encontrado.
 
 #### Issue 8. Seguir para o Comer Fora (revista na v7)
@@ -477,3 +475,4 @@ Saiu do MVP. Fica registrada em "Fora de escopo".
 | 10 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
 | 11 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |
 | 12 | 30/11/2026 | Fernando + Claude | Fechados não são mais descartados: vão para o fim do feed, com quando abrem (P16). No segundo teste com usuário, sobá, massas e vinhos numa segunda vieram vazios. O catálogo passa a 29 restaurantes, com 2 de vinho, 2 de massas e 1 sobaria |
+| 13 | 30/11/2026 | Fernando + Claude | Ajustes do segundo teste com usuário: o convite leva um lugar só, compartilhado da gaveta do Comer Fora, sem curtir nem lista de separados (issue 7); o botão "Usar no restaurante →" fica dentro do cupom; a entrada mostra os momentos em grade, sem baralho |

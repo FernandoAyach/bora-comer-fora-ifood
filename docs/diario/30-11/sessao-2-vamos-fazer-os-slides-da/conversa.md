@@ -125,3 +125,83 @@ _(sem texto)_
 
 ---
 
+## 16:13
+
+**Usuário:**
+
+da commite e push no que temos, ja ajustei o card
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 16:19
+
+**Usuário:**
+
+quando eu tento usar o momento sugerido do sair com os amigos e tomar uma cerveja num lugar descontraido, o modelo me retorna que não conseguiu entender
+
+**Claude:**
+
+"Não consegui entender agora" é a mensagem genérica de qualquer falha, não do modelo. Vou reproduzir direto na API publicada para ver o erro real.
+
+Só esse pedido falha (o de pizza funciona), então o problema está na resposta do modelo para ele, não na chave nem no servidor. Vou ver o log de produção:
+
+O modelo responde normalmente, mas o código descarta todas as experiências que ele escolheu (`nenhuma experiência válida`). Vou ver qual filtro está cortando:
+
+A causa não é o momento em si. Antes de mexer, vejo o formato de `agora` e onde os testes cobrem isso:
+
+Contexto ainda é usado. Agora o teste, com o relógio fixado numa segunda às 16h20 em Campo Grande:
+
+O pedido do teste caiu no cenário "galera" do fake, que vem antes na lista. Troco a frase:
+
+---
+
+## 16:25
+
+**Usuário:**
+
+Se não especifica, mostra as opções de hoje e tenta predizer com base no horario também. Se for perto do almoço 11:00 - 13:00, vai mais nessa linha. Se for perto da janta, mesma coisa. Mas o importante é mostrar o feed, mesmo se não tiver nada. Hoje parece que houve erro no sistema sabe
+
+**Claude:**
+
+Entendi: sem horário, o app adivinha a próxima refeição de hoje pelo relógio, e nunca mostra erro só porque não achou lugar; mostra o feed, nem que vazio. Vejo como o prompt e o feed tratam isso hoje:
+
+Ajusto a regra 31 para não perder o caso "agora", depois o feed vazio na interface:
+
+Os testes da API passam (55 de 55). Agora a verificação completa, com lint, tipos e os testes de ponta a ponta:
+
+Antes de incluir café da manhã e da tarde, vejo se o catálogo tem lugares para esses horários:
+
+35 de 35 passando. Rodo a verificação completa antes de publicar:
+
+---
+
+## 16:27
+
+**Usuário:**
+
+Fica claro pro usuário o horário que vc ta escolhendo por padrão?
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 16:31
+
+**Usuário:**
+
+sim, faz assim e já commita e dá push
+
+**Claude:**
+
+Agora o commit e o push. O pre-commit roda a verificação completa de novo:
+
+O push foi. Espero o Workers Builds publicar e confiro em produção com o mesmo pedido que falhava:
+
+---
+
