@@ -7,11 +7,13 @@ interface TelaDaExperienciaProps {
   posicao: { atual: number; total: number };
   /** Os botões embaixo do benefício: o desconto e o "mandar". */
   acoes: ReactNode;
+  /** PROTÓTIPO: as variantes do feed desenham o benefício junto com as ações; null o esconde aqui. */
+  beneficio?: ReactNode;
 }
 
 const doisDigitos = (numero: number) => String(numero).padStart(2, "0");
 
-export function TelaDaExperiencia({ experiencia, posicao, acoes }: TelaDaExperienciaProps) {
+export function TelaDaExperiencia({ experiencia, posicao, acoes, beneficio }: TelaDaExperienciaProps) {
   const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, distanciaEmMetros, oferta } = experiencia;
 
   return (
@@ -34,7 +36,7 @@ export function TelaDaExperiencia({ experiencia, posicao, acoes }: TelaDaExperie
           {reais(precoPorPessoa)} por pessoa
           {distanciaEmMetros !== null && ` · ${distancia(distanciaEmMetros)}`}
         </p>
-        <Beneficio oferta={oferta} />
+        {beneficio === undefined ? <Beneficio oferta={oferta} /> : beneficio}
         <div className="tela-acoes">{acoes}</div>
       </div>
     </article>

@@ -1,4 +1,12 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+
+// O compartilhar mora dentro do "Como usar": abre o desconto da tela, separa e fecha.
+async function separar(page: Page, tela: Locator) {
+  await tela.getByRole("button", { name: /usar no restaurante/i }).click();
+  const comoUsar = page.getByRole("dialog", { name: "Como usar o Comer Fora" });
+  await comoUsar.getByRole("button", { name: "Compartilhar com alguém" }).click();
+  await comoUsar.getByRole("button", { name: "Fechar" }).click();
+}
 
 test("separar 3 lugares, criar o convite e abrir o link sem login", async ({ page, browser }) => {
   await page.goto("/");
@@ -7,15 +15,18 @@ test("separar 3 lugares, criar o convite e abrir o link sem login", async ({ pag
 
   const telas = page.getByRole("article");
   await expect(telas).toHaveCount(5);
-  for (const posicao of [0, 1, 2]) await telas.nth(posicao).getByRole("button", { name: "Compartilhar benefício com alguém" }).click();
-  await expect(telas.nth(3).getByRole("button", { name: "Compartilhar benefício com alguém" })).toBeDisabled();
+  for (const posicao of [0, 1, 2]) await separar(page, telas.nth(posicao));
+  await telas.nth(3).getByRole("button", { name: /usar no restaurante/i }).click();
+  const comoUsar = page.getByRole("dialog", { name: "Como usar o Comer Fora" });
+  await expect(comoUsar.getByRole("button", { name: "Compartilhar com alguém" })).toBeDisabled();
+  await comoUsar.getByRole("button", { name: "Fechar" }).click();
 
   await page.getByRole("button", { name: "Ver os 3 separados" }).click();
   const separados = page.getByRole("dialog", { name: "Pra compartilhar" });
   await separados.getByRole("button", { name: /^Tirar / }).first().click();
   await expect(separados.getByRole("listitem")).toHaveCount(3); // 2 lugares e 1 vaga
   await separados.getByRole("button", { name: "+ Separar mais um lugar" }).click();
-  await telas.nth(0).getByRole("button", { name: "Compartilhar benefício com alguém" }).click();
+  await separar(page, telas.nth(0));
   await page.getByRole("button", { name: "Ver os 3 separados" }).click();
   await separados.getByRole("button", { name: "Compartilhar 3 benefícios" }).click();
   const plano = page.getByRole("dialog", { name: "Plano do rolê" });
@@ -50,7 +61,7 @@ test("Comer Fora abre a explicação com o aviso de dados fictícios", async ({ 
   await page.getByLabel(/escreva com suas palavras/i).fill("lugar barato pra comer com a galera");
   await page.getByRole("button", { name: "Bora!" }).click();
 
-  await page.getByRole("article").first().getByRole("button", { name: "Garantir no iFood" }).click();
+  await page.getByRole("article").first().getByRole("button", { name: /usar no restaurante/i }).click();
   const tela = page.getByRole("dialog", { name: "Como usar o Comer Fora" });
   await expect(tela).toContainText("Dados fictícios");
   await expect(tela).toContainText("Pastel do Japonês");

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { CURTIDAS_PARA_CONVIDAR, type Experiencia, type Recomendacao } from "../shared/contrato";
 import { DIAS_DA_SEMANA, diaDaSemana } from "../shared/plano";
-import { BotaoDesconto, ComerFora } from "./ComerFora";
+import { ComerFora } from "./ComerFora";
 import { EntendiAssim } from "./EntendiAssim";
+import { AcoesEmPrototipo, SeletorDoFeed, SepararNoModal, varianteDoFeed } from "./Feed.prototipo";
 import { registrar } from "./eventos";
 import { PlanoDoConvite } from "./PlanoDoConvite";
 import { Separados } from "./Separados";
@@ -54,11 +55,16 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
               key={experiencia.id}
               experiencia={experiencia}
               posicao={{ atual, total: experiencias.length }}
+              beneficio={null}
               acoes={
-                <>
-                  <BotaoDesconto aoClicar={() => abrirComerFora(experiencia)} />
-                  <BotaoSeparar separada={curtida} bloqueado={lotado && !curtida} aoAlternar={() => alternarCurtida(experiencia.id)} />
-                </>
+                // PROTÓTIPO: as variantes do desconto vivem em Feed.prototipo.tsx.
+                <AcoesEmPrototipo
+                  experiencia={experiencia}
+                  separada={curtida}
+                  bloqueado={lotado && !curtida}
+                  aoAbrirDesconto={() => abrirComerFora(experiencia)}
+                  aoSeparar={() => alternarCurtida(experiencia.id)}
+                />
               }
             />
           );
@@ -74,7 +80,18 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
           aoFechar={() => setPlanejando(false)}
         />
       )}
-      {comerFora && <ComerFora experiencia={comerFora} aoFechar={() => setComerFora(null)} />}
+      {comerFora && (
+        <ComerFora experiencia={comerFora} aoFechar={() => setComerFora(null)}>
+          {["B", "D"].includes(varianteDoFeed()) && (
+            <SepararNoModal
+              separada={curtidas.includes(comerFora.id)}
+              bloqueado={lotado && !curtidas.includes(comerFora.id)}
+              aoSeparar={() => alternarCurtida(comerFora.id)}
+            />
+          )}
+        </ComerFora>
+      )}
+      <SeletorDoFeed />
     </>
   );
 }
@@ -87,36 +104,6 @@ function horario(dataHora: string | null, hoje = new Date()): string {
   if (data === dataDeHoje) return `hoje às ${hora}`;
   const [, mes, dia] = data.split("-");
   return `${DIAS_DA_SEMANA[diaDaSemana(data)]}, ${dia}/${mes} às ${hora}`;
-}
-
-interface BotaoSepararProps {
-  separada: boolean;
-  bloqueado: boolean;
-  aoAlternar: () => void;
-}
-
-function BotaoSeparar({ separada, bloqueado, aoAlternar }: BotaoSepararProps) {
-  return (
-    <button
-      type="button"
-      className="acao-separar"
-      aria-pressed={separada}
-      disabled={bloqueado}
-      title={bloqueado ? `No máximo ${CURTIDAS_PARA_CONVIDAR.maximo} opções por vez` : undefined}
-      onClick={aoAlternar}
-    >
-      {separada ? (
-        "✓ Separado pra compartilhar"
-      ) : (
-        <>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
-          </svg>
-          Compartilhar benefício com alguém
-        </>
-      )}
-    </button>
-  );
 }
 
 function TelaFinal({ mais, vazio, aoRecomecar }: { mais: MaisOpcoes; vazio: boolean; aoRecomecar: () => void }) {

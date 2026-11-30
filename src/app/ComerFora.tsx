@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Experiencia } from "../shared/contrato";
 import { Modal } from "./Modal";
 import { Beneficio } from "./TelaDaExperiencia";
@@ -12,9 +13,11 @@ const PASSOS = [
 interface ComerForaProps {
   experiencia: Experiencia;
   aoFechar: () => void;
+  /** PROTÓTIPO: a variante B do feed põe o compartilhar aqui dentro. */
+  children?: ReactNode;
 }
 
-export function ComerFora({ experiencia, aoFechar }: ComerForaProps) {
+export function ComerFora({ experiencia, aoFechar, children }: ComerForaProps) {
   return (
     <Modal titulo="Como usar o Comer Fora" aoFechar={aoFechar}>
       <p className="aviso-ficticio">
@@ -30,6 +33,7 @@ export function ComerFora({ experiencia, aoFechar }: ComerForaProps) {
           <li key={passo}>{passo}</li>
         ))}
       </ol>
+      {children}
     </Modal>
   );
 }

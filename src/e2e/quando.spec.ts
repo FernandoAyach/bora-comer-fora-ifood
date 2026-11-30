@@ -20,7 +20,7 @@ test("a Universitária vê a economia em reais e o aviso quando o benefício nã
 
   await expect(page.getByRole("article").first()).toContainText("Você economiza R$ 12,50 · a mesa de 4, R$ 50");
   const botequim = page.getByRole("article").filter({ hasText: "Divino Botequim" });
-  await expect(botequim).toContainText("Benefício não vale neste horário");
+  await expect(botequim).toContainText("Desconto não vale neste horário");
   await expect(botequim).not.toContainText("Você economiza");
 });
 
