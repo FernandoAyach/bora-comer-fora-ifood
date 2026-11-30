@@ -104,7 +104,8 @@ export interface Evento {
 export interface Metricas {
   compartilhamento: { taxa: number | null; sessoesComFeed: number; sessoesQueCompartilharam: number };
   conversao: { taxa: number | null; convidadosQueAbriram: number; convidadosQueSeguiram: number };
-  comerFora: { total: number; doFeed: number; doConvite: number };
+  /** M3: sessões que abriram o Comer Fora a partir do feed ÷ sessões com feed. */
+  comerFora: { taxa: number | null; sessoesQueAbriram: number; total: number; doFeed: number; doConvite: number };
   /** K: convidados que abriram ÷ sessões que compartilharam. */
   amigosPorConvite: number | null;
 }

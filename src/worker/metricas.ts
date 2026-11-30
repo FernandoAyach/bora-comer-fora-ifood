@@ -52,22 +52,26 @@ const CONTAGENS = `SELECT
      JOIN eventos abertura ON abertura.sessao = clique.sessao AND abertura.convite = clique.convite
       AND abertura.evento = 'convite_aberto' AND abertura.criador = 0 AND abertura.id < clique.id
      WHERE clique.evento = 'comer_fora_clicado') AS convidadosQueSeguiram,
+  (SELECT COUNT(DISTINCT sessao) FROM eventos WHERE evento = 'comer_fora_clicado' AND convite IS NULL) AS sessoesQueAbriram,
   (SELECT COUNT(*) FROM eventos WHERE evento = 'comer_fora_clicado' AND convite IS NULL) AS doFeed,
   (SELECT COUNT(*) FROM eventos WHERE evento = 'comer_fora_clicado' AND convite IS NOT NULL) AS doConvite`;
 
-type Contagens = Record<"sessoesComFeed" | "sessoesQueCompartilharam" | "convidadosQueAbriram" | "convidadosQueSeguiram" | "doFeed" | "doConvite", number>;
+type Contagens = Record<
+  "sessoesComFeed" | "sessoesQueCompartilharam" | "convidadosQueAbriram" | "convidadosQueSeguiram" | "sessoesQueAbriram" | "doFeed" | "doConvite",
+  number
+>;
 
 const taxa = (parte: number, todo: number) => (todo ? parte / todo : null);
 
 export async function lerMetricas(env: Env): Promise<Metricas> {
   await garantirEsquema(env.EVENTOS);
   const contagens = (await env.EVENTOS.prepare(CONTAGENS).first<Contagens>())!;
-  const { sessoesComFeed, sessoesQueCompartilharam, convidadosQueAbriram, convidadosQueSeguiram, doFeed, doConvite } = contagens;
+  const { sessoesComFeed, sessoesQueCompartilharam, convidadosQueAbriram, convidadosQueSeguiram, sessoesQueAbriram, doFeed, doConvite } = contagens;
 
   return {
     compartilhamento: { taxa: taxa(sessoesQueCompartilharam, sessoesComFeed), sessoesComFeed, sessoesQueCompartilharam },
     conversao: { taxa: taxa(convidadosQueSeguiram, convidadosQueAbriram), convidadosQueAbriram, convidadosQueSeguiram },
-    comerFora: { total: doFeed + doConvite, doFeed, doConvite },
+    comerFora: { taxa: taxa(sessoesQueAbriram, sessoesComFeed), sessoesQueAbriram, total: doFeed + doConvite, doFeed, doConvite },
     amigosPorConvite: taxa(convidadosQueAbriram, sessoesQueCompartilharam),
   };
 }

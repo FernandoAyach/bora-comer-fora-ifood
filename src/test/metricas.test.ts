@@ -21,7 +21,7 @@ describe("métricas", () => {
     expect(await metricas()).toEqual({
       compartilhamento: { taxa: 1, sessoesComFeed: 1, sessoesQueCompartilharam: 1 },
       conversao: { taxa: 1, convidadosQueAbriram: 1, convidadosQueSeguiram: 1 },
-      comerFora: { total: 1, doFeed: 0, doConvite: 1 },
+      comerFora: { taxa: 0, sessoesQueAbriram: 0, total: 1, doFeed: 0, doConvite: 1 },
       amigosPorConvite: 1,
     });
   });
@@ -47,6 +47,12 @@ describe("métricas", () => {
     await registrar({ evento: "comer_fora_clicado", sessao: CRIADOR });
 
     expect((await metricas()).comerFora.doFeed).toBe(antes.comerFora.doFeed + 1);
+  });
+
+  it("a taxa do Comer Fora conta sessões do feed, não aberturas", async () => {
+    await registrar({ evento: "comer_fora_clicado", sessao: CRIADOR });
+
+    expect((await metricas()).comerFora).toMatchObject({ taxa: 1, sessoesQueAbriram: 1 });
   });
 
   it.each([

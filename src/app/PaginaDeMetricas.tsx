@@ -32,8 +32,8 @@ export function PaginaDeMetricas() {
           />
           <Metrica
             nome="Aberturas do Comer Fora"
-            valor={String(metricas.comerFora.total)}
-            detalhe={`${metricas.comerFora.doFeed} vindas do feed · ${metricas.comerFora.doConvite} vindas de convites`}
+            valor={porcentagem(metricas.comerFora.taxa)}
+            detalhe={`${metricas.comerFora.sessoesQueAbriram} de ${metricas.compartilhamento.sessoesComFeed} sessões que receberam um feed abriram o Comer Fora · ${metricas.comerFora.total} aberturas (${metricas.comerFora.doFeed} do feed, ${metricas.comerFora.doConvite} de convites)`}
           />
           <Metrica
             nome="Amigos por convite (K)"
