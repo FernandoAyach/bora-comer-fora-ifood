@@ -13,7 +13,7 @@ const PASSOS = [
 interface ComerForaProps {
   experiencia: Experiencia;
   aoFechar: () => void;
-  /** No feed, o compartilhar: só aparece depois que a pessoa abriu o desconto. */
+  /** No feed, o compartilhar: só aparece depois que a pessoa abriu o desconto, logo acima dele. */
   children?: ReactNode;
 }
 
@@ -27,13 +27,13 @@ export function ComerFora({ experiencia, aoFechar, children }: ComerForaProps) {
       <p className="comer-fora-lugar">
         {experiencia.nome} · {experiencia.bairro}
       </p>
+      {children}
       <Beneficio oferta={experiencia.oferta} />
       <ol className="passos">
         {PASSOS.map((passo) => (
           <li key={passo}>{passo}</li>
         ))}
       </ol>
-      {children}
     </Modal>
   );
 }

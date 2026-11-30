@@ -102,13 +102,22 @@ function Separar({ separada, bloqueado, aoAlternar }: SepararProps) {
       <p>Vai com alguém? Separe este desconto e mande até {CURTIDAS_PARA_CONVIDAR.maximo} opções num convite.</p>
       <button
         type="button"
-        className="botao-secundario"
+        className="botao-principal"
         aria-pressed={separada}
         disabled={bloqueado}
         title={bloqueado ? `No máximo ${CURTIDAS_PARA_CONVIDAR.maximo} opções por vez` : undefined}
         onClick={aoAlternar}
       >
-        {separada ? "✓ Separado pra compartilhar" : "Compartilhar com alguém"}
+        {separada ? (
+          "✓ Separado pra compartilhar"
+        ) : (
+          <>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
+            </svg>
+            Compartilhar com alguém
+          </>
+        )}
       </button>
     </div>
   );

@@ -593,26 +593,42 @@ button {
   font-weight: 700;
 }
 
+/* Fica acima do desconto, à vista sem rolar: é o CTA do convite. */
 .separar {
   display: grid;
-  gap: var(--espaco-3);
-  margin-top: var(--espaco-4);
-  padding-top: var(--espaco-4);
-  border-top: 1px solid var(--cor-borda);
+  gap: var(--espaco-2);
+  padding: var(--espaco-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-superficie);
 }
 
 .separar p {
   margin: 0;
+  font-weight: 600;
+}
+
+.separar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-4);
+  font-size: 1.0625rem;
+}
+
+.separar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .separar button[aria-pressed="true"] {
-  border-color: var(--cor-acao);
   background: var(--cor-acao);
-}
-
-.separar button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+  color: var(--cor-texto-na-acao);
 }
 
 .convidar {
