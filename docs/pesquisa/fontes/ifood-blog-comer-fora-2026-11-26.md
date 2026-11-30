@@ -2,7 +2,6 @@
 
 - **URL:** https://blog-parceiros.ifood.com.br/comer-fora/
 - **Publicado em:** 26/11/2026 (metadado da página: 2026-11-26T20:51:41+00:00)
-- **Capturado em:** 28/11/2026. Texto colado pelo Fernando no chat do projeto às 09:29 (UTC-4), reproduzido abaixo sem alterações.
 
 ---
 
@@ -132,3 +131,5 @@ Acesse o Portal do Parceiro e cadastre o seu salão no iFood pra Comer Fora.
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Captura do post, colado pelo Fernando no chat |
+| 2 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 3 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |

@@ -1,7 +1,6 @@
 # Fatores que influenciam pedir delivery ou comer fora (resposta do Google Gemini)
 
 - **Origem:** resposta gerada pelo Google Gemini (IA), sem fontes citadas. Tratar como hipótese, não como dado.
-- **Capturado em:** 28/11/2026. Texto colado pelo Fernando no chat do projeto, reproduzido abaixo sem alterações.
 
 ---
 
@@ -41,3 +40,5 @@
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Resposta do Gemini, colada pelo Fernando no chat |
+| 2 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 3 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |

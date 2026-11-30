@@ -1,16 +1,5 @@
 # Spec: Protótipo navegável do BoraComerFora
 
-## Metadados
-
-| Campo | Valor |
-|---|---|
-| Título | Protótipo navegável do BoraComerFora |
-| Tarefa | Construir um protótipo simples em HTML do BoraComerFora (visão v2: descoberta de experiências por intenção), com identidade visual própria, para o Fernando navegar e entender a própria ideia |
-| Ferramenta | Claude Code |
-| Autor | Fernando Ayach |
-| Data | 28/11/2026 |
-| Versão | 3 |
-
 ## Prompt original
 
 Texto de [prompts/criar-prototipo-boracomerfora.md](../prompts/criar-prototipo-boracomerfora.md), versão 1. A visão de produto embutida nele é a v1. A v2, que guia esta spec, está em [visao-produto-boracomerfora.md](../descoberta/visao-produto-boracomerfora.md).
@@ -126,7 +115,7 @@ flowchart LR
 
 ### Pedidos que geraram a v2 da spec
 
-Depois de aprovada a v1, o Fernando fez três pedidos no chat, todos em 28/11/2026:
+Depois de aprovada a v1, vieram três pedidos no chat, todos em 28/11/2026:
 
 1. Atualizar a visão de produto com uma proposta nova: deixar a **descoberta de descontos** e passar à **descoberta de experiências gastronômicas** ("Você diz o que está a fim de viver. A gente encontra onde."). Essa é a v2 da visão de produto.
 2. "Atualiza o protótipo novo com base nessa visão."
@@ -138,9 +127,9 @@ Essas mudanças não passaram por um novo grilling. As decisões que o Claude to
 
 ### Grilling da v1 e o que ainda vale
 
-Grilling de 28/11/2026. Durante a entrevista, o Fernando esclareceu que o protótipo **não é a demo final da banca**: é para ele navegar e entender a própria ideia.
+Grilling de 28/11/2026. Durante a entrevista, ficou claro que o protótipo **não é a demo final da banca**: serve para navegar e entender a ideia.
 
-| # | Pergunta | Resposta do Fernando | Situação na v2 |
+| # | Pergunta | Resposta | Situação na v2 |
 |---|---|---|---|
 | P1 | Formato de tela | Mobile-first. No desktop, aparece centralizado dentro de uma moldura de celular | Vale |
 | P2 | Como mostrar quem convida e o amigo | Fluxo linear | Vale: o fluxo continua linear, até a votação |
@@ -161,7 +150,7 @@ Grilling de 28/11/2026. Durante a entrevista, o Fernando esclareceu que o protó
 
 ## Problema
 
-O BoraComerFora mudou de posicionamento. Antes era um jeito de achar desconto; agora é um jeito de achar uma **experiência**: a pessoa diz o que está a fim de viver e o produto encontra onde. O Fernando ainda não viu essa experiência de ponta a ponta. Isso inclui:
+O BoraComerFora mudou de posicionamento. Antes era um jeito de achar desconto; agora é um jeito de achar uma **experiência**: a pessoa diz o que está a fim de viver e o produto encontra onde. Essa experiência ainda não foi vista de ponta a ponta. Isso inclui:
 - expressar uma vontade em linguagem natural;
 - ver como ela é interpretada;
 - receber recomendações que explicam por que combinam;
@@ -208,16 +197,16 @@ Um protótipo mobile-first e navegável, em HTML, CSS e JS puro, com **identidad
 19. Como grupo, eu quero que um empate seja resolvido por quem criou o convite, para que a decisão não trave.
 20. Como grupo, eu quero seguir direto para o Comer Fora do restaurante escolhido, para que a gente use o benefício.
 21. Como usuário, eu quero voltar a qualquer passo e começar outro rolê no fim, para que eu explore outros pedidos.
-22. Como Fernando, eu quero que o protótipo tenha uma identidade visual própria, diferente da do iFood, para que eu avalie o BoraComerFora como produto e não como uma tela do app.
-23. Como Fernando, eu quero que os dados pareçam reais (restaurantes, bairros, preços, fotos) e que o que é simulado esteja sinalizado, para que eu avalie a ideia sem ruído.
-24. Como Fernando, eu quero abrir o protótipo com duplo clique, sem instalação, para que eu navegue a qualquer momento.
+22. Como autor do case, eu quero que o protótipo tenha uma identidade visual própria, diferente da do iFood, para que eu avalie o BoraComerFora como produto e não como uma tela do app.
+23. Como autor do case, eu quero que os dados pareçam reais (restaurantes, bairros, preços, fotos) e que o que é simulado esteja sinalizado, para que eu avalie a ideia sem ruído.
+24. Como autor do case, eu quero abrir o protótipo com duplo clique, sem instalação, para que eu navegue a qualquer momento.
 
 ## Decisões de implementação
 
 - **Sem build e sem dependências:** HTML, CSS e JS puro, numa pasta própria, com as fotos ao lado.
 - **Uma página com várias telas:** só uma tela fica visível por vez, com histórico para voltar e um botão para recomeçar no fim.
 - **Mobile-first:** em telas largas, o protótipo fica centralizado dentro de uma moldura de celular.
-- **Identidade visual própria** *(padrão do Claude; o Fernando pediu só "não ser que nem o iFood")*:
+- **Identidade visual própria** *(padrão do Claude; o pedido foi só "não ser que nem o iFood")*:
   - **Cores:** roxo-noite como cor principal e tangerina como destaque, sobre um fundo creme.
   - **Formas:** topo da tela inicial com degradê, botões em pílula, cards e campos com cantos bem arredondados.
   - **Fonte:** arredondada, a do sistema.
@@ -232,7 +221,7 @@ Um protótipo mobile-first e navegável, em HTML, CSS e JS puro, com **identidad
   - **O que tira pontos:** passar do orçamento e não servir a refeição pedida.
   - **Papel da oferta:** só desempata, com peso mínimo. O empate seguinte é decidido pela distância.
   - **Nível de compatibilidade:** é relativo à melhor opção do pedido.
-- **Feed vertical** (pedido do Fernando: "que nem o do TikTok"):
+- **Feed vertical** (pedido: "que nem o do TikTok"):
   - **Rolagem:** cada tela tem a altura da área visível e encaixa no lugar, uma por vez. A barra de rolagem fica escondida.
   - **Visual:** foto em tela cheia com um degradê escuro embaixo para o texto ficar legível. As informações ficam no canto inferior esquerdo e as ações numa barra lateral direita.
   - **Elementos fixos:** o topo ("‹ Pra você") e o botão de convite ficam por cima do feed.
@@ -289,7 +278,7 @@ Um protótipo mobile-first e navegável, em HTML, CSS e JS puro, com **identidad
 
 - **Restaurantes reais com dados simulados:** o protótipo atribui a restaurantes reais ofertas, preços, distâncias e narrativas que eles não têm. Uma faixa no topo avisa que são simulados. Se o protótipo for mostrado a terceiros, o aviso deve ficar visível.
 - **Fotos:** vêm do Wikimedia Commons, com licença livre, e os créditos ficam junto das fotos. Dois pares de restaurantes repetem foto (dois bares com a de chopp; Fogo Caipira e Almoço e Tal com a de prato regional).
-- **Identidade visual:** foi escolhida pelo Claude e não foi validada pelo Fernando além do pedido de não parecer o iFood.
+- **Identidade visual:** foi escolhida pelo Claude e não foi validada além do pedido de não parecer o iFood.
 - **Público:** o recorte de 18 a 24 anos segue em aberto na visão de produto. O exemplo "jantar até R$ 120 por pessoa" está acima do orçamento típico desse público, mas veio da proposta v2.
 
 ---
@@ -301,3 +290,5 @@ Um protótipo mobile-first e navegável, em HTML, CSS e JS puro, com **identidad
 | 1 | 28/11/2026 | Fernando + Claude | Spec gerada a partir do grilling (P1 a P15 e o seam) |
 | 2 | 28/11/2026 | Fernando + Claude | Spec reescrita para a visão v2 (descoberta de experiências por intenção, com texto ou voz, recomendações explicadas, mapa, convite e votação) e para a identidade visual própria, diferente da do iFood. Respostas superadas da v1 marcadas no Contexto |
 | 3 | 28/11/2026 | Fernando + Claude | Recomendações viram feed vertical em tela cheia, no estilo TikTok, com o "Entendi assim" como primeira tela, curtir (❤️) para montar o convite, barra lateral de ações e botão flutuante. Sai o "Ver mais opções". A foto com uma pessoa identificável foi trocada |
+| 4 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 5 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |

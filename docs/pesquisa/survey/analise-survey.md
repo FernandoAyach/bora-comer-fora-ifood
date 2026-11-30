@@ -1,11 +1,5 @@
 # Análise do survey: descoberta do Comer Fora
 
-- **Data:** 27/11/2026, respostas de 10:17 a 15:37.
-- **Base:** 143 respostas. As 3 primeiras (10:17 a 10:34) são anteriores à rodada principal e podem ser testes de validação. Tirá-las não muda nenhuma conclusão (os números com 140 estão no fim).
-- **Usuários do iFood:** 133. Exclui os 10 que marcaram "Não uso o iFood" e inclui os 6 que "têm o app, mas não pedem".
-- Critérios definidos antes em [decisao-survey.md](decisao-survey.md). Plano em [survey-descoberta.md](survey-descoberta.md).
-- Intervalos de confiança de 95% (IC) pelo método de Wilson. Valem como se fosse amostra aleatória, o que **não é** (ver Limitações).
-
 ## Resumo
 
 | Hipótese | Critério para cair | Resultado | Veredito |
@@ -91,14 +85,14 @@ Conhece 13,8% (IC 8,9% a 20,8%), mediana 7, Oferta 90,8% vs Confiança 15,4%. Na
 
 ## Limitações
 
-- **Amostra de conveniência:** 69% de Campo Grande e **64% com 18 a 24 anos**. É o retrato da rede do Fernando, e não "dos usuários do iFood".
+- **Amostra de conveniência:** 69% de Campo Grande e **64% com 18 a 24 anos**. É o retrato da rede pessoal do autor, e não "dos usuários do iFood".
 - **Intenção hipotética:** a P9 e a P12 medem o que as pessoas dizem que fariam depois de ler um texto favorável.
 - **Tamanho dos grupos da P11:** Oferta tem 4 opções e Confiança tem 2, o que favorece a Oferta na comparação por grupo. Por isso a H3 também foi comparada pela opção mais marcada de cada grupo (56% contra 14%), e o resultado se mantém.
 
-## Perguntas em aberto (para interpretar com o Fernando)
+## Perguntas em aberto
 
 1. A barreira mais citada é "o desconto é pequeno demais", vinda de quem nunca viu o desconto. Isso é um problema real de valor ou uma **expectativa** que a divulgação pode corrigir mostrando o desconto concreto? A resposta muda o que o kit precisa dizer.
-   - **Leitura do Fernando (27/11):** é uma barreira **hipotética**. A pergunta era o que "impediria", não uma avaliação do desconto real. Fica como hipótese a validar.
+   - **Leitura (27/11):** é uma barreira **hipotética**. A pergunta era o que "impediria", não uma avaliação do desconto real. Fica como hipótese a validar.
 2. **(Em aberto)** H1 e H2 dizem que **descoberta é um problema**. A H3 diz que, depois de descobrir, o que pesa é **a oferta**. A solução (kit + QR) cuida da primeira parte. O que nela responde à segunda, ou seja, convencer o restaurante a oferecer um desconto que pareça valer a pena?
 
 ---
@@ -110,3 +104,4 @@ Conhece 13,8% (IC 8,9% a 20,8%), mediana 7, Oferta 90,8% vs Confiança 15,4%. Na
 | 1 | 27/11/2026 | Fernando + Claude | Análise das 143 respostas: H1, H2 (com top-2-box e o recorte de quem não conhecia), H3 pelos dois critérios, segmentos e limitações |
 | 2 | 27/11/2026 | Fernando + Claude | Leitura do Fernando sobre "desconto pequeno" (barreira hipotética). Inclui o histórico de versão |
 | 3 | 27/11/2026 | Fernando + Claude | Corrigida a limitação da P11: a pergunta tem "Nada me impediria", então não força barreira. Fica a ressalva sobre o tamanho dos grupos |
+| 4 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |

@@ -1,6 +1,6 @@
 # Survey: descoberta do Comer Fora
 
-Criado em 27/11/2026, revisado no mesmo dia (saíram a grade de apps e clubes, a pergunta sobre outros apps de comida e a de substituto ou complemento de clube; depois, a P11 foi reescrita e o texto do bloco 3 passou a dizer "gratuita", na versão validada pelo Fernando no Google Forms). Objetivo: medir, com números, se quem usa o iFood conhece o Comer Fora, por onde ficou sabendo, e se usaria depois de conhecer. Apoia a decisão de 26/11 (o problema principal é a Descoberta).
+**Objetivo:** medir, com números, se quem usa o iFood conhece o Comer Fora, por onde ficou sabendo, e se usaria depois de conhecer. Apoia a decisão de 26/11 (o problema principal é a Descoberta).
 
 ## 0. Antes de enviar
 
@@ -152,3 +152,5 @@ Ferramenta: a planilha do Google Forms basta (TABELA DINÂMICA e CONT.SE). Se qu
 | 5 | 27/11/2026 | Fernando + Claude | Critérios de refutação passam a apontar para a decisão do survey |
 | 6 | 27/11/2026 | Fernando + Claude | Plano de análise com a H3 revisada (Oferta vs Confiança) |
 | 7 | 27/11/2026 | Fernando + Claude | Sincronizado com o formulário que foi a campo: P11 obrigatória, com "Nada me impediria" e "Outro"; P10 com "Nada me faria usar" e "Outro". Inclui o histórico de versão |
+| 8 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 9 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |

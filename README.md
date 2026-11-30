@@ -1,4 +1,4 @@
-# BoraComerFora · Case AI Builder iFood Comer Fora
+<p align="center"><img src="src/public/marca/logo.webp" alt="BoraComerFora" width="320"></p>
 
 Este repositório reúne a solução do [Case AI Builder do iFood Comer Fora](Case_AI_Builder_-_iFood_Comer_Fora_%285%29.pdf) e todo o caminho até ela: pesquisa, survey, decisões, specs, prompts, código e o diário de bordo com as conversas com a IA.
 
@@ -10,19 +10,27 @@ O desafio pede uma solução que alavanque o Comer Fora (meta fictícia do brief
 
 **Link:** `https://bora-comer-fora-ifood.ferayach.workers.dev/` · Métricas ao vivo: `https://bora-comer-fora-ifood.ferayach.workers.dev/metricas`
 
+<p align="center">
+  <img src="docs/imagens/app-inicio.jpeg" alt="Tela inicial: a pessoa escreve ou fala a vontade, ou escolhe um momento" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/imagens/app-feed.jpeg" alt="Feed: experiência com o porquê de combinar e a economia em reais do Comer Fora" width="260">
+</p>
+
 > **BoraComerFora: você diz o que está a fim de viver. A gente encontra onde.**
 
-Uma página aberta, sem login, para jovens de 18 a 24 anos que querem sair mas não sabem para onde ir, e que nem sabem que o Comer Fora existe.
+Uma página aberta, sem login, para jovens que querem sair mas não sabem para onde ir, e que nem sabem que o Comer Fora existe.
 
 1. A pessoa escreve ou fala o que quer viver ("sair com a galera, gastar até R$ 50, lugar descontraído").
-2. O LLM interpreta o pedido e mostra o que entendeu ("Entendi assim": comida, orçamento, companhia, quando e onde).
+2. O LLM interpreta o pedido e mostra o que entendeu ("Resumo do pedido": comida, orçamento, companhia, quando e onde).
 3. Aparece um feed de até 8 experiências em restaurantes reais de Campo Grande, cada uma com o motivo de combinar e a **economia em reais** do benefício do Comer Fora. Dá para pedir mais 8.
 4. A pessoa escolhe de 1 a 3 lugares, monta o convite e manda no WhatsApp.
 5. O amigo abre o link sem instalar nada, vê o plano e a explicação de como usar o Comer Fora.
 
+**Diferencial:** o foco é a experiência de sair para comer, não o desconto. O app do iFood e os clubes de desconto partem da oferta; o BoraComerFora parte do que a pessoa quer viver, ranqueia pela vontade dela, nunca pelo tamanho do desconto, e mostra o benefício do Comer Fora como bônus da escolha.
+
 **O que é simulado:** as ofertas, os preços e os horários. Os restaurantes são reais, e um aviso aparece em todas as telas e na prévia do link. Não há integração com o iFood, então o produto explica o Comer Fora em vez de levar ao app.
 
-**Para quem e como medir:** [visão de produto](docs/descoberta/visao-produto-boracomerfora.md) e [decisão do teste](docs/decisoes/decisao-teste-boracomerfora.md).
+**Para quem e como medir:** [visão de produto](docs/descoberta/visao-produto-boracomerfora.md), [visão de negócio](docs/pesquisa/visao-de-negocio/visao-de-negocio.md) e [decisão do teste](docs/decisoes/decisao-teste-boracomerfora.md).
 
 | Métrica | O que mede | Meta | Piso |
 |---|---|---|---|
@@ -31,7 +39,7 @@ Uma página aberta, sem login, para jovens de 18 a 24 anos que querem sair mas n
 | M3. Aberturas do Comer Fora | Aberturas da explicação, do feed e do convite | ≥ 20% das sessões com feed | < 5% |
 | K. Amigos por convite | Amigos que abrem cada convite | ≥ 2 | < 1 |
 
-**Tese:** o BoraComerFora responde por cerca de 10% do crescimento do Comer Fora entre os jovens, e a alavanca maior é o iFood divulgar o link. As contas estão no [plano de teste](docs/pesquisa/teste/plano-teste-boracomerfora.md), seção 6.
+**Tese:** o BoraComerFora responde por cerca de 10% do crescimento do Comer Fora entre os jovens, e a alavanca maior é o iFood divulgar o link. Os resultados do teste e a projeção estão na [visão de negócio](docs/pesquisa/visao-de-negocio/visao-de-negocio.md).
 
 ---
 
@@ -83,7 +91,7 @@ O case foi feito em 3 dias (26 a 28/11/2026) em sessões com o Claude Code. Toda
 
 - **Prompts estruturados e versionados** em [docs/prompts/](docs/prompts/), com papel, contexto em tags e template de saída: [proto-personas](docs/prompts/criar-proto-personas.md), [jornada de usuário](docs/prompts/mapear-jornada-de-usuario.md) e [protótipo](docs/prompts/criar-prototipo-boracomerfora.md). O histórico de cada um mostra o que mudou e por quê (por exemplo, a foto da persona passou de realista para ilustração).
 - **Grilling antes de construir.** Em vez de mandar a IA programar direto, a skill [grill-to-spec](.claude/skills/grill-to-spec/SKILL.md) interroga o autor uma pergunta por vez até haver entendimento compartilhado e só então gera a spec. Cada spec guarda o **prompt original** e as perguntas e respostas (P1 a P22 na [versão funcional](specs/versao-funcional-boracomerfora.md#contexto-da-decisão)), inclusive as que foram revistas depois.
-- **A IA como coordenadora crítica, não como executora.** As decisões separam o que o autor disse do que a IA sugeriu ("sugestão do coordenador") e usam rótulos de confiança ([certeza], [acho que sim], [especulando]).
+- **A IA como coordenadora crítica, não como executora.** As decisões separam o que o autor disse do que a IA sugeriu ("sugestão do coordenador").
 - **O prompt do produto** fica em [src/worker/recomendar.ts](src/worker/recomendar.ts): instruções fixas e o catálogo num bloco estável (para aproveitar o cache), saída em JSON validada por schema. O LLM escolhe e escreve; preço, distância, horário e economia são calculados pelo código.
 - **Diário automático:** o hook [diario_hook.py](scripts/diario_hook.py) grava cada conversa ao fim da sessão.
 
@@ -113,7 +121,7 @@ Resumo abaixo. O porquê de cada escolha está em [decisao-ferramentas.md](docs/
 | **Resgate falhar no caixa** | Premissa externa: depende do iFood e fica declarada |
 | **Amostra de conveniência** | Resultados lidos como "entre os respondentes"; na projeção, as taxas entram com 50% de desconto |
 
-A revisão completa, inclusive dos riscos das versões descartadas, está no [plano de teste](docs/pesquisa/teste/plano-teste-boracomerfora.md#1-revisão-dos-riscos).
+As limitações do teste estão na [visão de negócio](docs/pesquisa/visao-de-negocio/visao-de-negocio.md#limitações-assumidas), e os riscos das versões descartadas, em cada [decisão](docs/decisoes/).
 
 ---
 
@@ -123,11 +131,12 @@ A revisão completa, inclusive dos riscos das versões descartadas, está no [pl
 .
 ├── Case_AI_Builder_-_iFood_Comer_Fora_(5).pdf   briefing do case
 ├── docs/
-│   ├── pesquisa/       fontes, relatório de causa raiz, survey e plano de teste
+│   ├── pesquisa/       fontes, relatório de causa raiz, survey e visão de negócio
 │   ├── decisoes/       uma decisão por arquivo: survey, solução, teste e ferramentas
 │   ├── descoberta/     proto-personas, jornadas e visão de produto
 │   ├── prompts/        prompts versionados usados na construção
 │   ├── prototipo/      protótipo navegável em HTML
+│   ├── imagens/        capturas do app usadas neste README
 │   └── diario/         conversas na íntegra, por dia e por sessão
 ├── specs/              specs geradas pelo grilling (protótipo e versão funcional)
 ├── src/                código do BoraComerFora
@@ -159,3 +168,7 @@ npm run check          # lint, typecheck, testes da API e E2E
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 30/11/2026 | Fernando + Claude | README inicial: solução, pesquisa e causa raiz, processo (prompts, APIs e riscos) e organização do repositório |
+| 2 | 30/11/2026 | Fernando + Claude | Logo no topo e capturas do app na seção da solução |
+| 3 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 4 | 30/11/2026 | Fernando + Claude | Links atualizados para o documento do teste reescrito |
+| 5 | 30/11/2026 | Fernando + Claude | Links para a visão de negócio (pasta e arquivo renomeados) |

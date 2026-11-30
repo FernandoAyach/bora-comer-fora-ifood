@@ -1,20 +1,16 @@
 # Decisão: aplicar um survey para testar a hipótese de Descoberta
 
-- **Data:** 27/11/2026
-- **Status:** **concluída** em 27/11/2026. O survey recebeu 143 respostas, e o resultado está abaixo.
-- **Material:** perguntas e plano de análise em [survey-descoberta.md](survey-descoberta.md). O script que gera o formulário está em [criar-formulario.gs](criar-formulario.gs).
-
 ## Decisão
 
 Aplicar um survey anônimo e quantitativo (Google Forms, divulgado por WhatsApp e Facebook) para testar a hipótese de Descoberta **antes** de construir a solução (kit de divulgação no salão + QR de mesa, decidido em 26/11).
 
 ## Por quê
 
-Nas palavras do Fernando:
+Motivo:
 
 > "Conversa com os amigos é uma amostra pequena e isolada e gostaria de ter um embasamento melhor, pois isso vai embasar minhas soluções depois."
 
-Até aqui, a evidência de Descoberta era qualitativa: três pessoas de Campo Grande não conheciam o Comer Fora (o Fernando, uma dona de restaurante e uma pessoa que configura iFood). Além delas, só o dado do briefing de que 20% dos restaurantes divulgam no salão.
+Até aqui, a evidência de Descoberta era qualitativa: três pessoas de Campo Grande não conheciam o Comer Fora (o autor do case, uma dona de restaurante e uma pessoa que configura iFood). Além delas, só o dado do briefing de que 20% dos restaurantes divulgam no salão.
 
 ## Hipóteses e o que as derruba
 
@@ -47,7 +43,7 @@ A comparação usa a **proporção de respondentes que marcam pelo menos uma op�
 
 ## Resultado (27/11/2026)
 
-143 respostas, 133 de usuários do iFood. Números completos em [analise-survey.md](analise-survey.md).
+143 respostas, 133 de usuários do iFood. Números completos em [analise-survey.md](../pesquisa/survey/analise-survey.md).
 
 | Hipótese | Resultado | Situação |
 |---|---|---|
@@ -55,7 +51,7 @@ A comparação usa a **proporção de respondentes que marcam pelo menos uma op�
 | H2 | Mediana 7 no total e 6 entre quem não conhecia; 27% deram 9 ou 10 | **Se sustenta**, com interesse **moderado** |
 | H3 | Oferta 90% vs Confiança 15%. Opção mais marcada: "desconto pequeno demais" 56% vs "medo de não funcionar" 14% | **Confirmada:** a oferta domina |
 
-**Leitura do Fernando:** "desconto pequeno" é uma barreira **hipotética**. A pessoa diz o que a impediria, não que viu o desconto e achou pequeno. Fica como hipótese a validar.
+**Leitura:** "desconto pequeno" é uma barreira **hipotética**. A pessoa diz o que a impediria, não que viu o desconto e achou pequeno. Fica como hipótese a validar.
 
 ## Fechamento
 
@@ -69,7 +65,7 @@ A comparação usa a **proporção de respondentes que marcam pelo menos uma op�
 
 ## Limitação
 
-A amostra é de conveniência (a rede do Fernando, com peso em Campo Grande). Os resultados valem **"entre os respondentes"**, separados por cidade e frequência de comer fora, e não para "os usuários do iFood" em geral.
+A amostra é de conveniência (rede pessoal do autor, com peso em Campo Grande). Os resultados valem **"entre os respondentes"**, separados por cidade e frequência de comer fora, e não para "os usuários do iFood" em geral.
 
 ---
 
@@ -80,3 +76,5 @@ A amostra é de conveniência (a rede do Fernando, com peso em Campo Grande). Os
 | 1 | 27/11/2026 | Fernando + Claude | Decisão registrada: data, porquê, hipóteses H1 a H3, alternativa e limitação |
 | 2 | 27/11/2026 | Fernando + Claude | H3 revisada para Oferta vs Confiança, porque a P11 final não tem opções de dúvida |
 | 3 | 27/11/2026 | Fernando + Claude | Resultado das 143 respostas e fechamento da decisão. Inclui o histórico de versão |
+| 4 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 5 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |

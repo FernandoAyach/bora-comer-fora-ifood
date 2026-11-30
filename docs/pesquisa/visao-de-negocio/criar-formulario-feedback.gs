@@ -1,6 +1,6 @@
 /**
  * Cria no Google Forms o feedback anônimo do teste do BoraComerFora (v1, 9 perguntas).
- * Plano: docs/pesquisa/teste/plano-teste-boracomerfora.md, seção 3.2.
+ * Plano: docs/pesquisa/visao-de-negocio/visao-de-negocio.md, seção 1 (apoio qualitativo).
  *
  * Como usar: abra https://script.google.com > Novo projeto > apague o conteúdo,
  * cole este arquivo, salve e clique em Executar (função criarFormularioFeedback).

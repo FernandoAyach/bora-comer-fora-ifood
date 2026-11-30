@@ -2,7 +2,6 @@
 
 - **URL:** https://www.scielo.br/j/rbgn/a/WBNGFw8yPwM4dZVctbQH7DC/?format=pdf&lang=pt
 - **Publicação:** Revista Brasileira de Gestão de Negócios (RBGN), via SciELO
-- **Capturado em:** 28/11/2026. Notas e implicações coladas pelo Fernando no chat do projeto, reproduzidas abaixo sem alterações.
 
 ---
 
@@ -25,7 +24,7 @@ Implicações:
 - A suscetibilidade a ofertas foi significativa para o comportamento de uso, o que dá sustentação à exploração de benefícios concretos para incentivar o primeiro uso do Comer Fora.
 <!-- texto-colado:fim -->
 
-> As "Implicações" são leitura do Fernando para o case, não conclusões do artigo.
+> As "Implicações" são uma leitura para o case, não conclusões do artigo.
 
 ---
 
@@ -34,3 +33,5 @@ Implicações:
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Notas do artigo, coladas pelo Fernando no chat |
+| 2 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 3 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |

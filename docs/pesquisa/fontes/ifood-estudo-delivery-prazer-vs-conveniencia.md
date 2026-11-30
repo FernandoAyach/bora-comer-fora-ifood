@@ -2,7 +2,6 @@
 
 - **URL:** https://institucional.ifood.com.br/estudos-e-pesquisas/brasileiros-pedem-delivery-mais-por-prazer-do-que-por-conveniencia/
 - **Dados de:** 2020 e 2022
-- **Capturado em:** 28/11/2026. Notas coladas pelo Fernando no chat do projeto, reproduzidas abaixo sem alterações.
 
 ---
 
@@ -32,3 +31,5 @@
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 1 | 28/11/2026 | Fernando + Claude | Notas do estudo, coladas pelo Fernando no chat |
+| 2 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 3 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |

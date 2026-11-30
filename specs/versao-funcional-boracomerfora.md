@@ -1,16 +1,5 @@
 # Spec: Versão funcional do BoraComerFora
 
-## Metadados
-
-| Campo | Valor |
-|---|---|
-| Título | Versão funcional do BoraComerFora |
-| Tarefa | Plano de implementação, em issues verticais, de uma versão funcional do BoraComerFora em React, publicada num link de desenvolvimento da Cloudflare, com identidade visual própria |
-| Ferramenta | Claude Code |
-| Autor | Fernando Ayach |
-| Data | 28/11/2026 |
-| Versão | 9 |
-
 ## Prompt original
 
 ```
@@ -25,7 +14,7 @@ A interface não pode ser que nem a do iFood, vamos criar uma paleta nova e um d
 
 Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-produto-boracomerfora.md), as 4 jornadas em [jornadas/](../docs/descoberta/jornadas/), as [proto-personas](../docs/descoberta/proto-personas/proto-personas.md), a [decisão da solução](../docs/decisoes/decisao-solucao-boracomerfora.md) e a [spec do protótipo](prototipo-boracomerfora.md) v3.
 
-| # | Pergunta | Resposta do Fernando |
+| # | Pergunta | Resposta |
 |---|---|---|
 | P1 | Como o sistema interpreta a vontade (o "Entendi assim")? | **O LLM faz tudo**: interpreta, ranqueia e escreve as explicações |
 | P2 | De onde vem o catálogo que o LLM recebe? | Curadoria em arquivo versionado: cerca de 25 restaurantes de Campo Grande com dados simulados. Só valem IDs que existem no catálogo |
@@ -38,7 +27,7 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 | P9 | Oportunidades das jornadas (parte 1) | **Economia em reais** e **funcionamento e datas**. Entram. Custo total da saída e corrigir o "Entendi assim" ficam de fora |
 | P10 | Oportunidades das jornadas (parte 2) | **Guardar curtidas sem login** entra. "Já conheço", tags práticas e tempo a pé no topo ficam de fora. **Revista na v7:** "Lembrar sem login" sai do MVP |
 | P11 | Como funciona a voz? | Reconhecimento de fala do navegador (Web Speech API) em pt-BR. Sem suporte, o botão some |
-| P12 | Direção visual | **Noite na cidade**: grafite #141318, limão #C6F432 para a ação, lilás #B49CFF de apoio, off-white #F4F1EA para o texto, tipografia Bricolage Grotesque. **Revista na v4:** o Fernando não gostou e escolheu, entre 5 variantes de um protótipo, a identidade **Baralho**: fundo branco, texto #0B0B0C, ação em âmbar #FFB200, tipografia Space Grotesk, e os momentos como cartas com foto que se arrastam |
+| P12 | Direção visual | **Noite na cidade**: grafite #141318, limão #C6F432 para a ação, lilás #B49CFF de apoio, off-white #F4F1EA para o texto, tipografia Bricolage Grotesque. **Revista na v4:** a direção foi rejeitada e, no lugar, escolhida, entre 5 variantes de um protótipo, a identidade **Baralho**: fundo branco, texto #0B0B0C, ação em âmbar #FFB200, tipografia Space Grotesk, e os momentos como cartas com foto que se arrastam |
 | P13 | Stack e hospedagem | Vite + React + TypeScript, servidos como assets de um Cloudflare Worker, que também expõe a API e a prévia do link |
 | P14 | Qual modelo? | "Deixe configurável, usando o api client do openrouter" |
 | P15 | Como proteger o link público? | Rate limit por IP no Worker e teto de gasto na chave do OpenRouter. Sem login |
@@ -48,7 +37,7 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 | P19 | Nomes reais num link público? | Restaurantes **reais com aviso** de dados simulados em todas as telas e na prévia do link |
 | P20 | Deploy | Criar GitHub com CI (muda a decisão de 26/11 de não usar GitHub) |
 | P21 | Onde ficam as issues? | Na spec e no GitHub. As issues são criadas com `gh` depois da aprovação |
-| P22 | Como o CI publica? | GitHub Actions, repositório privado. Preview por PR e deploy no link fixo de desenvolvimento quando o código entra na main. **Revista na v2:** o Fernando ligou o repositório ao Workers Builds pelo painel da Cloudflare e escolheu que ele publique. O Actions só testa |
+| P22 | Como o CI publica? | GitHub Actions, repositório privado. Preview por PR e deploy no link fixo de desenvolvimento quando o código entra na main. **Revista na v2:** o repositório foi ligado ao Workers Builds pelo painel da Cloudflare e escolheu que ele publique. O Actions só testa |
 | Seam | Onde os testes tocam o sistema | A API HTTP do Worker como seam principal, mais um E2E fino por issue com o caminho feliz. O OpenRouter é trocado por um fake com respostas gravadas |
 
 **Padrões do Claude, aceitos junto com o entendimento compartilhado:**
@@ -146,19 +135,19 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 34. Como Escaldada do Caixa, eu quero ver a oferta, as regras e um passo a passo curto do resgate antes de sair de casa, para que eu tenha certeza de que o desconto vai funcionar.
 36. Como amigo convidado, eu quero seguir para o Comer Fora direto da página do convite, para que o grupo use o benefício depois de decidir na conversa.
 
-**Medição (Fernando como dono do produto)**
-39. Como Fernando, eu quero ver a taxa de compartilhamento (sessões que compartilharam um convite ÷ sessões que receberam um feed), para que eu valide a hipótese de que as pessoas mandam o link.
-40. Como Fernando, eu quero ver a conversão do link compartilhado (aberturas de convite por convidados que chegaram ao Comer Fora ÷ aberturas por convidados), para que eu saiba se o link traz gente ao fluxo.
-41. Como Fernando, eu quero ver quantas vezes a explicação do Comer Fora foi aberta, para que eu meça o interesse em seguir para o fluxo real.
-42. Como Fernando, eu quero que as aberturas do convite pelo próprio criador não contem como conversão, para que a métrica não se infle sozinha.
+**Medição (dono do produto)**
+39. Como dono do produto, eu quero ver a taxa de compartilhamento (sessões que compartilharam um convite ÷ sessões que receberam um feed), para que eu valide a hipótese de que as pessoas mandam o link.
+40. Como dono do produto, eu quero ver a conversão do link compartilhado (aberturas de convite por convidados que chegaram ao Comer Fora ÷ aberturas por convidados), para que eu saiba se o link traz gente ao fluxo.
+41. Como dono do produto, eu quero ver quantas vezes a explicação do Comer Fora foi aberta, para que eu meça o interesse em seguir para o fluxo real.
+42. Como dono do produto, eu quero que as aberturas do convite pelo próprio criador não contem como conversão, para que a métrica não se infle sozinha.
 
-**Operação (Fernando como desenvolvedor)**
-43. Como Fernando, eu quero avaliar cada issue na conversa e no link de desenvolvimento, sem PR, para que o ciclo seja curto.
-44. Como Fernando, eu quero que entrar na main publique no link fixo de desenvolvimento, para que haja sempre uma versão estável para mostrar.
-45. Como Fernando, eu quero trocar o modelo do LLM por configuração, sem mexer no código, para que eu compare modelos depois.
-46. Como Fernando, eu quero que quem abusar do link receba uma mensagem amigável de "muitas buscas, espera um minuto", para que o meu crédito no OpenRouter não acabe numa tarde.
-47. Como Fernando, eu quero que a chave do OpenRouter nunca chegue ao navegador, para que ninguém a copie.
-48. Como Fernando, eu quero que a interface tenha identidade própria, sem o vermelho do iFood, para que eu avalie o BoraComerFora como produto e não como uma tela do app.
+**Operação (desenvolvedor)**
+43. Como desenvolvedor, eu quero avaliar cada issue na conversa e no link de desenvolvimento, sem PR, para que o ciclo seja curto.
+44. Como desenvolvedor, eu quero que entrar na main publique no link fixo de desenvolvimento, para que haja sempre uma versão estável para mostrar.
+45. Como desenvolvedor, eu quero trocar o modelo do LLM por configuração, sem mexer no código, para que eu compare modelos depois.
+46. Como desenvolvedor, eu quero que quem abusar do link receba uma mensagem amigável de "muitas buscas, espera um minuto", para que o meu crédito no OpenRouter não acabe numa tarde.
+47. Como desenvolvedor, eu quero que a chave do OpenRouter nunca chegue ao navegador, para que ninguém a copie.
+48. Como desenvolvedor, eu quero que a interface tenha identidade própria, sem o vermelho do iFood, para que eu avalie o BoraComerFora como produto e não como uma tela do app.
 
 ## Decisões de implementação
 
@@ -282,28 +271,28 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
   - **Conversão do link compartilhado:** sessões de convidados com `convite_aberto` seguido de `comer_fora_clicado` ÷ sessões de convidados com `convite_aberto`;
   - **Aberturas do Comer Fora:** total, separando as que vieram do feed das que vieram do convite.
 - **A página /metricas:** mostra os três números e os totais por trás deles. É pública como o resto, porque só tem contagens.
-- **Limite:** os testes do Fernando no link de desenvolvimento entram na contagem. Isso é aceito nesta versão.
+- **Limite:** os testes do autor no link de desenvolvimento entram na contagem. Isso é aceito nesta versão.
 
 ### Segurança e custo (P15)
 
 - **Rate limit:** só na rota de recomendar, com 10 buscas por minuto por IP. Ao estourar, a API responde 429 e a tela diz "muitas buscas seguidas, tenta de novo em um minuto".
-- **Chave do OpenRouter:** é um secret do Worker e nunca sai do servidor. O Fernando define um teto de gasto na própria chave do OpenRouter.
+- **Chave do OpenRouter:** é um secret do Worker e nunca sai do servidor. O teto de gasto é definido na própria chave do OpenRouter.
 - **Validação de entrada:** o tamanho do pedido é limitado (280 caracteres, com aviso quando faltam 40), os IDs dos convites são conferidos contra o catálogo e o plano é validado na fronteira da API.
 
 ### Repositório e CI (P20, P21, P22)
 
 - **GitHub:** repositório privado no GitHub, com o histórico atual (documentos e diário juntos).
-- **Sem PR por issue** (pedido do Fernando, v3): cada issue é commitada direto na main e o Fernando a avalia na conversa e no link de desenvolvimento.
+- **Sem PR por issue** (v3): cada issue é commitada direto na main e avaliada na conversa e no link de desenvolvimento.
 - **Testes:** rodam localmente antes de cada commit e, de novo, no GitHub Actions a cada push na main (lint, typecheck, API e E2E). O Actions não bloqueia o deploy: um teste quebrado aparece como falha no commit, já publicado.
 - **Deploy no Workers Builds** (P22 revista): o repositório está ligado ao Worker `bora-comer-fora-ifood` pelo painel da Cloudflare, com diretório raiz `src`.
   - **Na main:** publica no link fixo de desenvolvimento (`bora-comer-fora-ifood.<conta>.workers.dev`).
 - **Segredos:** nenhum no GitHub. A chave do OpenRouter fica como secret do Worker, configurada uma vez pelo painel ou com wrangler.
-- **Passos que só o Fernando pode fazer:** ajustar o diretório raiz no Workers Builds, criar a chave do OpenRouter com teto e autorizar o `gh`. Eles entram como checklist na issue 1.
+- **Passos manuais do autor:** ajustar o diretório raiz no Workers Builds, criar a chave do OpenRouter com teto e autorizar o `gh`. Eles entram como checklist na issue 1.
 - **Issues:** cada issue abaixo vira uma issue no GitHub, criada com `gh` depois da aprovação desta spec, e é entregue por commit direto na main.
 
 ### Plano de implementação: issues verticais
 
-Cada issue termina com uma versão publicada que o Fernando testa no link de desenvolvimento. Cada uma tem seus testes de API e um E2E do caminho feliz.
+Cada issue termina com uma versão publicada para testar no link de desenvolvimento. Cada uma tem seus testes de API e um E2E do caminho feliz.
 
 #### Issue 1. Esqueleto no ar
 - **Objetivo:** o link de desenvolvimento abre a tela de entrada com a identidade "Noite na cidade", e o push na main publica sozinho.
@@ -316,7 +305,7 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
   - uma rota de saúde na API;
   - o workflow do Actions com lint, typecheck e testes, e o Workers Builds com deploy na main;
   - a infraestrutura de testes (pool de Workers no Vitest e Playwright);
-  - o checklist dos passos manuais do Fernando.
+  - o checklist dos passos manuais.
 - **Aceite:**
   - o push na main publica sozinho, e `bora-comer-fora-ifood.<conta>.workers.dev` abre a entrada no celular;
   - não há vermelho do iFood.
@@ -392,7 +381,7 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
   - a prévia Open Graph com o aviso;
   - a tela de convite expirado ou inexistente.
 - **Aceite:**
-  - o Fernando curte 3 lugares e manda o link para o próprio WhatsApp;
+  - o autor curte 3 lugares e manda o link para o próprio WhatsApp;
   - a prévia mostra o título, a foto e o aviso;
   - o link abre em outro aparelho, sem login, com as mesmas opções e textos;
   - uma 4ª curtida não entra;
@@ -409,7 +398,7 @@ Cada issue termina com uma versão publicada que o Fernando testa no link de des
   - a marca iFood só aparece aqui e nas menções ao benefício.
 
 #### Issue 9. Lembrar sem login (fora do MVP na v7)
-Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
+Saiu do MVP. Fica registrada em "Fora de escopo".
 
 #### Issue 10. Métricas
 - **Objetivo:** observar as três métricas da visão.
@@ -420,7 +409,7 @@ Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
   - a marcação de abertura pelo criador;
   - a rota e a página /metricas com as três métricas e os totais.
 - **Aceite:**
-  - depois de o Fernando fazer uma busca, compartilhar, abrir o convite em outro aparelho e tocar em "Comer Fora", /metricas mostra a taxa de compartilhamento em 100%, a conversão em 100% e 1 abertura vinda do convite;
+  - depois de uma busca, compartilhar, abrir o convite em outro aparelho e tocar em "Comer Fora", /metricas mostra a taxa de compartilhamento em 100%, a conversão em 100% e 1 abertura vinda do convite;
   - abrir o próprio convite no mesmo navegador não muda a conversão.
 
 **Ordem e dependências:**
@@ -440,8 +429,8 @@ Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
   - **convite:** criação, leitura, expiração, ID inexistente, opções fora do catálogo e nenhuma ou mais de 3 opções;
   - **prévia Open Graph:** as metatags no HTML da página de convite;
   - **métricas:** as fórmulas com eventos de criador e de convidado.
-- **E2E fino (Playwright):** um teste por issue, com o caminho feliz que o Fernando veria. Roda contra o Worker local com o fake e em largura de celular. A voz (issue 5) e o GPS real ficam no roteiro manual. O GPS é simulado no Playwright pela permissão de geolocalização.
-- **Smoke manual com o LLM real:** a cada entrega que mexe na recomendação, no link de desenvolvimento, o Fernando roda os pedidos das 4 jornadas e confere o "Entendi assim" e o feed. Esse é o único lugar onde a qualidade do LLM é avaliada.
+- **E2E fino (Playwright):** um teste por issue, com o caminho feliz. Roda contra o Worker local com o fake e em largura de celular. A voz (issue 5) e o GPS real ficam no roteiro manual. O GPS é simulado no Playwright pela permissão de geolocalização.
+- **Smoke manual com o LLM real:** a cada entrega que mexe na recomendação, no link de desenvolvimento, rodam-se os pedidos das 4 jornadas e confere o "Entendi assim" e o feed. Esse é o único lugar onde a qualidade do LLM é avaliada.
 - **CI:** o lint, o typecheck, a API e o E2E rodam localmente antes de cada commit e no Actions a cada push na main. Não há PR nem bloqueio de deploy (v3).
 - **Precedentes:** quando a spec foi escrita, não havia testes automatizados no repositório. O roteiro manual da spec do protótipo serve de base para os cenários de E2E.
 
@@ -457,14 +446,14 @@ Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
 - **Contas:** login, conta e sincronização entre aparelhos.
 - **Lembrar sem login** (issue 9, fora do MVP na v7): curtidas e último pedido salvos no navegador, "continuar de onde parei" e "limpar meus dados".
 - **Comunicação proativa:** lembretes, notificações e avisos de benefício novo.
-- **Separar as métricas por ambiente:** os testes do Fernando e o uso real contam juntos.
+- **Separar as métricas por ambiente:** os testes do autor e o uso real contam juntos.
 - **Domínio próprio:** o link fica no `workers.dev`.
 - **Polimento para a banca.**
 
 ## Notas adicionais
 
 - **Restaurantes reais com dados simulados (P19):** o aviso aparece nas telas e na prévia do link, mas uma captura de tela pode circular sem ele. Antes de divulgar o link fora do círculo de teste, vale rever esta decisão.
-- **Mudança de decisão anterior:** em 26/11 o Fernando pediu o repositório sem GitHub. O P20 muda isso: o repositório vai para o GitHub, privado, com o diário e o PDF do case.
+- **Mudança de decisão anterior:** em 26/11 a decisão foi manter o repositório sem GitHub. O P20 muda isso: o repositório vai para o GitHub, privado, com o diário e o PDF do case.
 - **"O LLM faz tudo" com limite:** pela P1, o LLM interpreta, ranqueia e escreve. Esta spec acrescenta que os números (preço, distância, oferta, economia) e o filtro de aberto ou fechado são do código. Isso atende o P16, que pede para descartar restaurantes fechados, e evita números inventados na tela.
 - **Qualidade do ranking:** não há teste automatizado da qualidade do LLM. O smoke manual com as 4 jornadas é o controle. Se o ranking decepcionar, trocar o modelo pela configuração (P14) é o primeiro passo.
 - **Público:** o recorte de 18 a 24 anos segue em aberto na visão, como registrado nas specs anteriores. O catálogo cobre também o Casal e o Home Office, que estão fora dessa faixa, porque as jornadas os incluem.
@@ -485,3 +474,5 @@ Saiu do MVP a pedido do Fernando. Fica registrada em "Fora de escopo".
 | 7 | 28/11/2026 | Fernando + Claude | P6 revista: a issue 8 vira só uma tela que explica o Comer Fora, com aviso de dados fictícios e sem botão para o iFood. P10 revista: a issue 9 (lembrar sem login) sai do MVP. A métrica de cliques passa a contar aberturas dessa tela |
 | 8 | 28/11/2026 | Fernando + Claude | O convite libera com 1 curtida (antes, 2). Métricas: a tabela de eventos do D1 é criada pelo próprio Worker na primeira gravação, porque o Workers Builds não roda migrations |
 | 9 | 28/11/2026 | Fernando + Claude | Alinhada ao que foi entregue: "Entendi assim" em gaveta, e não como primeira tela; layout de revista no computador (900 px); Comer Fora em gaveta, sem rota própria; curtir na linha de ações; capa do convite com mosaico; fotos podem se repetir entre lugares; issue 3 sem "como chegar" |
+| 10 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
+| 11 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |
