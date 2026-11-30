@@ -93,7 +93,7 @@ O case foi feito em 5 dias (26 a 30/11/2026) em sessões com o Claude Code. Toda
 - **Prompts estruturados e versionados** em [docs/prompts/](docs/prompts/), com papel, contexto em tags e template de saída: [proto-personas](docs/prompts/criar-proto-personas.md), [jornada de usuário](docs/prompts/mapear-jornada-de-usuario.md) e [protótipo](docs/prompts/criar-prototipo-boracomerfora.md). O histórico de cada um mostra o que mudou e por quê (por exemplo, a foto da persona passou de realista para ilustração).
 - **Grilling antes de construir.** Em vez de mandar a IA programar direto, a skill [grill-to-spec](.claude/skills/grill-to-spec/SKILL.md) interroga o autor uma pergunta por vez até haver entendimento compartilhado e só então gera a spec. Cada spec guarda o **prompt original** e as perguntas e respostas (P1 a P22 na [versão funcional](specs/versao-funcional-boracomerfora.md#contexto-da-decisão)), inclusive as que foram revistas depois.
 - **A IA como coordenadora crítica, não como executora.** As decisões separam o que o autor disse do que a IA sugeriu ("sugestão do coordenador").
-- **O prompt do produto** fica em [src/worker/recomendar.ts](src/worker/recomendar.ts): instruções fixas e o catálogo num bloco estável (para aproveitar o cache), saída em JSON validada por schema. O LLM escolhe e escreve; preço, distância, horário e economia são calculados pelo código.
+- **O prompt do produto** segue o mesmo padrão: [recomendar-experiencias.md](docs/prompts/recomendar-experiencias.md), com instruções e conteúdo separados por tags, o JSON de saída explícito com um exemplo e o pedido da pessoa isolado em `<pedido>`, com uma seção contra prompt injection. O [recomendar.ts](src/worker/recomendar.ts) importa o arquivo no build e preenche o catálogo, num bloco estável para aproveitar o cache. A saída é validada por schema. O LLM escolhe e escreve; preço, distância, horário e economia são calculados pelo código.
 - **Diário automático:** o hook [diario_hook.py](scripts/diario_hook.py) grava cada conversa ao fim da sessão.
 
 ### APIs e ferramentas
@@ -110,7 +110,7 @@ Resumo abaixo. O porquê de cada escolha está em [decisao-ferramentas.md](docs/
 
 ### Riscos e mitigações
 
-Os 12 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md](docs/riscos/riscos-boracomerfora.md). Os principais:
+Os 13 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md](docs/riscos/riscos-boracomerfora.md). Os principais:
 
 | Risco | Mitigação |
 |---|---|
@@ -171,3 +171,4 @@ npm run check          # lint, typecheck, testes da API e E2E
 | 4 | 30/11/2026 | Fernando + Claude | Links atualizados para o documento do teste reescrito |
 | 5 | 30/11/2026 | Fernando + Claude | Links para a visão de negócio (pasta e arquivo renomeados) |
 | 6 | 30/11/2026 | Fernando + Claude | Riscos resumidos, com link para o documento de riscos |
+| 7 | 30/11/2026 | Fernando + Claude | Prompt do produto movido para docs/prompts |
