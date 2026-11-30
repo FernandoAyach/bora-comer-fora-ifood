@@ -47,22 +47,14 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
         )}
       </p>
       <main className="feed" aria-label={`${experiencias.length} experiências`}>
-        {experiencias.map((experiencia, atual) => {
-          const curtida = curtidas.includes(experiencia.id);
-          return (
-            <TelaDaExperiencia
-              key={experiencia.id}
-              experiencia={experiencia}
-              posicao={{ atual, total: experiencias.length }}
-              acoes={
-                <>
-                  <BotaoDesconto aoClicar={() => abrirComerFora(experiencia)} />
-                  <BotaoSeparar separada={curtida} bloqueado={lotado && !curtida} aoAlternar={() => alternarCurtida(experiencia.id)} />
-                </>
-              }
-            />
-          );
-        })}
+        {experiencias.map((experiencia, atual) => (
+          <TelaDaExperiencia
+            key={experiencia.id}
+            experiencia={experiencia}
+            posicao={{ atual, total: experiencias.length }}
+            acao={<BotaoDesconto aoClicar={() => abrirComerFora(experiencia)} />}
+          />
+        ))}
         <TelaFinal mais={mais} vazio={experiencias.length === 0} aoRecomecar={aoRecomecar} />
       </main>
 
@@ -74,7 +66,15 @@ export function Feed({ recomendacao, mais, aoRecomecar }: FeedProps) {
           aoFechar={() => setPlanejando(false)}
         />
       )}
-      {comerFora && <ComerFora experiencia={comerFora} aoFechar={() => setComerFora(null)} />}
+      {comerFora && (
+        <ComerFora experiencia={comerFora} aoFechar={() => setComerFora(null)}>
+          <Separar
+            separada={curtidas.includes(comerFora.id)}
+            bloqueado={lotado && !curtidas.includes(comerFora.id)}
+            aoAlternar={() => alternarCurtida(comerFora.id)}
+          />
+        </ComerFora>
+      )}
     </>
   );
 }
@@ -89,33 +89,28 @@ function horario(dataHora: string | null, hoje = new Date()): string {
   return `${DIAS_DA_SEMANA[diaDaSemana(data)]}, ${dia}/${mes} às ${hora}`;
 }
 
-interface BotaoSepararProps {
+interface SepararProps {
   separada: boolean;
   bloqueado: boolean;
   aoAlternar: () => void;
 }
 
-function BotaoSeparar({ separada, bloqueado, aoAlternar }: BotaoSepararProps) {
+/** Dentro do "Como usar": no teste com usuário, compartilhar fez mais sentido depois de abrir o desconto. */
+function Separar({ separada, bloqueado, aoAlternar }: SepararProps) {
   return (
-    <button
-      type="button"
-      className="acao-separar"
-      aria-pressed={separada}
-      disabled={bloqueado}
-      title={bloqueado ? `No máximo ${CURTIDAS_PARA_CONVIDAR.maximo} opções por vez` : undefined}
-      onClick={aoAlternar}
-    >
-      {separada ? (
-        "✓ Separado pra compartilhar"
-      ) : (
-        <>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
-          </svg>
-          Compartilhar benefício com alguém
-        </>
-      )}
-    </button>
+    <div className="separar">
+      <p>Vai com alguém? Separe este desconto e mande até {CURTIDAS_PARA_CONVIDAR.maximo} opções num convite.</p>
+      <button
+        type="button"
+        className="botao-secundario"
+        aria-pressed={separada}
+        disabled={bloqueado}
+        title={bloqueado ? `No máximo ${CURTIDAS_PARA_CONVIDAR.maximo} opções por vez` : undefined}
+        onClick={aoAlternar}
+      >
+        {separada ? "✓ Separado pra compartilhar" : "Compartilhar com alguém"}
+      </button>
+    </div>
   );
 }
 

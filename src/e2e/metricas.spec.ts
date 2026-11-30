@@ -12,7 +12,10 @@ test("busca, compartilhamento, convidado abrindo e Comer Fora aparecem nas métr
   await page.goto("/");
   await page.getByLabel(/escreva com suas palavras/i).fill("lugar barato pra comer com a galera");
   await page.getByRole("button", { name: "Bora!" }).click();
-  await page.getByRole("article").first().getByRole("button", { name: "Compartilhar benefício com alguém" }).click();
+  await page.getByRole("article").first().getByRole("button", { name: /usar no restaurante/i }).click();
+  const comoUsar = page.getByRole("dialog", { name: "Como usar o Comer Fora" });
+  await comoUsar.getByRole("button", { name: "Compartilhar com alguém" }).click();
+  await comoUsar.getByRole("button", { name: "Fechar" }).click();
   await page.getByRole("button", { name: "Ver o separado" }).click();
   await page.getByRole("dialog", { name: "Pra compartilhar" }).getByRole("button", { name: "Compartilhar 1 benefício" }).click();
   await page.getByRole("button", { name: "Criar convite" }).click();
@@ -27,7 +30,7 @@ test("busca, compartilhamento, convidado abrindo e Comer Fora aparecem nas métr
 
   const convidado = await (await browser.newContext()).newPage();
   await convidado.goto(link);
-  await convidado.getByRole("article").first().getByRole("button", { name: "Garantir no iFood" }).click();
+  await convidado.getByRole("article").first().getByRole("button", { name: /usar no restaurante/i }).click();
   await expect(convidado.getByRole("dialog", { name: "Como usar o Comer Fora" })).toBeVisible();
 
   await expect.poll(async () => (await metricas(request)).comerFora.doConvite).toBe(antes.comerFora.doConvite + 1);

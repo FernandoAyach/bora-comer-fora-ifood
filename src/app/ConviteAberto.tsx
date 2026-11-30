@@ -58,7 +58,7 @@ export function ConviteAberto({ id }: { id: string }) {
             key={experiencia.id}
             experiencia={experiencia}
             posicao={{ atual, total: experiencias.length }}
-            acoes={
+            acao={
               <BotaoDesconto
                 aoClicar={() => {
                   registrar("comer_fora_clicado", { convite: id, criador: criouOConvite(id) });

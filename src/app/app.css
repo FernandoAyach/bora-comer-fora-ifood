@@ -580,58 +580,37 @@ button {
   font-weight: 700;
 }
 
-/* Ações de cada tela: o desconto em destaque, o "mandar" como link embaixo. */
-.tela-acoes {
-  display: grid;
-  gap: var(--espaco-1);
-  margin-top: var(--espaco-2);
-}
-
-.acao-desconto,
-.acao-separar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--espaco-2);
+/* O botão mora dentro do cupom: no teste com usuário, a ação devia ficar junto do desconto. */
+.acao-desconto {
+  grid-column: 1 / -1;
+  margin-top: var(--espaco-3);
+  padding: var(--espaco-3);
   border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+  font-size: 1.0625rem;
   font-weight: 700;
 }
 
-.acao-desconto svg,
-.acao-separar svg,
-.convidar svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
+.separar {
+  display: grid;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+  padding-top: var(--espaco-4);
+  border-top: 1px solid var(--cor-borda);
 }
 
-/* Branco: o que mais aparece sobre a foto escura. */
-.acao-desconto {
-  padding: var(--espaco-4);
-  border-radius: var(--raio-pilula);
-  background: var(--cor-fundo);
-  color: var(--cor-texto);
-  font-size: 1.0625rem;
+.separar p {
+  margin: 0;
 }
 
-.acao-separar {
-  padding: var(--espaco-2);
-  background: none;
-  color: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.separar button[aria-pressed="true"] {
+  border-color: var(--cor-acao);
+  background: var(--cor-acao);
 }
 
-.acao-separar[aria-pressed="true"] {
-  color: var(--cor-acao);
-  text-decoration: none;
-}
-
-.acao-separar:disabled {
+.separar button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -788,10 +767,6 @@ button {
 
   .beneficio-destaque {
     font-size: 1.5rem;
-  }
-
-  .acao-desconto {
-    padding: var(--espaco-3);
   }
 
   .feed:has(~ .convidar) .tela-info {
@@ -1086,21 +1061,6 @@ button {
 
   .tela-experiencia::after {
     display: none;
-  }
-
-  /* No painel branco, o branco some: o desconto vira preto. */
-  .tela-acoes {
-    justify-self: stretch;
-    max-width: 460px;
-  }
-
-  .acao-desconto {
-    background: var(--cor-texto);
-    color: var(--cor-fundo);
-  }
-
-  .acao-separar[aria-pressed="true"] {
-    color: var(--cor-nota);
   }
 
   .tela-info {

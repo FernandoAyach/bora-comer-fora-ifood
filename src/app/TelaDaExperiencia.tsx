@@ -5,13 +5,13 @@ import { distancia, reais } from "./formatar";
 interface TelaDaExperienciaProps {
   experiencia: Experiencia;
   posicao: { atual: number; total: number };
-  /** Os botões embaixo do benefício: o desconto e o "mandar". */
-  acoes: ReactNode;
+  /** O botão do desconto, dentro do cupom. */
+  acao: ReactNode;
 }
 
 const doisDigitos = (numero: number) => String(numero).padStart(2, "0");
 
-export function TelaDaExperiencia({ experiencia, posicao, acoes }: TelaDaExperienciaProps) {
+export function TelaDaExperiencia({ experiencia, posicao, acao }: TelaDaExperienciaProps) {
   const { nome, bairro, foto, titulo, narrativa, porQueCombina, compatibilidade, precoPorPessoa, distanciaEmMetros, oferta } = experiencia;
 
   return (
@@ -34,28 +34,29 @@ export function TelaDaExperiencia({ experiencia, posicao, acoes }: TelaDaExperie
           {reais(precoPorPessoa)} por pessoa
           {distanciaEmMetros !== null && ` · ${distancia(distanciaEmMetros)}`}
         </p>
-        <Beneficio oferta={oferta} />
-        <div className="tela-acoes">{acoes}</div>
+        <Beneficio oferta={oferta}>{acao}</Beneficio>
       </div>
     </article>
   );
 }
 
-export function Beneficio({ oferta }: { oferta: OfertaExibida }) {
+// "Desconto" e "no restaurante", sem "iFood": no teste com usuário, o iFood lembrou pedir delivery.
+export function Beneficio({ oferta, children }: { oferta: OfertaExibida; children?: ReactNode }) {
   const { destaque, regras, valeNoHorario, economia } = oferta;
 
   return (
     <div className={valeNoHorario ? "beneficio" : "beneficio beneficio-fora"}>
-      <span className="beneficio-rotulo">Benefício iFood Comer Fora</span>
+      <span className="beneficio-rotulo">Desconto Comer Fora · no restaurante</span>
       <strong className="beneficio-destaque">{destaque}</strong>
       <span className="beneficio-regras">{regras}</span>
-      {!valeNoHorario && <span className="beneficio-economia">Benefício não vale neste horário</span>}
+      {!valeNoHorario && <span className="beneficio-economia">Desconto não vale neste horário</span>}
       {economia && economia.mesa > 0 && (
         <span className="beneficio-economia">
           Você economiza {reais(economia.porPessoa)}
           {economia.grupo > 1 && ` · a mesa de ${economia.grupo}, ${reais(economia.mesa)}`}
         </span>
       )}
+      {children}
     </div>
   );
 }
