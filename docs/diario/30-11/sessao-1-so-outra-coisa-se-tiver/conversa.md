@@ -637,3 +637,30 @@ Tudo passou: os 50 testes da API e os 17 de ponta a ponta. Prompt injection é u
 
 ---
 
+## 15:35
+
+**Usuário:**
+
+sim
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:44
+
+**Usuário:**
+
+2 riscos que me vieram agora:
+
+1) e se a pessoa ver o desconto e fechar o app na hora sem ir pro Comer Fora. As vezes ela não sabe que é via ifood o desconto.
+2) e se o catálogo aumentar? extrapola o contexto do modelo
+
+**Claude:**
+
+Antes de propor mitigações, vejo como o card mostra o benefício hoje e meço o tamanho atual do catálogo no prompt:
+
+---
+
