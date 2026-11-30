@@ -353,3 +353,53 @@ _(sem texto)_
 
 ---
 
+## 14:38
+
+**Usuário:**
+
+faz o ajuste da M3 e depois commit e push
+
+**Claude:**
+
+Primeiro o teste, para fixar a regra: a M3 passa a ter uma taxa por sessão, e a mesma sessão abrindo duas vezes conta uma.
+
+Os dois testes falham como esperado. Agora o código:
+
+---
+
+## 14:41
+
+**Usuário:**
+
+vamos criar um documento específico para riscos. Ai sempre anotamos uma mitigação para cada um, tirei da visão do produto esses aqui:
+
+
+
+<pasted_content id="50e0">
+- **O compartilhamento é uma hipótese.** Ninguém testou se as pessoas mandam esse link no grupo. Se os amigos votam também não foi testado, e isso fica para a segunda etapa.
+- **O app já filtra por ocasião** ("romântico", "ao ar livre", "pra brindar"). Na v2, o diferencial é a intenção em linguagem natural somada à explicação da compatibilidade e ao compartilhamento. Um filtro de ocasião sozinho não diferencia.
+- **Acesso aos dados do iFood.** Restaurantes, funcionamento e ofertas não têm API pública garantida. Isso pode limitar o MVP.
+- **Qualidade da interpretação.** O LLM pode entender errado a intenção. A explicação de compatibilidade ajuda a pessoa a perceber o erro e corrigir.
+- **A curadoria é manual.** Funciona na demo, mas para escalar depende do iFood.
+- **O resgate no caixa é uma premissa externa.** O Reclame Aqui mostra cupons que não validam, e isso depende do iFood.
+- **Incrementalidade é difícil de provar.** Medir se a saída substituiu um delivery ou não teria acontecido exige um desenho de experimento.
+</pasted_content id="50e0">
+
+**Claude:**
+
+Agora o README passa a apontar para o documento novo, no lugar da tabela repetida:
+
+---
+
+## 14:44
+
+**Usuário:**
+
+estão boas
+
+**Claude:**
+
+Vou trocar a situação "Proposta" por "Pós-MVP": as mitigações foram aprovadas, mas só valem depois do MVP.
+
+---
+
