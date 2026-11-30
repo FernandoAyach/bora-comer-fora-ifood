@@ -8,7 +8,7 @@ O desafio pede uma solução que alavanque o Comer Fora (meta fictícia do brief
 
 ## 1. A solução
 
-**Link:** `https://bora-comer-fora-ifood.ferayach.workers.dev/` · Métricas ao vivo: `https://bora-comer-fora-ifood.ferayach.workers.dev/cmetricas`
+**Link:** `https://bora-comer-fora-ifood.ferayach.workers.dev/` · Métricas ao vivo: `https://bora-comer-fora-ifood.ferayach.workers.dev/metricas`
 
 > **BoraComerFora: você diz o que está a fim de viver. A gente encontra onde.**
 
