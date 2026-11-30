@@ -50,7 +50,7 @@ test("Comer Fora abre a explicação com o aviso de dados fictícios", async ({ 
   await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera");
   await page.getByRole("button", { name: "Bora!" }).click();
 
-  await page.getByRole("article").first().getByRole("button", { name: "Garantir esse desconto" }).click();
+  await page.getByRole("article").first().getByRole("button", { name: "Garantir no iFood" }).click();
   const tela = page.getByRole("dialog", { name: "Como usar o Comer Fora" });
   await expect(tela).toContainText("Dados fictícios");
   await expect(tela).toContainText("Pastel do Japonês");

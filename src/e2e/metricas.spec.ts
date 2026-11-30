@@ -27,7 +27,7 @@ test("busca, compartilhamento, convidado abrindo e Comer Fora aparecem nas métr
 
   const convidado = await (await browser.newContext()).newPage();
   await convidado.goto(link);
-  await convidado.getByRole("article").first().getByRole("button", { name: "Garantir esse desconto" }).click();
+  await convidado.getByRole("article").first().getByRole("button", { name: "Garantir no iFood" }).click();
   await expect(convidado.getByRole("dialog", { name: "Como usar o Comer Fora" })).toBeVisible();
 
   await expect.poll(async () => (await metricas(request)).comerFora.doConvite).toBe(antes.comerFora.doConvite + 1);

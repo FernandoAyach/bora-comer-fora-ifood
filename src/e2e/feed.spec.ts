@@ -36,7 +36,7 @@ test.describe("no computador", () => {
 
     const primeira = page.getByRole("article").first();
     await expect(primeira).toContainText("01 / 05");
-    await expect(primeira).toContainText("Benefício Comer Fora");
+    await expect(primeira).toContainText("Benefício iFood Comer Fora");
   });
 });
 

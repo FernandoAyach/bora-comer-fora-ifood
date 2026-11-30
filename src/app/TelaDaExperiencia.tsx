@@ -46,7 +46,7 @@ export function Beneficio({ oferta }: { oferta: OfertaExibida }) {
 
   return (
     <div className={valeNoHorario ? "beneficio" : "beneficio beneficio-fora"}>
-      <span className="beneficio-rotulo">Benefício Comer Fora</span>
+      <span className="beneficio-rotulo">Benefício iFood Comer Fora</span>
       <strong className="beneficio-destaque">{destaque}</strong>
       <span className="beneficio-regras">{regras}</span>
       {!valeNoHorario && <span className="beneficio-economia">Benefício não vale neste horário</span>}
