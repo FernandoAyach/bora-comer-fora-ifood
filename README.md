@@ -109,19 +109,15 @@ Resumo abaixo. O porquê de cada escolha está em [decisao-ferramentas.md](docs/
 
 ### Riscos e mitigações
 
+Os 13 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md](docs/riscos/riscos-boracomerfora.md). Os principais:
+
 | Risco | Mitigação |
 |---|---|
-| **Ninguém compartilhar o link** (risco principal) | É exatamente o que a M1 mede, com critério de escalar, iterar ou matar definido antes do teste |
-| **Ofertas inventadas em restaurantes reais** | Aviso de dados simulados em todas as telas, na prévia do link e na explicação do Comer Fora. Sem botão para o iFood, para não confundir |
-| **O LLM inventar números ou lugares** | O LLM só escolhe IDs do catálogo e escreve textos. Preço, distância, horário e economia vêm do código. A resposta passa por schema, e IDs fora do catálogo, repetidos ou fechados são descartados |
-| **O LLM entender errado** | O "Resumo do pedido" mostra a interpretação. Se a chamada falha, a tela preserva o pedido e oferece tentar de novo |
-| **Abuso de custo num link público** | Rate limit de 10 buscas por minuto por IP e teto de gasto na chave do OpenRouter. A chave fica como secret do Worker |
-| **Dados pessoais** | Sem login. Métricas anônimas, por sessão. Fotos sem pessoas identificáveis, com créditos. Survey anônimo |
-| **Medição contaminada** | Aberturas do criador no mesmo navegador ficam fora da M2. O autoclique em outro aparelho é um viés assumido |
-| **Resgate falhar no caixa** | Premissa externa: depende do iFood e fica declarada |
-| **Amostra de conveniência** | Resultados lidos como "entre os respondentes"; na projeção, as taxas entram com 50% de desconto |
-
-As limitações do teste estão na [visão de negócio](docs/pesquisa/visao-de-negocio/visao-de-negocio.md#limitações-assumidas), e os riscos das versões descartadas, em cada [decisão](docs/decisoes/).
+| **Ninguém compartilhar o link** | O teste mede M1 e M2, com critério de escalar, iterar ou matar definido antes |
+| **O app do iFood já filtra por ocasião** | O diferencial é falar o que quer; "achou um lugar que combinava" entra no critério do teste |
+| **O LLM inventar números ou lugares** | O LLM só escolhe IDs do catálogo; preço, distância, horário e economia vêm do código |
+| **Ofertas inventadas em restaurantes reais** | Aviso de dados simulados em todas as telas e na prévia do link, sem botão para o iFood |
+| **Abuso de custo num link público** | Rate limit por IP e teto de gasto na chave do OpenRouter |
 
 ---
 
@@ -133,6 +129,7 @@ As limitações do teste estão na [visão de negócio](docs/pesquisa/visao-de-n
 ├── docs/
 │   ├── pesquisa/       fontes, relatório de causa raiz, survey e visão de negócio
 │   ├── decisoes/       uma decisão por arquivo: survey, solução, teste e ferramentas
+│   ├── riscos/         riscos do produto, cada um com a sua mitigação
 │   ├── descoberta/     proto-personas, jornadas e visão de produto
 │   ├── prompts/        prompts versionados usados na construção
 │   ├── prototipo/      protótipo navegável em HTML
@@ -172,3 +169,4 @@ npm run check          # lint, typecheck, testes da API e E2E
 | 3 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
 | 4 | 30/11/2026 | Fernando + Claude | Links atualizados para o documento do teste reescrito |
 | 5 | 30/11/2026 | Fernando + Claude | Links para a visão de negócio (pasta e arquivo renomeados) |
+| 6 | 30/11/2026 | Fernando + Claude | Riscos resumidos, com link para o documento de riscos |

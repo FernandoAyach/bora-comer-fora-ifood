@@ -29,22 +29,6 @@
 | **Experiência, não só preço** | Recomenda ambientes, ocasiões e momentos, não só estabelecimentos com desconto. |
 | **Decisão social** | A escolha pode ser compartilhada e construída com amigos, família ou parceiro. |
 
-## 2. Métricas
-
-- **Taxa de compartilhamento:** quem recebe recomendações e manda o link para alguém.
-- **Conversão do link compartilhado:** de quem recebe o link, quantos chegam ao fluxo do Comer Fora.
-- **Aberturas da explicação do Comer Fora:** quantas vezes alguém abre a tela que explica como usar o benefício, vinda do feed ou do convite. Sem integração, não há botão que leve ao iFood.
-
-## 3. Riscos e hipóteses a validar
-
-- **O compartilhamento é uma hipótese.** Ninguém testou se as pessoas mandam esse link no grupo. Se os amigos votam também não foi testado, e isso fica para a segunda etapa.
-- **O app já filtra por ocasião** ("romântico", "ao ar livre", "pra brindar"). Na v2, o diferencial é a intenção em linguagem natural somada à explicação da compatibilidade e ao compartilhamento. Um filtro de ocasião sozinho não diferencia.
-- **Acesso aos dados do iFood.** Restaurantes, funcionamento e ofertas não têm API pública garantida. Isso pode limitar o MVP.
-- **Qualidade da interpretação.** O LLM pode entender errado a intenção. A explicação de compatibilidade ajuda a pessoa a perceber o erro e corrigir.
-- **A curadoria é manual.** Funciona na demo, mas para escalar depende do iFood.
-- **O resgate no caixa é uma premissa externa.** O Reclame Aqui mostra cupons que não validam, e isso depende do iFood.
-- **Incrementalidade é difícil de provar.** Medir se a saída substituiu um delivery ou não teria acontecido exige um desenho de experimento.
-
 ---
 
 ## Histórico de versão
@@ -56,3 +40,4 @@
 | 3 | 28/11/2026 | Fernando + Claude | Recomendações em feed vertical em tela cheia (estilo TikTok) com curtir para montar o convite; identidade visual própria, separada da do iFood; votação confirmada fora do MVP, porque há personas que saem em casal ou sozinhas; o protótipo adianta a votação |
 | 4 | 28/11/2026 | Fernando | Simplificação do documento para ser apenas a visão do produto e as métricas |
 | 5 | 28/11/2026 | Fernando + Claude | A terceira métrica passa de cliques em "ir para o iFood" para aberturas da explicação do Comer Fora (spec da versão funcional, v7) |
+| 7 | 30/11/2026 | Fernando + Claude | Riscos movidos para [riscos-boracomerfora.md](../riscos/riscos-boracomerfora.md) |
