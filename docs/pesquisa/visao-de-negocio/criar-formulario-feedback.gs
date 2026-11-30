@@ -39,6 +39,7 @@ function criarFormularioFeedback() {
 
   form.addTextItem()
     .setTitle('Se não mandou, por quê?')
+    .setHelpText('Não escreva nomes nem outros dados pessoais.')
     .setRequired(false);
 
   form.addScaleItem()
@@ -49,6 +50,7 @@ function criarFormularioFeedback() {
 
   form.addParagraphTextItem()
     .setTitle('O que faltou?')
+    .setHelpText('Não escreva nomes nem outros dados pessoais.')
     .setRequired(false);
 
   // ---------- Opcional: quem recebeu um convite ----------
@@ -57,6 +59,7 @@ function criarFormularioFeedback() {
 
   form.addTextItem()
     .setTitle('Se não abriu, por quê?')
+    .setHelpText('Não escreva nomes nem outros dados pessoais.')
     .setRequired(false);
 
   // Planilha de respostas (para a análise)

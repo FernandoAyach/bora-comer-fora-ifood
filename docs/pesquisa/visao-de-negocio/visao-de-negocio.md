@@ -13,6 +13,14 @@
 - **Produto:** o BoraComerFora publicado num link aberto, sem login, com 24 restaurantes reais de Campo Grande e ofertas simuladas.
 - **Público:** jovens de 18 a 24 anos de Campo Grande, recrutados nos mesmos canais do survey: grupos de WhatsApp e stories do Instagram.
 - **Medição:** o próprio app registra eventos anônimos por sessão (feed exibido, convite compartilhado, convite aberto, explicação do Comer Fora aberta) e calcula as métricas em `/metricas`. Nenhum dado pessoal e nenhum texto do pedido são salvos.
+- **Mensagem de divulgação:** destaca a experiência, pede para mandar a quem a pessoa levaria e avisa que as ofertas são fictícias:
+
+  > Tô testando um app que fiz: você fala o que tá a fim de comer e ele acha o lugar em Campo Grande 🍕🍻
+  > Escreve ou fala tipo "cerveja com a galera até R$ 50" e ele monta as opções. Se curtir alguma, manda pra quem você levaria.
+  > ⚠️ É um protótipo: os restaurantes são reais, mas as ofertas e os preços são fictícios.
+  > 👉 https://bora-comer-fora-ifood.ferayach.workers.dev/
+  > Depois, se puder, responde 4 perguntinhas (1 min): link do Forms
+
 - **Apoio qualitativo:** um Forms anônimo de feedback e 2 ou 3 sessões moderadas, para checar se o app entende a vontade da pessoa.
 - **Limite:** não há integração com o iFood. O teste mede até a pessoa abrir a explicação de como usar o Comer Fora, não o uso do cupom.
 
@@ -92,7 +100,8 @@ Números do link publicado em 30/11/2026, somando tudo desde o lançamento. **S�
 
 ### Limitações assumidas
 
-- **Amostra pequena e interna:** os números atuais vêm de testes internos. As taxas reais do teste aberto entram na projeção com 50% de desconto, porque a rede de divulgação é engajada.
+- **Números brutos, não incrementais:** a projeção conta como ganho todo mundo que chega à explicação do Comer Fora. Parte dessas pessoas sairia para comer de qualquer jeito, ou trocaria um delivery pela saída, então o ganho real para o iFood é menor. Medir a incrementalidade exige um grupo de controle, depois da integração.
+- **Amostra pequena e interna:** os números atuais vêm de testes internos. As taxas reais do teste aberto entram na projeção com 50% de desconto, porque a rede de divulgação é engajada. O valor de 50% é uma estimativa, sem fonte.
 - **Sem integração com o iFood:** o teste mede a intenção (abrir a explicação do Comer Fora), não o uso do cupom.
 - **Ativação de 30% é premissa:** medir de verdade exige acompanhar a segunda visita com check-in em até 30 dias, o que depende de dados do iFood.
 - **Brasil é teto, não previsão:** aplica as taxas de Campo Grande ao país, e o Comer Fora ainda não está em todas as cidades.

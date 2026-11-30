@@ -79,13 +79,14 @@ Na pergunta aberta, 21 pessoas lembraram do CG em Dobro e 1 do iFood. A amostra 
 
 ## 3. Processo
 
-O case foi feito em 3 dias (26 a 28/11/2026) em sessões com o Claude Code. Todas as conversas estão, na íntegra, no [diário de bordo](docs/diario/). Cada decisão tem um documento em [docs/decisoes/](docs/decisoes/), e cada documento termina com uma tabela de histórico de versão.
+O case foi feito em 5 dias (26 a 30/11/2026) em sessões com o Claude Code. Todas as conversas estão, na íntegra, no [diário de bordo](docs/diario/). Cada decisão tem um documento em [docs/decisoes/](docs/decisoes/), e cada documento termina com uma tabela de histórico de versão.
 
 | Dia | O que aconteceu |
 |---|---|
 | 26/11 | Planejamento, pesquisa das fontes e primeira hipótese de causa raiz (Descoberta) |
 | 27/11 | Survey: desenho, critérios de refutação, aplicação e análise |
 | 28/11 | Troca da solução, proto-personas, jornadas, visão, protótipo, specs, implementação das issues, plano de teste |
+| 30/11 | Teste da solução, slides e documentação |
 
 ### Prompts: como foram construídos e evoluíram
 
@@ -109,7 +110,7 @@ Resumo abaixo. O porquê de cada escolha está em [decisao-ferramentas.md](docs/
 
 ### Riscos e mitigações
 
-Os 13 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md](docs/riscos/riscos-boracomerfora.md). Os principais:
+Os 12 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md](docs/riscos/riscos-boracomerfora.md). Os principais:
 
 | Risco | Mitigação |
 |---|---|

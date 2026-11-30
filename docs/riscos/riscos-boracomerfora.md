@@ -6,34 +6,33 @@ Todo risco tem uma mitigação. A coluna **Situação** diz se ela já está no 
 
 | # | Risco | Mitigação | Situação |
 |---|---|---|---|
-| R1 | **O compartilhamento é uma hipótese.** Ninguém testou se as pessoas mandam o link no grupo | O teste mede o compartilhamento (M1) e a conversão do link (M2), com critério de escalar, iterar ou matar definido antes ([decisão do teste](../decisoes/decisao-teste-boracomerfora.md)). A votação dos amigos ficou fora do MVP, para não somar uma segunda hipótese | No teste |
-| R2 | **O app do iFood já filtra por ocasião** ("romântico", "ao ar livre", "pra brindar"). Um filtro de ocasião sozinho não diferencia | O diferencial é falar o que quer em linguagem natural, com o porquê de cada lugar combinar. O teste mede se isso funciona: "achou um lugar que combinava" no Forms entra no critério de decisão | No teste |
-| R3 | **O LLM entende errado a intenção** | O "Resumo do pedido" mostra o que foi entendido, e a pessoa percebe o erro e refaz o pedido. Se a chamada falha, a tela preserva o pedido e oferece tentar de novo. As sessões moderadas checam a interpretação | No produto |
-| R4 | **O LLM inventa números ou lugares** | O LLM só escolhe IDs do catálogo e escreve textos. Preço, distância, horário e economia vêm do código. A resposta passa por schema, e IDs fora do catálogo, repetidos ou de lugares fechados são descartados | No produto |
+| R1 | **O compartilhamento é uma hipótese.** Ninguém testou se as pessoas mandam o link no grupo | Sair para comer costuma ser social, então compartilhar já faz parte da jornada, e o app só absorve esse passo. O produto facilita: o convite vem pronto com o plano, há botão direto para o WhatsApp, a prévia do link mostra título e foto, e o amigo abre sem login. O teste mede o compartilhamento (M1) e a conversão do link (M2), com critério de escalar, iterar ou matar definido antes ([decisão do teste](../decisoes/decisao-teste-boracomerfora.md)). A votação dos amigos ficou fora do MVP, para não somar uma segunda hipótese | No produto e no teste |
+| R2 | **O app do iFood já filtra por ocasião** ("romântico", "ao ar livre", "pra brindar"). Um filtro de ocasião sozinho não diferencia | O diferencial é falar o que quer em linguagem natural, com o porquê de cada lugar combinar. O teste mede se isso funciona: "achou um lugar que combinava" no Forms entra no critério de decisão. Se o iFood puser busca em linguagem natural no app, sobram três coisas: o link funciona fora do app e chega a quem não abre o Comer Fora; o foco é a experiência, não o desconto; e o próprio BoraComerFora pode virar essa funcionalidade dentro do iFood | No teste |
+| R3 | **O LLM entende errado a intenção** | O "Resumo do pedido" mostra o que foi entendido, e a pessoa percebe o erro e refaz o pedido. Se a chamada falha, a tela preserva o pedido e oferece tentar de novo. As sessões moderadas checam a interpretação. Refazer o pedido inteiro para corrigir um detalhe é um atrito aceito no MVP; corrigir o resumo direto (por exemplo, tocar no orçamento e mudar o valor) fica como pendência | No produto; correção do resumo pós-MVP |
+| R4 | **O LLM inventa números ou lugares** | O LLM só escolhe IDs do catálogo e escreve textos. Preço, distância, horário e economia vêm do código. A resposta passa por schema, e IDs fora do catálogo, repetidos ou de lugares fechados são descartados. Nos textos (título, narrativa e "por que combina"), o prompt manda citar só características que estão no catálogo daquele restaurante | No produto |
 
 ## Dados e escala
 
 | # | Risco | Mitigação | Situação |
 |---|---|---|---|
-| R5 | **Não há acesso aos dados do iFood.** Restaurantes, funcionamento e ofertas não têm API pública garantida | O MVP usa um catálogo curado de 24 restaurantes reais de Campo Grande, com ofertas simuladas. A integração com os dados do iFood fica como recomendação para escalar | No produto (MVP) |
-| R6 | **A curadoria é manual.** Funciona na demo, mas não escala | O teste fica em uma cidade, como um "jet-ski", antes de escalar. Para outra cidade, a fonte do catálogo precisa ser o iFood | Pós-MVP |
-| R7 | **Ofertas inventadas em restaurantes reais** podem fazer alguém ir ao restaurante esperando o 2 por 1 | Aviso "Dados simulados" em todas as telas, na prévia do link e na explicação do Comer Fora. Sem botão para o app do iFood, e o texto de divulgação do teste diz que as ofertas são fictícias | No produto |
+| R5 | **Não há acesso aos dados do iFood.** Restaurantes, funcionamento e ofertas não têm API pública garantida, então o catálogo é curado à mão e não escala | O MVP usa um catálogo curado de 24 restaurantes reais de Campo Grande, com ofertas simuladas, e o teste fica em uma cidade, como um "jet-ski", antes de escalar. Para outra cidade, a fonte do catálogo precisa ser o iFood: a integração fica como recomendação | No produto (MVP); integração pós-MVP |
+| R6 | **Ofertas inventadas em restaurantes reais** podem fazer alguém ir ao restaurante esperando o 2 por 1 | Aviso "Dados simulados" em todas as telas, na prévia do link e na explicação do Comer Fora. Sem botão para o app do iFood, e o texto de divulgação do teste diz que as ofertas são fictícias | No produto |
 
 ## Negócio e medição
 
 | # | Risco | Mitigação | Situação |
 |---|---|---|---|
-| R8 | **O resgate falha no caixa.** O Reclame Aqui mostra cupons que não validam | Fica declarado como premissa externa: depende do iFood. O teste não chega ao caixa | Premissa externa |
-| R9 | **Incrementalidade é difícil de provar.** Não se sabe se a saída substituiu um delivery ou se aconteceria de qualquer jeito | Com integração, comparar quem recebeu o link com um grupo de controle que não recebeu, olhando visitas ao Comer Fora e pedidos de delivery no mesmo período | Pós-MVP |
-| R10 | **A medição é contaminada** pelos testes do autor e por autocliques | As aberturas do criador no mesmo navegador ficam fora da M2. O autoclique em outro aparelho é um viés assumido. O autor não usa o link durante o teste | No produto |
-| R11 | **Amostra de conveniência** infla as taxas | Resultados lidos como "entre os respondentes"; na projeção, as taxas do teste entram com 50% de desconto | No teste |
+| R7 | **O resgate falha no caixa.** O Reclame Aqui mostra cupons que não validam | Mitigação parcial: a tela "Como usar o Comer Fora" mostra o passo a passo do resgate, do blog de parceiros do iFood ("Mostre o benefício ao garçom antes de pedir"). O cliente chega sabendo o fluxo e depende menos de o atendente conhecê-lo. A falha de sistema fica declarada como premissa externa: depende do iFood. O teste não chega ao caixa | Parcial no produto; premissa externa |
+| R8 | **Incrementalidade é difícil de provar.** Não se sabe se a saída substituiu um delivery ou se aconteceria de qualquer jeito | Com integração, comparar quem recebeu o link com um grupo de controle que não recebeu, olhando visitas ao Comer Fora e pedidos de delivery no mesmo período. Até lá, a projeção da [visão de negócio](../pesquisa/visao-de-negocio/visao-de-negocio.md) declara que os números são brutos e superestimam o ganho real | Declarado; grupo de controle pós-MVP |
+| R9 | **A medição é contaminada** pelos testes do autor e por autocliques | As aberturas do criador no mesmo navegador ficam fora da M2. O autoclique em outro aparelho é um viés assumido. Os resultados do teste vêm só da janela entre a divulgação e o fim da coleta, consultada direto no D1, o que tira os testes anteriores do autor e a demonstração ao vivo na apresentação. Dentro da janela, o autor não usa o link | No produto; janela de tempo no teste |
+| R10 | **Amostra de conveniência** infla as taxas | Resultados lidos como "entre os respondentes"; na projeção, as taxas do teste entram com 50% de desconto. O valor de 50% é uma estimativa declarada, sem fonte | No teste |
 
 ## Segurança e custo
 
 | # | Risco | Mitigação | Situação |
 |---|---|---|---|
-| R12 | **Abuso de custo num link público, sem login** | Rate limit de 10 buscas por minuto por IP e teto de gasto na chave do OpenRouter. A chave fica como secret do Worker e nunca chega ao navegador | No produto |
-| R13 | **Dados pessoais** | Sem login. Métricas anônimas, por sessão, sem IP nem texto do pedido. Fotos sem pessoas identificáveis, com créditos. Survey e Forms anônimos | No produto |
+| R11 | **Abuso de custo num link público, sem login** | Rate limit de 10 buscas por minuto por IP e teto de gasto de US$ 5 na chave do OpenRouter, que protege mesmo com muitas pessoas diferentes ao mesmo tempo. Ao bater o teto, as buscas falham e a tela pede para tentar de novo. A chave fica como secret do Worker e nunca chega ao navegador | No produto |
+| R12 | **Dados pessoais** | Sem login. Métricas anônimas, por sessão, sem IP nem texto do pedido. Fotos sem pessoas identificáveis, com créditos. Survey e Forms anônimos, sem e-mail nem login, e as perguntas abertas do Forms pedem para não escrever nomes nem dados pessoais. O pedido é enviado ao OpenRouter e ao provedor do modelo para gerar a recomendação; a tela inicial avisa que ele é processado por uma IA de terceiros, não fica salvo e não deve ter nomes | No produto |
 
 ---
 
@@ -43,3 +42,4 @@ Todo risco tem uma mitigação. A coluna **Situação** diz se ela já está no 
 |---|---|---|---|
 | 1 | 30/11/2026 | Fernando + Claude | Documento de riscos com uma mitigação para cada: os riscos da visão de produto e os do README, sem repetição |
 | 2 | 30/11/2026 | Fernando + Claude | Mitigações de R6, R9 e R10 aprovadas; R6 e R9 passam de "Proposta" a "Pós-MVP" |
+| 3 | 30/11/2026 | Fernando + Claude | Revisão das mitigações em entrevista: compartilhamento como parte da jornada (R1); o que sobra se o iFood puser busca em linguagem natural (R2); correção do resumo pós-MVP (R3); prompt cita só características do catálogo (R4); R5 e R6 juntos; passo a passo como mitigação parcial do resgate (R7); números brutos declarados (R8); janela de tempo na medição (R9); 50% como estimativa (R10); teto de US$ 5 (R11); avisos de dados pessoais no app e no Forms (R12) |
