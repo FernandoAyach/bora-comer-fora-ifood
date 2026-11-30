@@ -65,7 +65,7 @@ const CENARIOS: Record<string, Cenario> = {
 
 export async function responderFake(request: Request): Promise<Response> {
   const corpo = (await request.json()) as { messages: { content: string }[] };
-  const pedido = corpo.messages.at(-1)!.content.split("Pedido: ")[1]!;
+  const pedido = /<pedido>([\s\S]*)<\/pedido>/.exec(corpo.messages.at(-1)!.content)![1]!;
 
   if (pedido.includes("falha")) return Response.json({ error: { message: "fora do ar", code: 500 } }, { status: 500 });
 
