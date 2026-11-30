@@ -489,5 +489,109 @@
       "horarios": ["", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "", ""]
     },
     "foto": "/fotos/sashimi.webp"
+  },
+  {
+    "id": "vino-campo-grande",
+    "nome": "Vino Campo Grande",
+    "bairro": "Jardim dos Estados",
+    "lat": -20.4612,
+    "lng": -54.6018,
+    "descricao": "Adega e restaurante: vinho em taça ou garrafa com massas, risotos, pizzas e carnes.",
+    "comidas": ["vinho", "italiana", "massa", "risoto", "pizza"],
+    "ambientes": ["sofisticado", "romântico", "aconchegante"],
+    "companhias": ["dois", "amigos"],
+    "refeicoes": ["jantar"],
+    "precoPorPessoa": 110,
+    "horarios": ["", "18:00-23:00", "18:00-23:00", "18:00-23:00", "11:00-14:00 18:00-00:00", "11:00-14:00 18:00-00:00", "11:00-14:00 18:00-00:00"],
+    "oferta": {
+      "tipo": "desconto",
+      "percentual": 15,
+      "regras": "15% na conta do salão, de segunda a quarta.",
+      "horarios": ["", "00:00-23:59", "00:00-23:59", "00:00-23:59", "", "", ""]
+    },
+    "foto": "/fotos/vinho.webp"
+  },
+  {
+    "id": "artemis-baco",
+    "nome": "Artemis & Baco Adega Boutique",
+    "bairro": "Centro",
+    "lat": -20.4617,
+    "lng": -54.6112,
+    "descricao": "Adega boutique onde dá para pedir uma taça e provar antes de levar a garrafa.",
+    "comidas": ["vinho", "petiscos"],
+    "ambientes": ["descontraído", "diferente", "aconchegante"],
+    "companhias": ["sozinho", "dois", "amigos"],
+    "refeicoes": ["happy hour"],
+    "precoPorPessoa": 70,
+    "horarios": ["", "11:00-21:00", "11:00-21:00", "11:00-21:00", "11:00-21:00", "11:00-21:00", "11:00-21:00"],
+    "oferta": {
+      "tipo": "desconto",
+      "percentual": 10,
+      "regras": "10% nas taças consumidas na adega.",
+      "horarios": ["00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59"]
+    },
+    "foto": "/fotos/vinho.webp"
+  },
+  {
+    "id": "cantina-masseria",
+    "nome": "Cantina Masseria",
+    "bairro": "Jardim dos Estados",
+    "lat": -20.4524,
+    "lng": -54.5935,
+    "descricao": "Cantina italiana desde 1996, com massas artesanais, carnes e peixes.",
+    "comidas": ["italiana", "massa"],
+    "ambientes": ["aconchegante", "tradicional"],
+    "companhias": ["dois", "família", "amigos"],
+    "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 90,
+    "horarios": ["11:00-15:30", "11:00-15:00 18:30-23:00", "11:00-15:00 18:30-23:00", "11:00-15:00 18:30-23:00", "11:00-15:00 18:30-23:00", "11:00-15:00 18:30-23:30", "11:00-15:30 18:30-23:30"],
+    "oferta": {
+      "tipo": "desconto",
+      "percentual": 15,
+      "regras": "15% nas massas da casa, no jantar.",
+      "horarios": ["", "18:30-23:00", "18:30-23:00", "18:30-23:00", "18:30-23:00", "18:30-23:30", "18:30-23:30"]
+    },
+    "foto": "/fotos/lasanha.webp"
+  },
+  {
+    "id": "asti-cucina",
+    "nome": "Asti Cucina",
+    "bairro": "Jardim dos Estados",
+    "lat": -20.4583,
+    "lng": -54.601,
+    "descricao": "Italiano contemporâneo numa esquina, com massas e drinks autorais.",
+    "comidas": ["italiana", "massa", "drinks"],
+    "ambientes": ["sofisticado", "diferente", "romântico"],
+    "companhias": ["dois", "amigos"],
+    "refeicoes": ["jantar"],
+    "precoPorPessoa": 100,
+    "horarios": ["11:30-15:30", "18:00-00:00", "18:00-00:00", "18:00-00:00", "18:00-00:00", "18:00-00:00", "18:00-00:00"],
+    "oferta": {
+      "tipo": "2por1",
+      "regras": "Na primeira visita, dois drinks da casa pelo preço de um.",
+      "horarios": ["00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59"]
+    },
+    "foto": "/fotos/pizza.webp"
+  },
+  {
+    "id": "arakaki-sobaria",
+    "nome": "Sobaria Arakaki",
+    "bairro": "Amambaí",
+    "lat": -20.4745,
+    "lng": -54.6265,
+    "descricao": "Sobaria de família desde 1980, saída da Feirona; também famosa pelo bife à parmegiana.",
+    "comidas": ["sobá", "oriental", "parmegiana"],
+    "ambientes": ["tradicional", "descontraído", "rápido"],
+    "companhias": ["sozinho", "dois", "amigos", "família"],
+    "refeicoes": ["almoço", "jantar"],
+    "precoPorPessoa": 35,
+    "horarios": ["18:00-23:00", "11:00-14:30 18:00-23:30", "11:00-14:30 18:00-23:30", "11:00-14:30 18:00-23:30", "11:00-14:30 18:00-23:30", "11:00-14:30 18:00-23:30", "11:00-14:30 18:00-23:30"],
+    "oferta": {
+      "tipo": "desconto",
+      "percentual": 20,
+      "regras": "20% no sobá da casa, de segunda a quinta.",
+      "horarios": ["", "00:00-23:59", "00:00-23:59", "00:00-23:59", "00:00-23:59", "", ""]
+    },
+    "foto": "/fotos/soba.webp"
   }
 ]

@@ -31,7 +31,7 @@ Grilling de 28/11/2026. Base: [visão de produto v4](../docs/descoberta/visao-pr
 | P13 | Stack e hospedagem | Vite + React + TypeScript, servidos como assets de um Cloudflare Worker, que também expõe a API e a prévia do link |
 | P14 | Qual modelo? | "Deixe configurável, usando o api client do openrouter" |
 | P15 | Como proteger o link público? | Rate limit por IP no Worker e teto de gasto na chave do OpenRouter. Sem login |
-| P16 | E se o LLM falhar? | Validação por schema. Descarta IDs fora do catálogo e lugares fechados. Se não sobrar nada, ou a chamada falhar, a tela pede para tentar de novo e preserva o pedido |
+| P16 | E se o LLM falhar? | Validação por schema. Descarta IDs fora do catálogo; os lugares fechados vão para o fim do feed, com quando abrem. Se não sobrar nada, ou a chamada falhar, a tela pede para tentar de novo e preserva o pedido |
 | P17 | Quantas experiências por pedido? | Até 8, com "mostrar mais 8" no fim do feed |
 | P18 | Fotos | Mais fotos com licença livre, uma por restaurante, servidas localmente, sem pessoas identificáveis e com créditos |
 | P19 | Nomes reais num link público? | Restaurantes **reais com aviso** de dados simulados em todas as telas e na prévia do link |
@@ -100,7 +100,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
 6. Como qualquer pessoa, eu quero ver o "Entendi assim" com as dimensões que o sistema extraiu, para que eu perceba quando ele entendeu errado.
 7. Como qualquer pessoa, eu quero ver o que ficou "sem preferência", para que eu saiba o que posso detalhar num novo pedido.
 8. Como Casal da Ocasião Especial, eu quero dizer "sábado à noite" e receber lugares abertos nesse dia e horário, para que eu planeje com antecedência e não receba opções para hoje.
-9. Como Home Office, eu quero dizer "agora" ou não dizer nada e receber só o que está aberto neste momento, para que eu não ande até um lugar fechado.
+9. Como Home Office, eu quero dizer "agora" ou não dizer nada e ver primeiro o que está aberto neste momento e saber quando abrem os outros, para que eu não ande até um lugar fechado.
 10. Como Universitária, eu quero dizer "uns 40 reais cada" e ver esse orçamento entendido por pessoa, para que nada estoure o meu limite.
 11. Como Universitária, eu quero dizer "perto da faculdade" e ter as distâncias calculadas a partir de lá, para que o lugar seja viável para a galera.
 
@@ -192,7 +192,7 @@ Uma aplicação web mobile-first, sem login, publicada num link de desenvolvimen
   - para cada uma das até 8 experiências, em ordem: o ID, o título de experiência, a narrativa, o "Por que combina" e o nível de compatibilidade ("Combina muito", "Combina bem", "Alternativa").
 - **Fronteira de confiança:** o LLM escolhe e escreve, **o código calcula**. Preço, distância, oferta, validade da oferta no horário e economia em reais vêm sempre do catálogo e de funções determinísticas, nunca do texto do LLM. Assim ele não inventa números.
 - **Validação (P16):** a resposta passa por um schema.
-  - São descartados os IDs fora do catálogo, os repetidos, os já vistos e os restaurantes fechados no "quando" interpretado.
+  - São descartados os IDs fora do catálogo, os repetidos e os já vistos. Os restaurantes fechados no "quando" interpretado vão para o fim do feed, com quando abrem ("Fechado nesse horário · abre quarta às 18:00").
   - Se a chamada falhar, estourar o tempo limite ou não sobrar nenhuma experiência, a API devolve um erro tipado. A tela mostra "não consegui entender agora", com o pedido preservado e um botão de tentar de novo.
   - Não há um segundo motor de ranking.
 - **Mostrar mais 8 (P17):** a mesma rota, com a lista de IDs já vistos. A interface mantém o pedido e o "Entendi assim" e só acrescenta telas ao feed. Quando o catálogo aberto se esgota, a última tela diz que não há mais opções e sugere outro pedido.
@@ -345,12 +345,12 @@ Cada issue termina com uma versão publicada para testar no link de desenvolvime
 - **Inclui:**
   - o horário de funcionamento e a validade da oferta no catálogo;
   - o "quando" resolvido pelo LLM ("agora", "hoje à noite", "sábado 20h");
-  - o descarte dos fechados;
+  - os fechados no fim do feed, com quando abrem;
   - "benefício não vale neste horário";
   - a economia por pessoa e para o grupo, por tipo de oferta, com o tamanho do grupo interpretado.
 - **Aceite:**
-  - o pedido do Casal ("sábado, lugar bonito e tranquilo, que aceite criança") mostra no "Entendi assim" o sábado à noite e só lugares abertos no sábado;
-  - um lugar fechado no horário nunca aparece;
+  - o pedido do Casal ("sábado, lugar bonito e tranquilo, que aceite criança") mostra no "Entendi assim" o sábado à noite e primeiro os lugares abertos no sábado;
+  - um lugar fechado no horário aparece depois dos abertos, avisando quando abre;
   - num 2 por 1 com grupo de 4, a economia da mesa é igual a 2 vezes o preço por pessoa;
   - fora do horário da oferta, a economia não aparece.
 
@@ -454,7 +454,7 @@ Saiu do MVP. Fica registrada em "Fora de escopo".
 
 - **Restaurantes reais com dados simulados (P19):** o aviso aparece nas telas e na prévia do link, mas uma captura de tela pode circular sem ele. Antes de divulgar o link fora do círculo de teste, vale rever esta decisão.
 - **Mudança de decisão anterior:** em 26/11 a decisão foi manter o repositório sem GitHub. O P20 muda isso: o repositório vai para o GitHub, privado, com o diário e o PDF do case.
-- **"O LLM faz tudo" com limite:** pela P1, o LLM interpreta, ranqueia e escreve. Esta spec acrescenta que os números (preço, distância, oferta, economia) e o filtro de aberto ou fechado são do código. Isso atende o P16, que pede para descartar restaurantes fechados, e evita números inventados na tela.
+- **"O LLM faz tudo" com limite:** pela P1, o LLM interpreta, ranqueia e escreve. Esta spec acrescenta que os números (preço, distância, oferta, economia) e o filtro de aberto ou fechado são do código. Isso atende o P16, que põe os restaurantes fechados no fim e avisa quando abrem, e evita números inventados na tela.
 - **Qualidade do ranking:** não há teste automatizado da qualidade do LLM. O smoke manual com as 4 jornadas é o controle. Se o ranking decepcionar, trocar o modelo pela configuração (P14) é o primeiro passo.
 - **Público:** o recorte de 18 a 24 anos segue em aberto na visão, como registrado nas specs anteriores. O catálogo cobre também o Casal e o Home Office, que estão fora dessa faixa, porque as jornadas os incluem.
 - **Custo:** cada busca é uma chamada ao LLM com o catálogo no prompt, com cache. O teto no OpenRouter é a proteção final.
@@ -476,3 +476,4 @@ Saiu do MVP. Fica registrada em "Fora de escopo".
 | 9 | 28/11/2026 | Fernando + Claude | Alinhada ao que foi entregue: "Entendi assim" em gaveta, e não como primeira tela; layout de revista no computador (900 px); Comer Fora em gaveta, sem rota própria; curtir na linha de ações; capa do convite com mosaico; fotos podem se repetir entre lugares; issue 3 sem "como chegar" |
 | 10 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
 | 11 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |
+| 12 | 30/11/2026 | Fernando + Claude | Fechados não são mais descartados: vão para o fim do feed, com quando abrem (P16). No segundo teste com usuário, sobá, massas e vinhos numa segunda vieram vazios. O catálogo passa a 29 restaurantes, com 2 de vinho, 2 de massas e 1 sobaria |

@@ -20,3 +20,4 @@ Fotos do Wikimedia Commons, com licenças livres, convertidas para WebP. Para ve
 | burger-3.webp | [File:Cheeseburger and fries 4.jpg](https://commons.wikimedia.org/wiki/File:Cheeseburger_and_fries_4.jpg) | CC0 |
 | burger-4.webp | [File:Cheeseburger with fries - Massachusetts.jpg](https://commons.wikimedia.org/wiki/File:Cheeseburger_with_fries_-_Massachusetts.jpg) | CC0 |
 | picanha.webp | [File:Picanha.jpg](https://commons.wikimedia.org/wiki/File:Picanha.jpg) | Domínio público |
+| vinho.webp | [File:Glass of red wine.jpg](https://commons.wikimedia.org/wiki/File:Glass_of_red_wine.jpg) | Domínio público |
