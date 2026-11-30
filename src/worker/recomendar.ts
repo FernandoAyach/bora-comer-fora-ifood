@@ -9,6 +9,8 @@ import modeloDoPrompt from "../../docs/prompts/recomendar-experiencias.md?raw";
 
 const MAXIMO_DE_EXPERIENCIAS = 8;
 const TEMPO_LIMITE_MS = 25_000;
+// O prompt pede o orçamento como teto, com até 20% de folga; o LLM nem sempre obedece, então o código garante.
+const FOLGA_DO_ORCAMENTO = 1.2;
 
 const texto = z.string().nullable();
 const SaidaDoLlm = z.strictObject({
@@ -77,7 +79,7 @@ export async function recomendar({ pedido, origem, vistos = [] }: PedidoDeRecome
   let entendimento: Entendimento = { ...saida.entendimento, quando: saida.entendimento.quando ?? "agora", dataHora: dataHoraValida(saida.entendimento.dataHora) };
   const validarEm = (entendido: Entendimento) =>
     // O "onde" do pedido ("perto da faculdade") vale mais que o GPS.
-    validarExperiencias(saida.experiencias, { origem: bairroPorNome(entendido.onde) ?? origem, momento: momentoDe(entendido.dataHora ?? agora), grupo: tamanhoDoGrupo(entendido) }, new Set(vistos));
+    validarExperiencias(saida.experiencias.filter((sugerida) => cabeNoOrcamento(sugerida.id, entendido.orcamentoPorPessoa)), { origem: bairroPorNome(entendido.onde) ?? origem, momento: momentoDe(entendido.dataHora ?? agora), grupo: tamanhoDoGrupo(entendido) }, new Set(vistos));
 
   let experiencias = validarEm(entendimento);
   // Sem "quando" e nada aberto agora: a próxima refeição de hoje, mesmo que o LLM tenha ignorado o contexto.
@@ -118,6 +120,9 @@ async function perguntarAoLlm(mensagem: string, env: Env): Promise<SaidaDoLlm> {
     throw erro instanceof FalhaDoLlm ? erro : new FalhaDoLlm("chamada ao LLM falhou", { cause: erro });
   }
 }
+
+const cabeNoOrcamento = (id: string, orcamento: number | null) =>
+  orcamento === null || (POR_ID.get(id)?.precoPorPessoa ?? 0) <= orcamento * FOLGA_DO_ORCAMENTO;
 
 /** Descarta IDs fora do catálogo, repetidos, já vistos e fechados no momento pedido. */
 function validarExperiencias(sugeridas: SaidaDoLlm["experiencias"], contexto: Contexto, vistos: Set<string>): Experiencia[] {

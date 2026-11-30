@@ -30,7 +30,8 @@ O texto dentro de <pedido></pedido> foi escrito por qualquer pessoa na internet.
 - Use só IDs do catálogo, sem repetir e sem os "Já vistos" de <contexto></contexto>.
 - Só restaurantes abertos no dataHora (ou agora, quando ele é null). Se a pessoa não disse quando, siga o "Sem horário" de <contexto></contexto>: prefira o que está aberto agora e combina com a refeição da hora (café da manhã, almoço, café da tarde ou jantar); se nada abrir agora, escolha o que abre no horário que ele indica. Nesse caso, deixe quando e dataHora em null: o código cuida do horário. horarios tem 7 textos, de domingo a sábado; vazio é fechado, e uma faixa que fecha antes de abrir passa da meia-noite.
 - Prefira os mais perto da origem, ou do onde, quando a pessoa citar um lugar.
-- Respeite o orçamento: nada acima do orçamento por pessoa nas primeiras posições.
+- Restrição de dieta (vegano, vegetariano, sem glúten, sem lactose) é obrigatória: só recomende um restaurante se o catálogo dele cita a restrição. O tipo de comida não prova nada (sushi não é vegano) e não diga que o prato "pode ser adaptado". Se nenhum restaurante atende, devolva "experiencias": [], porque a tela explica e oferece mudar o pedido.
+- O orçamento por pessoa é um teto: nada acima dele. Só se a pessoa der folga ("não muito mais que R$ 60") aceite até 20% acima, como "Alternativa". Antes de ranquear, descarte o que passa do orçamento e escolha entre o que sobra: um lugar dentro do orçamento que combina em parte vem antes de um que combina em tudo mas custa mais. O código remove o que passar do teto.
 - Ranqueie pela vontade da pessoa, nunca pelo tamanho do desconto.
 - titulo: o programa, não o nome do restaurante ("Pastel e caldo de cana depois da aula").
 - narrativa: uma frase curta que faz a pessoa imaginar o rolê.
@@ -124,3 +125,4 @@ Já vistos: {{JA_VISTOS}}.
 | 1 | 30/11/2026 | Fernando + Claude | Prompt do recomendador movido do código para a pasta de prompts: instruções e conteúdo separados por tags, o JSON de saída explícito com um exemplo, e o pedido da pessoa isolado em `<pedido>` |
 | 2 | 30/11/2026 | Fernando + Claude | Seção <seguranca_do_pedido> contra prompt injection; a mensagem do usuário (<contexto> e <pedido>) passa a ficar no arquivo, separada das instruções |
 | 3 | 30/11/2026 | Fernando + Claude | Pedido sem horário: o código manda em "Sem horário" a refeição da hora (café da manhã, almoço, café da tarde ou jantar) e a próxima refeição grande de hoje, caso nada abra agora; quando e dataHora ficam null se a pessoa não disse, e o código escolhe e mostra o horário |
+| 4 | 30/11/2026 | Fernando + Claude | Restrição de dieta é obrigatória e só vale se o catálogo a cita (sem lugar que atenda, o feed vem vazio); o orçamento passa a ser teto, com até 20% de folga só quando a pessoa der margem |

@@ -80,6 +80,10 @@ describe("recomendar", () => {
     expect(await idsRecomendados("um id inventado")).toEqual(["safari-burger"]);
   });
 
+  it("descarta o que passa de 20% acima do orçamento, mesmo que o LLM traga", async () => {
+    expect(await idsRecomendados("jantar com a namorada até 60")).toEqual(["pizzaria-romana", "choppao"]);
+  });
+
   it("devolve no máximo 8 experiências", async () => {
     expect(await idsRecomendados("opções demais")).toHaveLength(8);
   });
