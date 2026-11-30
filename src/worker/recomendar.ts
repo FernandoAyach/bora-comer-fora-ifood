@@ -62,6 +62,7 @@ Responda só com JSON no esquema pedido.
 - porQueCombina: uma frase curta ligando o lugar ao que a pessoa pediu.
 - compatibilidade: "Combina muito", "Combina bem" ou "Alternativa".
 - Não escreva preços, descontos nem distâncias nos textos: a tela mostra esses números.
+- Nos textos, cite só características que estão no catálogo daquele restaurante. Não invente música ao vivo, vista, pratos ou ambiente.
 
 Bairros de referência: ${BAIRROS.map((bairro) => bairro.nome).join(", ")}.
 

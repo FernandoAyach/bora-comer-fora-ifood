@@ -96,6 +96,7 @@ export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaPr
           {situacao.buscando ? "Buscando…" : "Bora!"}
         </button>
       </form>
+      <p className="aviso-pedido">Seu pedido é processado por uma IA de terceiros e não fica salvo. Evite escrever nomes.</p>
 
       {telaGrande ? <MomentosEmLinha aoEscolher={escolherMomento} /> : <Baralho aoEscolher={escolherMomento} />}
     </section>
