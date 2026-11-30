@@ -403,3 +403,185 @@ Vou trocar a situação "Proposta" por "Pós-MVP": as mitigações foram aprovad
 
 ---
 
+## 14:45
+
+**Usuário:**
+
+faz o commit e push
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 14:59
+
+**Usuário:**
+
+Gostaria de revisar cada mitigação de risco que elicitamos. Me entreviste
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:00
+
+**Usuário:**
+
+Eu considereria esses pontos, mas também porque como a experiência de sair fora é geralmente social, o compartilhamento se torna parte da jornada, que o aplicativo absorve
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:02
+
+**Usuário:**
+
+eu incluiria os 3
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:02
+
+**Usuário:**
+
+aceito no MVP, registra como pendência pós-MVP
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:03
+
+**Usuário:**
+
+instrução no prompt, só citar características do catálogo
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:04
+
+**Usuário:**
+
+junta os dois num risco só
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:05
+
+**Usuário:**
+
+sugere um texto curto
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:06
+
+**Usuário:**
+
+sim, vou usar, segue pro R7
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:07
+
+**Usuário:**
+
+cita como mitigação parcial
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:10
+
+**Usuário:**
+
+diz explicitamente que os números são brutos
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:11
+
+**Usuário:**
+
+(a) janela de tempo, vou rodar o login
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:11
+
+**Usuário:**
+
+mantém os 50% como estimativa declarada
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 15:12
+
+**Usuário:**
+
+5 dolares é o teto
+
+**Claude:**
+
+Antes de seguir, confiro se é verdade que, ao bater o teto, a tela pede para tentar de novo:
+
+---
+
+## 15:15
+
+**Usuário:**
+
+(b) acrescenta os dois avisos
+
+**Claude:**
+
+Primeiro vejo onde fica o texto da tela inicial:
+
+A regra de CSS não entrou, porque `.botao-principal {` aparece mais de uma vez no arquivo. Coloco a regra logo depois de `.nota` e termino o script do Forms:
+
+---
+
