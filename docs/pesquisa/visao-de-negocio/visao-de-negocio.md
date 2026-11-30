@@ -21,7 +21,7 @@
   > 👉 https://bora-comer-fora-ifood.ferayach.workers.dev/
   > Depois, se puder, responde 4 perguntinhas (1 min): link do Forms
 
-- **Janela do teste:** 30/11/2026, das 17:00 às 20:00 em Campo Grande (das 21:00 de 30/11 às 00:00 de 01/12 em UTC, no D1). Três horas, porque a entrega é no mesmo dia. Os resultados vêm só dessa janela, consultada direto no D1, sem os testes anteriores do autor e sem a demonstração ao vivo.
+- **Janela do teste:** 30/11/2026, das 17:30 às 20:00 em Campo Grande (das 21:30 de 30/11 às 00:00 de 01/12 em UTC, no D1). Duas horas e meia, porque a entrega é no mesmo dia. Os resultados vêm só dessa janela, consultada direto no D1, sem os testes anteriores do autor e sem a demonstração ao vivo.
 - **Apoio qualitativo:** um Forms anônimo de feedback e 2 ou 3 sessões moderadas, para checar se o app entende a vontade da pessoa.
 - **Limite:** não há integração com o iFood. O teste mede até a pessoa abrir a explicação de como usar o Comer Fora, não o uso do cupom.
 
@@ -134,3 +134,4 @@ Números do link publicado em 30/11/2026, somando tudo desde o lançamento. **S�
 | 17 | 30/11/2026 | Fernando + Claude | Canais de divulgação corrigidos: grupos de WhatsApp e stories do Instagram |
 | 18 | 30/11/2026 | Fernando + Claude | Revisão em entrevista: a experiência vira a primeira pergunta do GQM ("achou um lugar" e M3) e entra no critério de decisão junto com o convite; teste aberto em 30/11 |
 | 19 | 30/11/2026 | Fernando + Claude | Janela do teste: 30/11, das 17:00 às 20:00 em Campo Grande |
+| 20 | 30/11/2026 | Fernando + Claude | O teste começa às 17:30, e não às 17:00, para entrar com as correções do recomendador e do card no celular |
