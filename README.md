@@ -110,7 +110,7 @@ Resumo abaixo. O porquê de cada escolha está em [decisao-ferramentas.md](docs/
 
 ### Riscos e mitigações
 
-Os 13 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md](docs/riscos/riscos-boracomerfora.md). Os principais:
+Os 15 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md](docs/riscos/riscos-boracomerfora.md). Os principais:
 
 | Risco | Mitigação |
 |---|---|
