@@ -760,6 +760,13 @@ button {
 }
 
 /* Telas baixas (iPhone SE e afins): o card encolhe para o topo não ser cortado. */
+/* No celular a narrativa era cortada; o espaço fica para o "por que combina". */
+@media (max-width: 899px) {
+  .tela-narrativa {
+    display: none;
+  }
+}
+
 @media (max-width: 899px) and (max-height: 760px) {
   .tela-info {
     gap: 6px;
@@ -770,17 +777,12 @@ button {
     font-size: 1.625rem;
   }
 
-  .tela-narrativa,
   .tela-combina {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     font-size: 0.875rem;
-  }
-
-  .tela-narrativa {
-    -webkit-line-clamp: 1;
   }
 
   .beneficio-destaque {
