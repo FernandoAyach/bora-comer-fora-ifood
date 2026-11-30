@@ -155,3 +155,201 @@ Você já tinha limpado a análise do survey, a visão de produto e o relatório
 
 ---
 
+## 14:13
+
+**Usuário:**
+
+faz o commit e push
+
+**Claude:**
+
+O arquivo antigo `plano-teste-boracomerfora.md` aparece de novo, mesmo depois da renomeação. Vou ver o que é:
+
+O editor recriou o arquivo no caminho antigo às 14:10, porque ele estava aberto na IDE. Antes de decidir o que fazer, comparo com o arquivo novo:
+
+A cópia antiga não tem nada que o arquivo novo não tenha. É a versão de antes do diferencial e da mudança de nome. Vou removê-la, assim o commit registra a renomeação como renomeação:
+
+---
+
+## 14:17
+
+**Usuário:**
+
+Precisamos revisar as decisões. Para cada decisão, deve haver no máximo 1pg de documento. Tem o nome da decisão, a data e o autor. Depois qual o contexto da decisão, ai a decisão em si e o por quê. Por fim, as alternativas consideradas e os trade-offs.
+
+**Claude:**
+
+Leio as duas decisões que ainda não li na versão atual:
+
+Agora reescrevo as cinco decisões no formato pedido. As tabelas de histórico de versão continuam como estão, cada uma com uma linha nova no fim.
+
+Os corpos ficaram entre 340 e 430 palavras, sem contar o histórico: cerca de uma página cada. Agora confiro os links que apontavam para seções que deixaram de existir:
+
+---
+
+## 14:18
+
+**Usuário:**
+
+quero que revise comigo cada porque e cada decisão, me entreviste
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 14:19
+
+**Usuário:**
+
+se não eu tivesse tanto tempo pra elicitar as respostas, descartaria o survey, mas como tinha a faixa de 26 - 30, tinha tempo hábil, além do fato que me ajudaria muito na definição do problema, que é o mais importante
+
+**Claude:**
+
+Anotado. O custo era o tempo para coletar respostas. Como o prazo ia de 26 a 30/11, havia folga, e definir bem o problema valia mais do que começar a construir um dia antes.
+
+**Pergunta 2:** no documento, eu coloquei **entrevistas em profundidade** como alternativa considerada. Só que fui eu que acrescentei isso: não está em nenhuma conversa sua.
+
+Você chegou a pensar em outra forma de validar, como entrevistas, observar pessoas num restaurante ou olhar dados públicos? Ou a comparação real foi só entre o survey e seguir com as conversas com amigos?
+
+---
+
+## 14:19
+
+**Usuário:**
+
+só entre survey e seguir com as conversas
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 14:21
+
+**Usuário:**
+
+sabia, talvez poderia ter colocado em grupos do facebook também para diminuir o viés, confesso isso agora, mas por conveniencia fui nos grupos e nas redes sociais que eu já uso. Não uso facebook.
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 14:22
+
+**Usuário:**
+
+grupos no whatsapp e no meu stories do instagram
+
+**Claude:**
+
+Fechado. Atualizo a decisão 1 e corrijo os canais de divulgação em todos os documentos:
+
+---
+
+## 14:22
+
+**Usuário:**
+
+o post confirmou, o R1 já pesava. Não adianta eu propor algo que já existe e até faz melhor do que eu tava pensando
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 14:23
+
+**Usuário:**
+
+O convide por si só não ajuda tanto na descoberta, a não ser que o iFood divulgasse. O kit era a porta de entrada para usuários que fariam o compartilhamento
+
+**Claude:**
+
+Isso liga a decisão 2 à tese do teste. Sozinho, o convite não tem como começar: alguém precisa receber o link primeiro, e esse é o papel das "sementes" na projeção. No Kit + QR, quem recebia era o cliente no salão. No BoraComerFora, passou a depender do iFood divulgar o link. Registro isso na decisão:
+
+---
+
+## 14:26
+
+**Usuário:**
+
+o BoraComerFora não aposta na ideia de você conhecer o ComerFora, ele aposta na experiência de querer sair para comer, que por sua vez é apoiada pelo desconto do ComerFora. isso permite que os usuários conheçam a funcionalidade e possam começar a utilizá-la, além do fato de compartilhar com os amigos, dado que geralmente sair pra comer envolve um contexto social, ainda mais em ofertas de pague 1 e leve 2
+
+**Claude:**
+
+Isso muda o centro do "Por quê": a pessoa não precisa conhecer o Comer Fora para usar o BoraComerFora. Ela chega querendo sair para comer e descobre o Comer Fora no caminho. O convite vem naturalmente, porque sair para comer costuma ser social, ainda mais com ofertas de 2 por 1.
+
+**Pergunta 2:** a primeira versão tinha o **selo por indicação**, ideia sua: quem leva um amigo ganha um selo na cartela do restaurante. Ele saiu na versão 4 da visão de produto. Eu registrei como motivo "exigia check-in e regras antifraude; saiu para simplificar", mas isso é interpretação minha.
+
+Por que você tirou o selo?
+
+---
+
+## 14:27
+
+**Usuário:**
+
+Foquei no MVP mesmo da experiencia e ficaria muito mockado se fizesse, como você falou. Fica como pendencia da aplicação
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 14:29
+
+**Usuário:**
+
+Acredito que sim. Falar o que quer traz uma experiência mais personalizada por parte do usuário. O convite é um complemento né, não pesa tanto, mas ajuda a ter mais pessoas conhecendo o Comer Fora
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 14:31
+
+**Usuário:**
+
+(b), põe a experiência no critério de decisão
+
+**Claude:**
+
+Antes de propor o critério, vejo quais eventos o app já registra. Assim sei o que dá para medir sem mexer no código:
+
+---
+
+## 14:32
+
+**Usuário:**
+
+vai rodar hoje, antes da apresentação
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
+## 14:35
+
+**Usuário:**
+
+Construção: fui direto no Claude Code, pois pago a assinatura e é muito bom para codificação
+Hospedagem: fui direto na Cloudflare, pois já tinha usado e ja possibilitaria: rate limiting, disponibilização de graça, acompanhamento de métricas, CI/CD junto ao github, banco de dados. Dessa forma, precisaria só me preocupar com o frontend no protótipo.
+LLM: fui direto no openrouter para deixar flexivel a troca do modelo.
+
+**Claude:**
+
+_(sem texto)_
+
+---
+
