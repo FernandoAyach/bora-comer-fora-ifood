@@ -1,44 +1,38 @@
 # Decisão: construir o BoraComerFora
 
-## Solução
+**Data:** 28/11/2026 · **Autor:** Fernando Ayach
 
-**BoraComerFora** é uma página compartilhável, fora do app, que:
+## Contexto
 
-1. Parte da intenção da pessoa: orçamento ("quero gastar até R$ 40"), ocasião ("jantar romântico"), companhia ("sair com meus amigos"), novidade ou promoção do dia.
-2. Mostra restaurantes próximos com fotos, preços e benefícios, e a **economia em reais**.
-3. Leva ao fluxo do iFood para aproveitar a oferta.
+O Kit + QR foi [descartado](decisao-solucao.md): o iFood já entrega o kit a todo restaurante. O problema continuava sendo a Descoberta (14% conhecem o Comer Fora), e o survey mostrou que, na pergunta aberta, 21 pessoas lembraram do CG em Dobro e só 1 do iFood. O Comer Fora fica escondido em "Ver mais" no app.
 
-**Indicação com selo:** quem escolhe um restaurante manda para um amigo e ganha um selo na cartela daquele restaurante quando o amigo faz check-in. O amigo vai junto: "Sobre o amigo, a ideia é ir junto."
+## Decisão
+
+Construir o **BoraComerFora**, uma página aberta e compartilhável, fora do app, que:
+
+1. parte da vontade da pessoa (ocasião, orçamento, companhia), por texto ou voz;
+2. recomenda **experiências** em restaurantes próximos, com o porquê de cada uma combinar e a economia em reais do Comer Fora;
+3. vira um convite que os amigos abrem no WhatsApp, sem instalar nada.
+
+**Revisto depois:** o selo por indicação, previsto na primeira versão, saiu na [visão de produto](../descoberta/visao-produto-boracomerfora.md) v4. A saída para o app do iFood virou uma tela que explica como usar o Comer Fora, porque as ofertas são simuladas.
 
 ## Por quê
 
-- **Ataca a H1 (descoberta) fora do app.** O Comer Fora vira algo que as pessoas recomendam umas às outras, "em vez de uma funcionalidade que precisam lembrar de procurar".
-- **Incentivo ao dono e canibalização** (observação do coordenador): o selo sai da cartela do próprio restaurante e só existe quando chega um cliente novo. Isso dá ao dono um incentivo concreto (R1 da decisão anterior) e evita gastar oferta com quem já é cliente (R8).
+- **Não depende de a pessoa conhecer o Comer Fora.** A aposta é na vontade de sair para comer; o desconto do Comer Fora apoia essa experiência. É assim que a pessoa conhece o benefício e começa a usá-lo.
+- **O compartilhamento é natural:** sair para comer costuma envolver amigos, ainda mais com ofertas de 2 por 1. Isso leva a descoberta para onde o jovem decide o rolê: o grupo de amigos. O Comer Fora vira algo que as pessoas recomendam umas às outras, "em vez de uma funcionalidade que precisam lembrar de procurar".
+- **Foca na experiência, não no desconto.** O app do iFood e os clubes partem da oferta; aqui o ranking segue a vontade da pessoa.
+- **Funciona sem integração e sem pedir nada ao restaurante**, com um catálogo curado e ofertas simuladas.
 
-## Origem
+A ideia da página compartilhável veio de uma proposta do ChatGPT; o convite com os amigos é do autor.
 
-- A página compartilhável por intenção é uma proposta do GPT, colada no chat às 13:41 ("Produto 1 — BoraComerFora: seu próximo rolê", inspirada no Brasília em Dobro).
-- Os selos por indicação surgiram às 13:43: "eu posso, assim que escolher um restaurante, mandar para um amigo e, para cada amigo que fizer checkin, eu ganho selo, algo assim".
+## Alternativas consideradas e trade-offs
 
-## Dados
-
-São simulados, com base no briefing: "Sem dados fornecidos. Use dados públicos ou de exemplo criados por você. Os números deste briefing são fictícios." Sem integração, o check-in do amigo também é simulado na demo.
-
-## Riscos e pontos abertos
-
-- **Diferencial:** o app já filtra por ocasião ("romântico", "ao ar livre", "pra brindar", segundo o post de 26/11). O diferencial é o **compartilhamento fora do app**, não a busca por intenção.
-- **Curadoria:** para a demo, uma lista manual de restaurantes resolve. Para escalar, depende do iFood.
-- **Fraude** (sugestão do coordenador): limitar os selos por indicação por mês, por exemplo 3. O check-in exige presença física, e a palavra do dia ajuda.
-- **Regra aprovada** (sugerida pelo coordenador, aprovada com "ok" às 13:46): só conta o amigo que faz a **primeira visita** àquele restaurante. Sem isso, dois amigos se revezam e ganham selos para sempre.
-
-## Alternativa descartada
-
-- **Kit + QR:** o iFood já entrega o kit com display e QR a todo restaurante. Detalhes em [decisao-solucao.md](decisao-solucao.md).
-
-## Recomendações ao iFood (fora do MVP)
-
-- **Destaque do Comer Fora no app:** "Parte da solução seria deixar o Comer Fora com mais destaque no app." É decisão do iFood.
-- **Diagnóstico de adesão dos restaurantes:** entender por que os restaurantes não aderem ao programa. Serve de base para soluções futuras.
+| Alternativa | A favor | Contra |
+|---|---|---|
+| **BoraComerFora** (escolhida) | Alcança quem não abre o Comer Fora; o convite multiplica a divulgação; fácil de testar com um link | O app já filtra por ocasião: o diferencial principal é falar o que quer, em linguagem natural, o que dá uma experiência mais personalizada. O convite é complemento, que ajuda mais pessoas a conhecer o Comer Fora. Compartilhar é hipótese; curadoria manual não escala sem o iFood |
+| Kit + QR | Simples | O iFood já entrega o kit |
+| Selo por indicação na cartela | Incentivo ao dono e a quem indica | Sem integração, o check-in e a cartela ficariam simulados demais. Saiu na v4 para o MVP focar na experiência; fica como pendência da aplicação |
+| Destaque do Comer Fora no app | Maior alcance | É decisão do iFood; fica como recomendação |
 
 ---
 
@@ -51,3 +45,5 @@ São simulados, com base no briefing: "Sem dados fornecidos. Use dados públicos
 | 3 | 28/11/2026 | Fernando + Claude | Nota de revisões posteriores: selo por indicação fora (visão v4) e Comer Fora sem saída para o iFood (spec v7) |
 | 4 | 30/11/2026 | Fernando + Claude | Sem rótulos de confiança e sem menções ao autor no texto |
 | 5 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |
+| 6 | 30/11/2026 | Fernando + Claude | Reescrita no formato de decisão: nome, data e autor; contexto; decisão; por quê; alternativas e trade-offs. Máximo de 1 página |
+| 7 | 30/11/2026 | Fernando + Claude | Revisão em entrevista: a aposta é na experiência, não em conhecer o Comer Fora; o compartilhamento vem do contexto social; o selo saiu por ficar simulado demais e fica como pendência; diferencial frente ao filtro por ocasião do app |

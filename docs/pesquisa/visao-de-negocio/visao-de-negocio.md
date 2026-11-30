@@ -11,7 +11,7 @@
 ## 1. Como o teste foi feito
 
 - **Produto:** o BoraComerFora publicado num link aberto, sem login, com 24 restaurantes reais de Campo Grande e ofertas simuladas.
-- **Público:** jovens de 18 a 24 anos de Campo Grande, recrutados nos mesmos grupos de WhatsApp e Facebook do survey.
+- **Público:** jovens de 18 a 24 anos de Campo Grande, recrutados nos mesmos canais do survey: grupos de WhatsApp e stories do Instagram.
 - **Medição:** o próprio app registra eventos anônimos por sessão (feed exibido, convite compartilhado, convite aberto, explicação do Comer Fora aberta) e calcula as métricas em `/metricas`. Nenhum dado pessoal e nenhum texto do pedido são salvos.
 - **Apoio qualitativo:** um Forms anônimo de feedback e 2 ou 3 sessões moderadas, para checar se o app entende a vontade da pessoa.
 - **Limite:** não há integração com o iFood. O teste mede até a pessoa abrir a explicação de como usar o Comer Fora, não o uso do cupom.
@@ -22,28 +22,30 @@
 
 | Pergunta (Question) | Métrica (Metric) | Por que essa métrica | Meta | Piso |
 |---|---|---|---|---|
-| **Q1.** As pessoas mandam o link para os amigos? | **M1. Compartilhamento:** sessões que compartilharam ÷ sessões que viram o feed | Compartilhar é a hipótese central. Sem isso, o produto vira só mais uma busca | ≥ 15% | < 4% |
-| **Q2.** O link traz amigos até o Comer Fora? | **M2. Conversão do link:** convidados que abriram a explicação do Comer Fora ÷ convidados que abriram o convite | Mede o efeito da indicação, separado de quem já estava no app. Aberturas do próprio criador ficam de fora | ≥ 15% | < 5% |
+| **Q1.** A recomendação entrega a experiência que a pessoa queria? | **E. Achou um lugar:** respostas "sim" a "Conseguiu achar um lugar que combinasse com o que você queria?" no Forms | É o diferencial do produto: a experiência personalizada a partir do que a pessoa disse | ≥ 60% | < 30% |
+| | **M3. Aberturas do Comer Fora:** sessões que abriram a explicação do Comer Fora ÷ sessões que viram o feed | Abrir a explicação a partir de um card ("Garantir esse desconto") é o sinal de "achei um lugar e quero ir" | ≥ 20% | < 5% |
+| **Q2.** As pessoas mandam o link para os amigos? | **M1. Compartilhamento:** sessões que compartilharam ÷ sessões que viram o feed | Mede o alcance: o convite é o que leva o Comer Fora a quem não o procuraria | ≥ 15% | < 4% |
+| **Q3.** O link traz amigos até o Comer Fora? | **M2. Conversão do link:** convidados que abriram a explicação do Comer Fora ÷ convidados que abriram o convite | Mede o efeito da indicação, separado de quem já estava no app. Aberturas do próprio criador ficam de fora | ≥ 15% | < 5% |
 | | **K. Amigos por convite:** convidados que abriram ÷ sessões que compartilharam | Diz o alcance de cada convite e alimenta a projeção | ≥ 2 | < 1 |
-| **Q3.** O produto desperta interesse pelo Comer Fora? | **M3. Aberturas do Comer Fora:** aberturas da explicação, do feed e do convite | Mostra se a pessoa quer saber como usar o benefício, e não só ver restaurantes | ≥ 20% das sessões com feed | < 5% |
 
-As metas vêm de benchmarks públicos de programas de indicação e de cliques em links de WhatsApp (Extole, Kissmetrics, GrowSurf, Chatarmin e Meta), cujo topo fica perto de 20%.
+As metas do convite vêm de benchmarks públicos de programas de indicação e de cliques em links de WhatsApp (Extole, Kissmetrics, GrowSurf, Chatarmin e Meta), cujo topo fica perto de 20%. O corte do Forms não tem benchmark e é uma escolha do autor.
 
 **Critério de decisão**, definido antes do teste:
 
 | Resultado | Critério | Decisão |
 |---|---|---|
-| Escalar | M1 ≥ 15% **e** M2 ≥ 15% | Levar para outra cidade |
-| Iterar | Métricas entre o piso e a meta | Ajustar a tela ou a mensagem e testar de novo |
-| Matar | M1 < 4% **ou** M2 < 5% | O compartilhamento não é o caminho |
+| Escalar | Experiência **e** convite na meta: M3 ≥ 20%, "achou um lugar" ≥ 60%, M1 ≥ 15% **e** M2 ≥ 15% | Levar para outra cidade |
+| Iterar | Qualquer métrica entre o piso e a meta | Ajustar a tela, a recomendação ou a mensagem e testar de novo |
+| Matar | Qualquer métrica abaixo do piso: M3 < 5%, "achou um lugar" < 30%, M1 < 4% **ou** M2 < 5% | A experiência ou o compartilhamento não funcionam |
 | Inconclusivo | Menos de 30 sessões com feed | Ampliar a divulgação antes de decidir |
 
 ## 3. Resultados
 
-Números do link publicado em 30/11/2026, somando tudo desde o lançamento. **São só testes internos**, então servem para provar que a medição funciona, não para decidir.
+Números do link publicado em 30/11/2026, somando tudo desde o lançamento. **São só testes internos**, então servem para provar que a medição funciona, não para decidir. O teste aberto roda em 30/11, antes da apresentação, e esta seção será atualizada com os números dele.
 
 | Métrica | Resultado | Meta | Leitura |
 |---|---|---|---|
+| E. Achou um lugar | *pendente* (Forms) | ≥ 60% | — |
 | M1. Compartilhamento | **29%** (2 de 7 sessões) | ≥ 15% | Acima da meta |
 | M2. Conversão do link | **33%** (1 de 3 convidados) | ≥ 15% | Acima da meta |
 | K. Amigos por convite | **1,5** | ≥ 2 | Entre o piso e a meta |
@@ -86,7 +88,7 @@ Números do link publicado em 30/11/2026, somando tudo desde o lançamento. **S�
 | **Brasil (teórico):** novos usuários ativos | 7 mil | **52 mil** | 289 mil |
 | **Brasil até 2028 (2 anos) ÷ meta de +2,5 mi** | 0,6% | **4%** | 23% |
 
-**Tese (aprovada na [decisão do teste](../../decisoes/decisao-teste-boracomerfora.md#tese-adotada)):** o BoraComerFora pode responder por cerca de **10% do crescimento** pedido pelo briefing. A conta: se 20% dos jovens que usam o iFood e não conhecem o Comer Fora receberem o link por ano (1,46 mi), com M1 e M2 perto de 17% e K = 2, cerca de 420 mil pessoas abrem a explicação por ano; com 30% de ativação, são 126 mil usuários ativos por ano, ou 252 mil até 2028. Os 20% de sementes e os 30% de ativação são **premissas**, não dados; as taxas de 17% ficam dentro do topo dos benchmarks. A alavanca que mais move o resultado é a divulgação do link, não as taxas: o convite amplifica a divulgação, mas não se espalha sozinho (fator viral abaixo de 1 em todos os cenários).
+**Tese (aprovada na [decisão do teste](../../decisoes/decisao-teste-boracomerfora.md#decisão)):** o BoraComerFora pode responder por cerca de **10% do crescimento** pedido pelo briefing. A conta: se 20% dos jovens que usam o iFood e não conhecem o Comer Fora receberem o link por ano (1,46 mi), com M1 e M2 perto de 17% e K = 2, cerca de 420 mil pessoas abrem a explicação por ano; com 30% de ativação, são 126 mil usuários ativos por ano, ou 252 mil até 2028. Os 20% de sementes e os 30% de ativação são **premissas**, não dados; as taxas de 17% ficam dentro do topo dos benchmarks. A alavanca que mais move o resultado é a divulgação do link, não as taxas: o convite amplifica a divulgação, mas não se espalha sozinho (fator viral abaixo de 1 em todos os cenários).
 
 ### Limitações assumidas
 
@@ -119,3 +121,5 @@ Números do link publicado em 30/11/2026, somando tudo desde o lançamento. **S�
 | 14 | 30/11/2026 | Fernando + Claude | Reescrito como documento de negócio: como o teste foi feito, experimento em GQM, resultados preliminares dos testes internos, valor para cliente, restaurante e iFood, e projeção de usuários ativos com limitações assumidas. Detalhes operacionais (recrutamento, roteiro, consulta SQL, benchmarks e cálculo reverso) removidos; ficam nas versões anteriores no git |
 | 15 | 30/11/2026 | Fernando + Claude | Título "visão de negócio"; diferencial da experiência, não do desconto; a conta e as premissas da tese explícitas. Pasta e arquivo renomeados para visao-de-negocio |
 | 16 | 30/11/2026 | Fernando + Claude | Sem metadados no topo (data, status, base); o histórico de versão cobre isso |
+| 17 | 30/11/2026 | Fernando + Claude | Canais de divulgação corrigidos: grupos de WhatsApp e stories do Instagram |
+| 18 | 30/11/2026 | Fernando + Claude | Revisão em entrevista: a experiência vira a primeira pergunta do GQM ("achou um lugar" e M3) e entra no critério de decisão junto com o convite; teste aberto em 30/11 |
