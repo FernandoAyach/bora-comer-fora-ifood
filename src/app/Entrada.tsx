@@ -1,8 +1,6 @@
 import { useLayoutEffect, useRef, type FormEvent } from "react";
 import { TAMANHO_MAXIMO_PEDIDO } from "../shared/contrato";
-import { Baralho } from "./Baralho";
-import { MomentosEmLinha } from "./MomentosEmLinha";
-import { useTelaGrande } from "./useTelaGrande";
+import { MOMENTOS } from "./momentos";
 import { useVoz } from "./useVoz";
 
 interface EntradaProps {
@@ -15,22 +13,22 @@ interface EntradaProps {
 const limitar = (texto: string) => texto.slice(0, TAMANHO_MAXIMO_PEDIDO);
 const AVISAR_QUANDO_FALTAREM = 40;
 
+// No teste com usuário, um exemplo dentro do campo foi lido como sugestão pronta: por isso o campo
+// diz o que fazer e o exemplo fica fora dele. Os momentos ficam todos à vista, sem gesto escondido.
 export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaProps) {
   const formulario = useRef<HTMLFormElement>(null);
   const campo = useRef<HTMLTextAreaElement>(null);
   const faltam = TAMANHO_MAXIMO_PEDIDO - pedido.length;
-  const telaGrande = useTelaGrande();
   const voz = useVoz({
     aoTranscrever: (texto) => aoMudarPedido(limitar(texto)),
     aoTerminar: (texto) => aoBuscar(limitar(texto)),
   });
 
-  // O campo cresce com o texto, inclusive o que chega pelo microfone.
+  // O campo cresce com o texto, inclusive o que chega pelo microfone ou por um momento.
   useLayoutEffect(() => {
     const elemento = campo.current!;
     elemento.style.height = "auto";
     elemento.style.height = `${elemento.scrollHeight}px`;
-    elemento.toggleAttribute("data-varias-linhas", elemento.scrollHeight > parseFloat(getComputedStyle(elemento).lineHeight) * 1.5);
   }, [pedido]);
 
   function enviar(evento: FormEvent) {
@@ -50,17 +48,20 @@ export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaPr
 
       <form ref={formulario} className="pedido" onSubmit={enviar} aria-busy={situacao.buscando}>
         <label className="rotulo" htmlFor="pedido">
-          Sua vontade
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" />
+          </svg>
+          Escreva com suas palavras
         </label>
         <textarea
           ref={campo}
           id="pedido"
           name="pedido"
           className="campo"
-          rows={1}
+          rows={2}
           maxLength={TAMANHO_MAXIMO_PEDIDO}
           autoComplete="off"
-          placeholder="Ex.: massa e vinho com minha namorada…"
+          placeholder="Toque aqui e escreva…"
           value={pedido}
           onChange={(evento) => aoMudarPedido(evento.target.value)}
         />
@@ -77,28 +78,43 @@ export function Entrada({ pedido, aoMudarPedido, aoBuscar, situacao }: EntradaPr
             </>
           )}
         </div>
-        {voz.suportado && (
-          <button
-            type="button"
-            className="microfone"
-            aria-pressed={voz.ouvindo}
-            aria-label={voz.ouvindo ? "Parar de ouvir" : "Falar a vontade"}
-            disabled={situacao.buscando}
-            onClick={voz.alternar}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="9" y="3" width="6" height="11" rx="3" />
-              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" />
-            </svg>
+        <div className="pedido-acoes">
+          {voz.suportado && (
+            <button
+              type="button"
+              className="microfone"
+              aria-pressed={voz.ouvindo}
+              aria-label={voz.ouvindo ? "Parar de ouvir" : "Falar a vontade"}
+              disabled={situacao.buscando}
+              onClick={voz.alternar}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="3" width="6" height="11" rx="3" />
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" />
+              </svg>
+            </button>
+          )}
+          <button className="botao-principal" type="submit" disabled={!pedido.trim() || situacao.buscando}>
+            {situacao.buscando ? "Buscando…" : "Bora!"}
           </button>
-        )}
-        <button className="botao-principal" type="submit" disabled={!pedido.trim() || situacao.buscando}>
-          {situacao.buscando ? "Buscando…" : "Bora!"}
-        </button>
+        </div>
       </form>
+      <p className="exemplo">
+        <span>exemplo</span> “massa e vinho com minha namorada, até R$ 120 por pessoa”
+      </p>
       <p className="aviso-pedido">Seu pedido é processado por uma IA de terceiros e não fica salvo. Evite escrever nomes.</p>
 
-      {telaGrande ? <MomentosEmLinha aoEscolher={escolherMomento} /> : <Baralho aoEscolher={escolherMomento} />}
+      <h2 className="momentos-titulo">Ou escolha um momento</h2>
+      <ul className="momentos">
+        {MOMENTOS.map((momento) => (
+          <li key={momento.rotulo}>
+            <button type="button" className="momento" onClick={() => escolherMomento(momento.pedido)}>
+              <img src={momento.foto} alt="" width={480} height={600} />
+              <span>{momento.rotulo}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

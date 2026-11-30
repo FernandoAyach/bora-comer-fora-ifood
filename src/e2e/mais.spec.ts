@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("mostrar mais acrescenta opções novas sem repetir e avisa quando acabam", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel(/sua vontade/i).fill("opções demais");
+  await page.getByLabel(/escreva com suas palavras/i).fill("opções demais");
   await page.getByRole("button", { name: "Bora!" }).click();
 
   const telas = page.getByRole("article");

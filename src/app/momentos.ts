@@ -31,8 +31,3 @@ export const MOMENTOS: readonly Momento[] = [
     foto: caipirinha,
   },
 ];
-
-export function momentoNa(posicao: number): Momento {
-  const total = MOMENTOS.length;
-  return MOMENTOS[((posicao % total) + total) % total]!;
-}

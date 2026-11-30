@@ -5,7 +5,7 @@ const PEDIDO_DA_UNIVERSITARIA = "lugar barato pra comer com a galera, uns 40 rea
 test("o pedido da Universitária leva ao Resumo do pedido e ao feed", async ({ page }) => {
   await page.goto("/");
 
-  await page.getByLabel(/sua vontade/i).fill(PEDIDO_DA_UNIVERSITARIA);
+  await page.getByLabel(/escreva com suas palavras/i).fill(PEDIDO_DA_UNIVERSITARIA);
   await page.getByRole("button", { name: "Bora!" }).click();
 
   const primeira = page.getByRole("article").first();
@@ -22,7 +22,7 @@ test("o pedido da Universitária leva ao Resumo do pedido e ao feed", async ({ p
   await expect(gaveta).toContainText("sem preferência");
 
   await gaveta.getByRole("button", { name: "Mudar o pedido" }).click();
-  await expect(page.getByLabel(/sua vontade/i)).toHaveValue(PEDIDO_DA_UNIVERSITARIA);
+  await expect(page.getByLabel(/escreva com suas palavras/i)).toHaveValue(PEDIDO_DA_UNIVERSITARIA);
 });
 
 test.describe("no computador", () => {
@@ -43,10 +43,10 @@ test.describe("no computador", () => {
 test("com o LLM falhando, a entrada oferece tentar de novo e guarda o pedido", async ({ page }) => {
   await page.goto("/");
 
-  await page.getByLabel(/sua vontade/i).fill("isto vai dar falha");
+  await page.getByLabel(/escreva com suas palavras/i).fill("isto vai dar falha");
   await page.getByRole("button", { name: "Bora!" }).click();
 
   await expect(page.getByText("Não consegui entender agora.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Tentar de novo" })).toBeVisible();
-  await expect(page.getByLabel(/sua vontade/i)).toHaveValue("isto vai dar falha");
+  await expect(page.getByLabel(/escreva com suas palavras/i)).toHaveValue("isto vai dar falha");
 });

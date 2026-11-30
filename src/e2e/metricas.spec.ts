@@ -10,7 +10,7 @@ test("busca, compartilhamento, convidado abrindo e Comer Fora aparecem nas métr
   const antes = await metricas(request);
 
   await page.goto("/");
-  await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera");
+  await page.getByLabel(/escreva com suas palavras/i).fill("lugar barato pra comer com a galera");
   await page.getByRole("button", { name: "Bora!" }).click();
   await page.getByRole("article").first().getByRole("button", { name: "Compartilhar benefício com alguém" }).click();
   await page.getByRole("button", { name: "Ver o separado" }).click();

@@ -97,39 +97,41 @@ button {
   text-wrap: balance;
 }
 
+/* Borda forte e rótulo com lápis: no teste, o campo antigo não parecia um lugar para escrever. */
 .pedido {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
   gap: var(--espaco-3);
   padding: var(--espaco-4);
-  border: 1.5px solid var(--cor-borda);
+  border: 2px solid var(--cor-texto);
   border-radius: var(--raio-campo);
-  background: var(--cor-superficie);
-}
-
-.pedido:focus-within {
-  border-color: var(--cor-texto);
   background: var(--cor-fundo);
 }
 
-.rotulo,
-.campo {
-  grid-column: 1 / -1;
+.pedido:focus-within {
+  box-shadow: 0 0 0 4px #ffb20066;
 }
 
 .rotulo {
-  color: var(--cor-texto-suave);
-  font-size: 0.875rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-weight: 700;
+}
+
+.rotulo svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
 .campo {
   width: 100%;
-  min-height: 2.8em; /* duas linhas no celular; cresce com o texto */
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding: var(--espaco-3);
+  border: 1.5px dashed var(--cor-borda);
+  border-radius: 12px;
+  background: var(--cor-superficie);
   font-size: max(16px, 1.0625rem); /* abaixo de 16px o iOS dá zoom no foco */
   line-height: 1.4;
   resize: none;
@@ -137,6 +139,9 @@ button {
 
 .campo:focus-visible {
   outline: none;
+  border-style: solid;
+  border-color: var(--cor-texto);
+  background: var(--cor-fundo);
 }
 
 .campo::placeholder {
@@ -147,6 +152,37 @@ button {
   margin: 0;
   color: var(--cor-nota);
   font-size: 0.875rem;
+}
+
+.nota:empty {
+  display: none;
+}
+
+.pedido-acoes {
+  display: flex;
+  gap: var(--espaco-3);
+}
+
+.pedido-acoes .botao-principal {
+  flex: 1;
+}
+
+.exemplo {
+  margin: calc(-1 * var(--espaco-2)) 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.exemplo span {
+  margin-right: var(--espaco-1);
+  padding: 2px 8px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-superficie);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .aviso-pedido {
@@ -165,11 +201,6 @@ button {
   font-weight: 700;
 }
 
-/* No celular, o Bora! ocupa a última linha do campo, abaixo da nota e do microfone. */
-.pedido .botao-principal {
-  grid-column: 1 / -1;
-}
-
 .botao-principal:disabled {
   opacity: 0.35;
   cursor: not-allowed;
@@ -178,6 +209,7 @@ button {
 .microfone {
   display: grid;
   place-items: center;
+  flex: none;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -214,87 +246,56 @@ button {
   }
 }
 
-
-.baralho-topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--espaco-3);
-  margin: var(--espaco-2) 0 var(--espaco-4);
-}
-
-.baralho-titulo {
-  margin: 0;
+.momentos-titulo {
+  margin: var(--espaco-4) 0 0;
   font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
 }
 
-.baralho-contador {
-  color: var(--cor-texto-suave);
-  font-variant-numeric: tabular-nums;
+/* Todos os momentos à vista: no teste, ninguém percebeu que o baralho arrastava para o lado. */
+.momentos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-3);
+  margin: 0 0 var(--espaco-8);
+  padding: 0;
+  list-style: none;
 }
 
-.baralho-mesa {
+.momento {
   position: relative;
-  height: clamp(300px, 50dvh, 460px);
-  margin-bottom: var(--espaco-8);
-}
-
-.carta {
-  position: absolute;
-  inset: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--espaco-2);
+  align-items: flex-end;
   width: 100%;
-  padding: var(--espaco-5);
+  aspect-ratio: 4 / 5;
+  padding: var(--espaco-3);
   border: 0;
-  border-radius: var(--raio-carta);
+  border-radius: 20px;
   overflow: hidden;
-  background: var(--cor-superficie);
   color: var(--cor-texto-na-foto);
   text-align: left;
-  box-shadow: 0 16px 32px #0b0b0c2e;
-  user-select: none;
 }
 
-.carta-topo {
-  touch-action: pan-y;
-}
-
-.carta img {
+.momento img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  pointer-events: none;
 }
 
-.carta::after {
+.momento::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 35%, #000d);
+  background: linear-gradient(transparent 45%, #000c);
 }
 
-.carta > :not(img) {
+.momento span {
   position: relative;
   z-index: 1;
-}
-
-.carta-rotulo {
-  font-size: 2.5rem;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-
-.carta-pedido {
-  font-size: 0.9375rem;
-  line-height: 1.35;
-  opacity: 0.9;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .botao-texto {
@@ -1049,129 +1050,15 @@ button {
     padding-inline: clamp(24px, 5vw, 64px);
   }
 
-  .entrada {
-    justify-items: center;
-    gap: var(--espaco-6);
-    padding-top: clamp(32px, 8vh, 112px);
-    text-align: center;
-  }
-
   .titulo {
+    margin-bottom: var(--espaco-6);
     font-size: clamp(3.5rem, 8vw, 7.5rem);
     line-height: 0.9;
     letter-spacing: -0.05em;
   }
 
-  .pedido {
-    grid-template-columns: 1fr auto auto;
-    width: min(760px, 100%);
-    padding: var(--espaco-2) var(--espaco-2) var(--espaco-2) var(--espaco-6);
-    border-radius: var(--raio-pilula);
-    text-align: left;
-  }
-
-  .pedido:has(.nota:not(:empty)) {
-    border-radius: var(--raio-campo);
-  }
-
-  .pedido .rotulo {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .pedido .campo {
-    grid-column: 1;
-    grid-row: 1;
-    min-height: 0;
-    font-size: 1.125rem;
-  }
-
-  .pedido:has(.campo[data-varias-linhas]) {
-    border-radius: var(--raio-campo);
-  }
-
-  .pedido .nota {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .pedido .nota:empty {
-    display: none;
-  }
-
-  .pedido .microfone {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .pedido .botao-principal {
-    grid-column: 3;
-    grid-row: 1;
-    background: var(--cor-acao);
-    color: var(--cor-texto-na-acao);
-  }
-
-  .momentos-linha {
-    width: 100%;
-    margin-top: var(--espaco-6);
-  }
-
-  .momentos-titulo {
-    margin: 0 0 var(--espaco-5);
-    color: var(--cor-texto-suave);
-    font-size: 1rem;
-    font-weight: 600;
-  }
-
-  .momentos-linha ul {
-    display: grid;
+  .momentos {
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--espaco-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .momento {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    padding: 0;
-    border: 0;
-    border-radius: var(--raio-carta);
-    overflow: hidden;
-    color: var(--cor-texto-na-foto);
-    text-align: left;
-    transition: transform 0.2s;
-  }
-
-  .momento:hover {
-    transform: translateY(-6px);
-  }
-
-  .momento img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .momento::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent 50%, #000c);
-  }
-
-  .momento-rotulo {
-    position: absolute;
-    inset: auto var(--espaco-4) var(--espaco-4);
-    z-index: 1;
-    font-size: 1.375rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
   }
 
   .entendi-botao {
@@ -1261,10 +1148,5 @@ button {
   }
 }
 
-@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
-  .momento {
-    transition: none;
-  }
-}
 
 

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("separar 3 lugares, criar o convite e abrir o link sem login", async ({ page, browser }) => {
   await page.goto("/");
-  await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera, uns 40 reais cada");
+  await page.getByLabel(/escreva com suas palavras/i).fill("lugar barato pra comer com a galera, uns 40 reais cada");
   await page.getByRole("button", { name: "Bora!" }).click();
 
   const telas = page.getByRole("article");
@@ -47,7 +47,7 @@ test("um convite inexistente mostra a tela de não encontrado", async ({ page })
 
 test("Comer Fora abre a explicação com o aviso de dados fictícios", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel(/sua vontade/i).fill("lugar barato pra comer com a galera");
+  await page.getByLabel(/escreva com suas palavras/i).fill("lugar barato pra comer com a galera");
   await page.getByRole("button", { name: "Bora!" }).click();
 
   await page.getByRole("article").first().getByRole("button", { name: "Garantir no iFood" }).click();
