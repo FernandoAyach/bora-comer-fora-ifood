@@ -1,34 +1,19 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-// O compartilhar mora dentro do "Como usar": abre o desconto da tela, separa e fecha.
-async function separar(page: Page, tela: Locator) {
+// O compartilhar mora dentro do "Como usar" e leva um lugar só.
+async function compartilhar(page: Page, tela: Locator) {
   await tela.getByRole("button", { name: /usar no restaurante/i }).click();
-  const comoUsar = page.getByRole("dialog", { name: "Como usar o Comer Fora" });
-  await comoUsar.getByRole("button", { name: "Compartilhar com alguém" }).click();
-  await comoUsar.getByRole("button", { name: "Fechar" }).click();
+  await page.getByRole("dialog", { name: "Como usar o Comer Fora" }).getByRole("button", { name: "Compartilhar com alguém" }).click();
 }
 
-test("separar 3 lugares, criar o convite e abrir o link sem login", async ({ page, browser }) => {
+test("compartilhar um lugar, criar o convite e abrir o link sem login", async ({ page, browser }) => {
   await page.goto("/");
   await page.getByLabel(/escreva com suas palavras/i).fill("lugar barato pra comer com a galera, uns 40 reais cada");
   await page.getByRole("button", { name: "Bora!" }).click();
 
   const telas = page.getByRole("article");
   await expect(telas).toHaveCount(5);
-  for (const posicao of [0, 1, 2]) await separar(page, telas.nth(posicao));
-  await telas.nth(3).getByRole("button", { name: /usar no restaurante/i }).click();
-  const comoUsar = page.getByRole("dialog", { name: "Como usar o Comer Fora" });
-  await expect(comoUsar.getByRole("button", { name: "Compartilhar com alguém" })).toBeDisabled();
-  await comoUsar.getByRole("button", { name: "Fechar" }).click();
-
-  await page.getByRole("button", { name: "Ver os 3 separados" }).click();
-  const separados = page.getByRole("dialog", { name: "Pra compartilhar" });
-  await separados.getByRole("button", { name: /^Tirar / }).first().click();
-  await expect(separados.getByRole("listitem")).toHaveCount(3); // 2 lugares e 1 vaga
-  await separados.getByRole("button", { name: "+ Separar mais um lugar" }).click();
-  await separar(page, telas.nth(0));
-  await page.getByRole("button", { name: "Ver os 3 separados" }).click();
-  await separados.getByRole("button", { name: "Compartilhar 3 benefícios" }).click();
+  await compartilhar(page, telas.nth(1));
   const plano = page.getByRole("dialog", { name: "Plano do rolê" });
   await expect(plano.getByLabel("Quantas pessoas")).toHaveValue("4");
   await expect(plano.getByLabel("Quando")).toHaveValue("2026-12-04");
@@ -41,12 +26,11 @@ test("separar 3 lugares, criar o convite e abrir o link sem login", async ({ pag
   const convidado = await (await browser.newContext()).newPage();
   await convidado.goto(link!);
   await expect(convidado.getByText("sexta, 04/12 às 20:00 · 4 pessoas")).toBeVisible();
-  await expect(convidado.getByRole("list", { name: "Opções" }).getByRole("listitem")).toHaveText([/Pastel do Japonês/, /Divino Botequim/, /Burger Pub/]);
+  await expect(convidado.getByRole("list", { name: "Opções" }).getByRole("listitem")).toHaveText([/Divino Botequim/]);
 
-  await convidado.getByRole("button", { name: "Ver as 3 opções" }).click();
+  await convidado.getByRole("button", { name: "Ver a opção" }).click();
   await expect(convidado.getByRole("article").first()).toBeInViewport();
-  await expect(convidado.getByRole("article")).toHaveCount(3);
-  await expect(convidado.getByRole("article").first()).toContainText("Rolê no pastel-do-japones");
+  await expect(convidado.getByRole("article")).toHaveCount(1);
 });
 
 test("um convite inexistente mostra a tela de não encontrado", async ({ page }) => {

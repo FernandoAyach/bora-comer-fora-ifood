@@ -593,21 +593,8 @@ button {
   font-weight: 700;
 }
 
-/* Fica acima do desconto, à vista sem rolar: é o CTA do convite. */
-.separar {
-  display: grid;
-  gap: var(--espaco-2);
-  padding: var(--espaco-4);
-  border-radius: var(--raio-campo);
-  background: var(--cor-superficie);
-}
-
-.separar p {
-  margin: 0;
-  font-weight: 600;
-}
-
-.separar button {
+/* Acima do desconto, à vista sem rolar: é o CTA do convite. */
+.compartilhar {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -616,7 +603,7 @@ button {
   font-size: 1.0625rem;
 }
 
-.separar svg {
+.compartilhar svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -624,135 +611,6 @@ button {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.separar button[aria-pressed="true"] {
-  background: var(--cor-acao);
-  color: var(--cor-texto-na-acao);
-}
-
-.convidar {
-  position: fixed;
-  bottom: calc(var(--espaco-4) + env(safe-area-inset-bottom));
-  left: 50%;
-  z-index: 20;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-3);
-  padding: var(--espaco-2) var(--espaco-6) var(--espaco-2) var(--espaco-2);
-  border: 0;
-  border-radius: var(--raio-pilula);
-  background: var(--cor-acao);
-  color: var(--cor-texto-na-acao);
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 8px 24px #0b0b0c4d;
-}
-
-/* As fotos das opções separadas, sobrepostas. */
-.convidar-fotos {
-  display: flex;
-}
-
-.convidar-fotos img {
-  width: 32px;
-  height: 32px;
-  margin-left: -10px;
-  border: 2px solid var(--cor-acao);
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.convidar-fotos img:first-child {
-  margin-left: 0;
-}
-
-/* Com o botão flutuante na tela, as ações do card não ficam embaixo dele. */
-.feed:has(~ .convidar) .tela-info {
-  padding-bottom: calc(var(--espaco-8) + 56px + env(safe-area-inset-bottom));
-}
-
-/* Aviso curto a cada lugar separado, acima da barra; some sozinho. */
-.separados-aviso {
-  position: fixed;
-  bottom: calc(80px + env(safe-area-inset-bottom));
-  left: 50%;
-  z-index: 21;
-  translate: -50% 0;
-  margin: 0;
-  padding: var(--espaco-2) var(--espaco-4);
-  border-radius: var(--raio-pilula);
-  background: var(--cor-texto);
-  color: var(--cor-fundo);
-  font-size: 0.875rem;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none; /* só informa: não bloqueia o link do card embaixo */
-  animation: aviso-some 4s forwards;
-}
-
-@keyframes aviso-some {
-  0% { opacity: 0; translate: -50% 8px; }
-  8%, 85% { opacity: 1; translate: -50% 0; }
-  100% { opacity: 0; visibility: hidden; }
-}
-
-/* Revisão dos separados, antes de compartilhar. */
-.separados {
-  display: grid;
-  gap: var(--espaco-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.separados li {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-3);
-  padding: var(--espaco-2);
-  border-radius: var(--raio-campo);
-  background: var(--cor-superficie);
-}
-
-.separados img {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  object-fit: cover;
-}
-
-.separados span {
-  display: grid;
-  flex: 1;
-  color: var(--cor-texto-suave);
-  font-size: 0.875rem;
-}
-
-.separados strong {
-  color: var(--cor-texto);
-  font-size: 1rem;
-}
-
-.separados li > button {
-  padding: var(--espaco-2) var(--espaco-3);
-  border: 1.5px solid var(--cor-texto);
-  border-radius: var(--raio-pilula);
-  background: none;
-  font-weight: 700;
-}
-
-.separados .separados-vaga {
-  border: 1.5px dashed var(--cor-borda);
-  background: none;
-}
-
-.separados .separados-vaga button {
-  flex: 1;
-  padding: var(--espaco-3);
-  border: 0;
-  color: var(--cor-texto-suave);
 }
 
 /* Telas baixas (iPhone SE e afins): o card encolhe para o topo não ser cortado. */
@@ -783,10 +641,6 @@ button {
 
   .beneficio-destaque {
     font-size: 1.5rem;
-  }
-
-  .feed:has(~ .convidar) .tela-info {
-    padding-bottom: calc(var(--espaco-4) + 56px + env(safe-area-inset-bottom));
   }
 }
 

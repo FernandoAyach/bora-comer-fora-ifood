@@ -93,7 +93,7 @@ export function PlanoDoConvite({ escolhidas, entendimento, aoFechar }: PlanoDoCo
 function EnviarConvite({ id, plano }: { id: string; plano: Plano }) {
   const [copiado, setCopiado] = useState(false);
   const link = `${location.origin}/c/${id}`;
-  const texto = `Bora comer fora? ${descreverPlano(plano)}. Vê as opções e decide comigo:`;
+  const texto = `Bora comer fora? ${descreverPlano(plano)}. Vê o lugar e bora junto:`;
   const compartilhou = () => registrar("convite_compartilhado", { convite: id });
 
   async function compartilhar() {
@@ -109,7 +109,7 @@ function EnviarConvite({ id, plano }: { id: string; plano: Plano }) {
 
   return (
     <div className="enviar">
-      <p className="enviar-texto">Manda para o grupo. Quem abrir vê o plano e as opções, sem login.</p>
+      <p className="enviar-texto">Manda para o grupo. Quem abrir vê o plano e o lugar, sem login.</p>
       <output className="enviar-link">{link}</output>
       {"share" in navigator ? (
         <button type="button" className="botao-principal" onClick={() => compartilhar().catch(() => {})}>
