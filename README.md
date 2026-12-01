@@ -116,11 +116,11 @@ Os 15 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md]
 
 | Risco | Mitigação |
 |---|---|
-| **Ninguém compartilhar o link** | O teste mede M1 e M2, com critério de escalar, iterar ou matar definido antes |
+| **Ninguém compartilhar o link** | Medido no teste (M1 de 8,9%), mas fora da análise: com ofertas fictícias, ninguém tinha motivo real para chamar um amigo. Volta a ser testado com ofertas reais |
 | **O app do iFood já filtra por ocasião** | O diferencial é falar o que quer; "achou um lugar que combinava" entra no critério do teste |
 | **O LLM inventar números ou lugares** | O LLM só escolhe IDs do catálogo; preço, distância, horário e economia vêm do código |
 | **Ofertas inventadas em restaurantes reais** | Aviso de dados simulados em todas as telas e na prévia do link, sem botão para o iFood |
-| **Abuso de custo num link público** | Rate limit por IP e teto de gasto na chave do OpenRouter |
+| **Abuso de custo num link público** | Rate limit por IP nas buscas, nos convites e nos eventos, e teto de gasto na chave do OpenRouter |
 
 ---
 
@@ -175,3 +175,4 @@ npm run check          # lint, typecheck, testes da API e E2E
 | 6 | 30/11/2026 | Fernando + Claude | Riscos resumidos, com link para o documento de riscos |
 | 7 | 30/11/2026 | Fernando + Claude | Prompt do produto movido para docs/prompts |
 | 8 | 30/11/2026 | Fernando + Claude | Resultado do teste aberto e link para o documento |
+| 9 | 30/11/2026 | Fernando + Claude | Riscos atualizados com o resultado do teste e o limite de escrita por IP |
