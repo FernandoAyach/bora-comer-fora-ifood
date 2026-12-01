@@ -477,3 +477,27 @@ O conserto dos itens 1 e 4 é pequeno: usar o mesmo limitador da busca (`LIMITE_
 
 ---
 
+## 21:11
+
+**Usuário:**
+
+pode fazer o 1 e o 4, commita e da push
+
+**Claude:**
+
+Coloquei o limite nas rotas de convite e de eventos e a permissão de leitura no CI. Agora vou criar um teste para o 429 e rodar a verificação.
+
+Fiz os itens 1 e 4, com commit e push (`21de474`). Os 58 testes da API e os 17 de ponta a ponta passaram.
+
+**1. Limite nas rotas de escrita.** `POST /api/convites` e `POST /api/eventos` agora aceitam até 60 requisições por minuto por IP. Passou disso, a resposta é 429.
+- Criei um limitador próprio, o `LIMITE_ESCRITA`, em vez de usar o da busca. O da busca aceita só 10 por minuto, e um grupo no mesmo Wi-Fi poderia perder eventos de verdade.
+- Cada rota conta separado, então muitos eventos não bloqueiam a criação de convite.
+- No E2E o limite fica em 1000, como já era na busca.
+- Acrescentei um teste: 60 eventos voltam 204 e o 61º volta 429.
+
+**4. CI.** O `ci.yml` agora declara `permissions: contents: read`.
+
+O limite só passa a valer em produção depois que o Workers Builds publicar esse commit.
+
+---
+
