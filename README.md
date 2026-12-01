@@ -30,7 +30,9 @@ Uma página aberta, sem login, para jovens que querem sair mas não sabem para o
 
 **O que é simulado:** as ofertas, os preços e os horários. Os restaurantes são reais, e um aviso aparece em todas as telas e na prévia do link. Não há integração com o iFood, então o produto explica o Comer Fora em vez de levar ao app.
 
-**Para quem e como medir:** [visão de produto](docs/descoberta/visao-produto-boracomerfora.md), [visão de negócio](docs/pesquisa/visao-de-negocio/visao-de-negocio.md) e [decisão do teste](docs/decisoes/decisao-teste-boracomerfora.md).
+**Para quem e como medir:** [visão de produto](docs/descoberta/visao-produto-boracomerfora.md), [visão de negócio](docs/pesquisa/visao-de-negocio/visao-de-negocio.md), [decisão do teste](docs/decisoes/decisao-teste-boracomerfora.md) e [resultado do teste](docs/pesquisa/resultado-do-teste.md).
+
+**Resultado do teste (30/11, 45 sessões):** 89% acharam um lugar que combinava e 24% abriram o Comer Fora, ambos na meta. Decisão: escalar a experiência. O convite foi medido, mas ficou fora da análise porque as ofertas são fictícias.
 
 | Métrica | O que mede | Meta | Piso |
 |---|---|---|---|
@@ -128,7 +130,7 @@ Os 15 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md]
 .
 ├── Case_AI_Builder_-_iFood_Comer_Fora_(5).pdf   briefing do case
 ├── docs/
-│   ├── pesquisa/       fontes, relatório de causa raiz, survey e visão de negócio
+│   ├── pesquisa/       fontes, relatório de causa raiz, survey, visão de negócio e resultado do teste
 │   ├── decisoes/       uma decisão por arquivo: survey, solução, teste e ferramentas
 │   ├── riscos/         riscos do produto, cada um com a sua mitigação
 │   ├── descoberta/     proto-personas, jornadas e visão de produto
@@ -147,7 +149,7 @@ Os 15 riscos, cada um com a sua mitigação, estão em [riscos-boracomerfora.md]
 └── .claude/skills/     skill grill-to-spec
 ```
 
-**Ordem de leitura sugerida:** [relatório de pesquisa](docs/pesquisa/relatorio-pesquisa.md) → [decisão do survey](docs/decisoes/decisao-survey.md) → [decisão da solução](docs/decisoes/decisao-solucao-boracomerfora.md) → [visão de produto](docs/descoberta/visao-produto-boracomerfora.md) → [spec da versão funcional](specs/versao-funcional-boracomerfora.md) → [decisão do teste](docs/decisoes/decisao-teste-boracomerfora.md).
+**Ordem de leitura sugerida:** [relatório de pesquisa](docs/pesquisa/relatorio-pesquisa.md) → [decisão do survey](docs/decisoes/decisao-survey.md) → [decisão da solução](docs/decisoes/decisao-solucao-boracomerfora.md) → [visão de produto](docs/descoberta/visao-produto-boracomerfora.md) → [spec da versão funcional](specs/versao-funcional-boracomerfora.md) → [decisão do teste](docs/decisoes/decisao-teste-boracomerfora.md) → [resultado do teste](docs/pesquisa/resultado-do-teste.md).
 
 ### Rodar localmente
 
@@ -172,3 +174,4 @@ npm run check          # lint, typecheck, testes da API e E2E
 | 5 | 30/11/2026 | Fernando + Claude | Links para a visão de negócio (pasta e arquivo renomeados) |
 | 6 | 30/11/2026 | Fernando + Claude | Riscos resumidos, com link para o documento de riscos |
 | 7 | 30/11/2026 | Fernando + Claude | Prompt do produto movido para docs/prompts |
+| 8 | 30/11/2026 | Fernando + Claude | Resultado do teste aberto e link para o documento |

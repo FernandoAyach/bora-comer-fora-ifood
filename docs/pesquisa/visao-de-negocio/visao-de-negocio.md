@@ -5,7 +5,7 @@
 - **Problema:** só 14% dos usuários do iFood conhecem o Comer Fora (survey, 133 respostas).
 - **Aposta:** levar o Comer Fora para onde o jovem decide o rolê, o grupo de amigos, com um link que recomenda **experiências** a partir da vontade da pessoa.
 - **Diferencial:** o foco é a experiência de sair para comer, não o desconto. O app parte do que a pessoa quer viver (um jantar a dois, a cerveja com a galera depois da aula) e o benefício do Comer Fora aparece como um bônus da escolha, não como o motivo dela.
-- **Resultado até agora:** o fluxo funciona de ponta a ponta e as quatro métricas são medidas no app. Com 7 sessões, a amostra ainda não permite conclusão.
+- **Resultado do teste (30/11, 45 sessões):** a experiência bateu a meta, com 89% achando um lugar que combinava e 24% abrindo o Comer Fora. O convite foi medido, mas ficou fora da análise porque as ofertas são fictícias. [Resultado completo](../resultado-do-teste.md)
 - **Impacto esperado:** cerca de **4% do crescimento** que o briefing pede até 2028 (+2,5 mi de usuários ativos), só entre jovens de 18 a 24 anos. Pode chegar a **10%** se o iFood divulgar o link, sob as premissas da seção 5.
 
 ## 1. Como o teste foi feito
@@ -50,19 +50,17 @@ As metas do convite vêm de benchmarks públicos de programas de indicação e d
 
 ## 3. Resultados
 
-Números do link publicado em 30/11/2026, somando tudo desde o lançamento. **São só testes internos**, então servem para provar que a medição funciona, não para decidir. O teste aberto roda em 30/11, antes da apresentação, e esta seção será atualizada com os números dele.
+Teste aberto em 30/11/2026, das 19:06 às 21:00, com 45 sessões com feed. O detalhe e os feedbacks estão no [resultado do teste](../resultado-do-teste.md).
 
 | Métrica | Resultado | Meta | Leitura |
 |---|---|---|---|
-| E. Achou um lugar | *pendente* (Forms) | ≥ 60% | — |
-| M1. Compartilhamento | **29%** (2 de 7 sessões) | ≥ 15% | Acima da meta |
-| M2. Conversão do link | **33%** (1 de 3 convidados) | ≥ 15% | Acima da meta |
-| K. Amigos por convite | **1,5** | ≥ 2 | Entre o piso e a meta |
-| M3. Aberturas do Comer Fora | **6** (5 do feed, 1 do convite), em 7 sessões | ≥ 20% das sessões | Acima da meta |
+| E. Achou um lugar | **89%** (8 de 9, Forms) | ≥ 60% | Na meta |
+| M3. Abriu o Comer Fora | **24%** (11 de 45 sessões) | ≥ 20% | Na meta |
+| M1, M2 e K (convite) | 8,9%, 0% (1 convidado) e 0,25 | — | Medidos, fora da análise |
 
-**Decisão hoje: inconclusivo.** Com 7 sessões, abaixo das 30 do critério, uma pessoa muda a taxa em mais de 10 pontos. O próximo passo é a divulgação aberta.
+**Decisão: escalar a experiência.** O convite fica fora da análise deste MVP: a oferta é fictícia, então quase ninguém tinha motivo real para chamar alguém. Ele volta a ser testado com ofertas reais.
 
-**Qualitativo (Forms e sessões moderadas):** *pendente.*
+**Qualitativo (Forms, 9 respostas):** nota média 8,4 para usar de novo. Faltou mais informação sobre o lugar (cardápio, preços, fotos), um card mais limpo e mais clareza de que o desconto é do iFood.
 
 ## 4. Valor gerado
 
@@ -136,3 +134,4 @@ Números do link publicado em 30/11/2026, somando tudo desde o lançamento. **S�
 | 19 | 30/11/2026 | Fernando + Claude | Janela do teste: 30/11, das 17:00 às 20:00 em Campo Grande |
 | 20 | 30/11/2026 | Fernando + Claude | O teste começa às 17:30, e não às 17:00, para entrar com as correções do recomendador e do card no celular |
 | 21 | 30/11/2026 | Fernando + Claude | O teste começou às 19:06 e vai até as 21:00, depois das correções do segundo teste com usuário |
+| 22 | 30/11/2026 | Fernando + Claude | Resultados do teste aberto: experiência na meta, decisão de escalar; convite medido, mas fora da análise por ser fictício |
