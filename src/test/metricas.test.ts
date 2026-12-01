@@ -66,4 +66,14 @@ describe("métricas", () => {
     expect(resposta.status).toBe(400);
     expect(await resposta.json()).toEqual({ erro: "evento_invalido" });
   });
+
+  // Por último: depois dele, este IP fica sem escrita até o fim do minuto.
+  it("limita a 60 escritas por minuto por IP", async () => {
+    const ip = { "cf-connecting-ip": "203.0.113.7", "content-type": "application/json" };
+    const corpo = JSON.stringify({ evento: "feed_exibido", sessao: "sessao-do-limite" });
+    const status = [];
+    for (let evento = 1; evento <= 61; evento += 1) status.push((await chamar("/api/eventos", { method: "POST", headers: ip, body: corpo })).status);
+
+    expect(status).toEqual([...Array(60).fill(204), 429]);
+  });
 });

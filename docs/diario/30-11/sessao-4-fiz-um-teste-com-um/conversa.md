@@ -405,3 +405,75 @@ A decisão é sua. Quer que eu preencha os campos [__] do slide "Como medir" com
 
 ---
 
+## 21:07
+
+**Usuário:**
+
+Documenta essa análise de maneira bem simples e direta, com os feedbacks e etc e linka isso no README se já não tiver. Sobre o convite, tem um viés aqui: como é ficticio, muitas pessoas não mandaram porque não fazia sentido mesmo. Então eu deixaria a métrica, mas não usaria ela na análise para esse MVP.
+
+No mais, atualiza o slide pra mim
+
+**Claude:**
+
+Now the vision doc, the README and the slide.
+
+Documentei a análise, coloquei o link no README e atualizei o slide "Como medir". As métricas do convite continuam medidas e registradas, mas ficaram fora da conclusão do MVP. Fiz commit e push (`565775e`), e os 17 testes passaram no pre-commit.
+
+**Documento novo:** `docs/pesquisa/resultado-do-teste.md`. Ele traz:
+- o resumo e as duas métricas da decisão;
+- os números do convite, com o porquê de não entrarem na conclusão (a oferta é fictícia);
+- os feedbacks do Forms, com uma citação;
+- o uso ao longo do teste e os próximos passos.
+
+**Onde mais mudou:**
+- **README:** o link para o resultado está na seção de métricas e na ordem de leitura sugerida, junto com uma linha de resumo do resultado.
+- **Visão de negócio:** troquei a seção de resultados, que ainda tinha os números dos testes internos com 7 sessões, pelos números do teste aberto e um link para o documento novo. Também atualizei o resumo do topo.
+
+**Slide "Como medir":** https://claude.ai/artifact/JiPTT9LGtRx52iTNajsEuy
+- Título: "A experiência bateu a meta".
+- Cards: 89% acharam um lugar, 24% abriram o Comer Fora, nota 8,4 para usar de novo, e o convite com 8,9% de compartilhamento marcado como "medido, fora da análise".
+- Decisão e "O que faltou": cardápio, preços e fotos, card mais limpo, e deixar claro que o desconto é do iFood.
+- O rodapé explica que, sem as sessões que compartilharam, a abertura do Comer Fora cai para 16% e continua acima do piso.
+
+**Decisão que tomei por você:** escrevi "escalar a experiência", porque, tirando o convite, as duas métricas que sobram bateram a meta. A regra que você definiu antes do teste não previa deixar métricas de fora, e o documento e o slide dizem isso. Se preferir "iterar", troco nos três lugares: documento, visão de negócio e slide.
+
+---
+
+## 21:08
+
+**Usuário:**
+
+verifique se passou alguma vulnerabilidade no repositorio, pra eu deixar ele publico
+
+**Claude:**
+
+O código do worker parece seguro. Falta conferir os arquivos de CI e de configuração do Claude que estão versionados.
+
+Pode deixar o repositório público: não achei nenhuma vulnerabilidade que impeça. Não mudei nada no repositório. Há só três pontos menores no worker e um no CI, que você pode corrigir se quiser.
+
+**O que conferi e está ok:**
+- **Senhas e chaves:** procurei padrões de chave em todo o histórico do git (OpenRouter, Anthropic, AWS, GitHub, chaves privadas e tokens). Não apareceu nenhuma.
+  - O `.env`, o `.dev.vars`, o `.wrangler` e o `dist` estão no `.gitignore` e nunca foram commitados.
+  - O `src/.env.example` só tem os nomes das variáveis, sem valores.
+  - A chave do OpenRouter fica como secret do Worker.
+- **Dependências:** o `npm audit` não acusou nenhuma vulnerabilidade.
+- **Worker:**
+  - Todas as entradas são validadas com zod ou com expressões regulares.
+  - A busca, que é a rota que gasta com o LLM, tem limite de 10 por minuto por IP.
+  - A prévia do convite escapa o HTML, e o React escapa os textos na tela, então não há XSS.
+- **CI:** não usa nenhum secret, então um PR vindo de fork não tem nada para vazar.
+- **Dados pessoais no diário e nos docs:**
+  - Não há telefone, IP nem respostas com nome.
+  - Seu e-mail aparece só como autor dos commits, como em qualquer repositório público.
+  - Aparecem `/Users/ayach/...` em 2 mensagens do diário e o subdomínio `ferayach.workers.dev`, que já é público porque está no link do app.
+
+**Pontos menores:**
+1. **`POST /api/convites` e `POST /api/eventos` não têm limite de requisições.** Alguém pode encher o KV de convites ou inflar as métricas no D1. Com o código público, essas rotas ficam mais fáceis de achar, mas já dava para vê-las no navegador. O risco é mais para as métricas do que para custo.
+2. **Um convite pode ser montado à mão** com textos de até 300 caracteres que o convidado vê no seu domínio. O lugar precisa existir no catálogo e não há como injetar HTML, mas daria para escrever qualquer coisa nos textos.
+3. **`GET /api/metricas` é aberto.** Mostra só números agregados, sem dado pessoal.
+4. **CI sem `permissions: contents: read` declarado.** É uma boa prática para repositório público, mas o padrão atual já é seguro para PRs vindos de fork.
+
+O conserto dos itens 1 e 4 é pequeno: usar o mesmo limitador da busca (`LIMITE_BUSCA`, com outra chave) nas duas rotas e acrescentar uma linha no `ci.yml`. Quer que eu faça, com commit e push?
+
+---
+

@@ -23,10 +23,14 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
-async function rotaRecomendar(request: Request, env: Env): Promise<Response> {
+/** false quando o IP passou do limite por minuto. */
+async function dentroDoLimite(limite: RateLimit, rota: string, request: Request): Promise<boolean> {
   const ip = request.headers.get("cf-connecting-ip") ?? "local";
-  const { success } = await env.LIMITE_BUSCA.limit({ key: ip });
-  if (!success) return erro("limite", 429);
+  return (await limite.limit({ key: `${rota}:${ip}` })).success;
+}
+
+async function rotaRecomendar(request: Request, env: Env): Promise<Response> {
+  if (!(await dentroDoLimite(env.LIMITE_BUSCA, "busca", request))) return erro("limite", 429);
 
   const pedido = await lerPedido(request);
   if (!pedido) return erro("pedido_invalido", 400);
@@ -41,11 +45,13 @@ async function rotaRecomendar(request: Request, env: Env): Promise<Response> {
 }
 
 async function rotaCriarConvite(request: Request, env: Env): Promise<Response> {
+  if (!(await dentroDoLimite(env.LIMITE_ESCRITA, "convites", request))) return erro("limite", 429);
   const id = await criarConvite(await request.json().catch(() => null), env);
   return id ? Response.json({ id }, { status: 201 }) : erro("convite_invalido", 400);
 }
 
 async function rotaRegistrarEvento(request: Request, env: Env): Promise<Response> {
+  if (!(await dentroDoLimite(env.LIMITE_ESCRITA, "eventos", request))) return erro("limite", 429);
   const valido = await registrarEvento(await request.json().catch(() => null), env);
   return valido ? new Response(null, { status: 204 }) : erro("evento_invalido", 400);
 }
